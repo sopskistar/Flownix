@@ -38,6 +38,8 @@ Target: **Agent Application Innovation Award**. Deadline **December 9, 2026 at 0
 
 ## Release gates
 
+GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Local Foundry passed all six contract tests. The exact Solidity source was retrieved anonymously from GitHub and matched the local source. [Passing build and browser checks](https://github.com/sopskistar/Flownix/actions/runs/46647936556)
+
 | Gate                                                                   | State                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Anonymous intelligence and isolated owner workspace                    | Locally verified. Anonymous root, Alpha, cases and two curated portfolio investigations passed Chromium. The original GitHub owner workspace is protected at `/owner`.                                                                                                                                                                                                                                                                |
