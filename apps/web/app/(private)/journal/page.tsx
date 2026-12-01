@@ -25,9 +25,14 @@ export default async function Journal() {
             Keep hypotheses, counter-evidence and the original observation time.
           </p>
         </div>
-        <Link className="button" href="/api/export?kind=journal">
-          Export journal
-        </Link>
+        <div className="row">
+          <Link className="button" href="/api/export?kind=journal">
+            Export journal
+          </Link>
+          <Link className="button" href="/intelligence/proof">
+            Public research proof
+          </Link>
+        </div>
       </div>
       <section className="workbench">
         <div className="section-top">

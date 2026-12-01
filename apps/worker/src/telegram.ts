@@ -97,14 +97,16 @@ export async function deliverNotifications(testId?: string, digestId?: string) {
           AND payload->>'priority'='cycle_digest' AND created_at>now()-interval '5 minutes'
           AND NOT EXISTS (
             SELECT 1 FROM jsonb_array_elements_text(payload->'findingIds') AS f(id)
-            WHERE NOT EXISTS (SELECT 1 FROM signal_events s
+            WHERE NOT EXISTS (SELECT 1 FROM signal_events s JOIN alpha_tokens t ON t.id=s.token_id
               WHERE s.id=f.id AND s.status='active' AND s.stage='OBSERVED'
+              AND t.chain_id<>'CT_195'
               AND (s.observed->>'eventTime')::timestamptz>=${since ?? "1970-01-01T00:00:00Z"}::timestamptz
               AND (${!c.TELEGRAM_WATCHLIST_ONLY} OR EXISTS(
                 SELECT 1 FROM watchlists w WHERE w.token_id=s.token_id AND NOT w.archived))))
         ELSE coalesce(payload->>'test','false')<>'true' AND created_at>now()-interval '15 minutes'
-          AND EXISTS(SELECT 1 FROM signal_events s
+          AND EXISTS(SELECT 1 FROM signal_events s JOIN alpha_tokens t ON t.id=s.token_id
             WHERE s.id=notification_deliveries.signal_id AND s.status='active'
+              AND t.chain_id<>'CT_195'
               AND s.first_detected_at>=${since ?? "1970-01-01T00:00:00Z"}::timestamptz
               AND s.first_detected_at>now()-interval '15 minutes'
               AND s.evidence_confidence IN ('supported','high')
@@ -165,7 +167,8 @@ export async function queueResearchAlerts() {
   if (!since || !Number.isFinite(Date.parse(since))) return;
   const rows =
     await sql`SELECT s.*,t.symbol,t.chain_id,t.contract,t.research_state FROM signal_events s JOIN alpha_tokens t ON t.id=s.token_id
-    WHERE s.status='active' AND s.first_detected_at>=${since}::timestamptz AND s.first_detected_at>now()-interval '15 minutes'
+    WHERE s.status='active' AND t.chain_id<>'CT_195'
+    AND s.first_detected_at>=${since}::timestamptz AND s.first_detected_at>now()-interval '15 minutes'
     AND s.evidence_confidence IN ('supported','high')
     AND (${!c.TELEGRAM_WATCHLIST_ONLY} OR EXISTS(SELECT 1 FROM watchlists w WHERE w.token_id=t.id AND NOT w.archived))
     AND NOT EXISTS(SELECT 1 FROM notification_deliveries n WHERE n.signal_id=s.id AND n.channel='telegram') LIMIT 100`;
@@ -206,8 +209,9 @@ export async function flushObservedDigest(
   const since = new Date(Math.max(+from, Date.parse(activation.since)));
   const id = `telegram-digest:${cycleId}`;
   const findings = await sql`
-    SELECT s.id,s.observed FROM signal_events s
+    SELECT s.id,s.observed FROM signal_events s JOIN alpha_tokens t ON t.id=s.token_id
     WHERE s.stage='OBSERVED' AND s.rule_version='canonical-activity/1' AND s.status='active'
+      AND t.chain_id<>'CT_195'
       AND s.data_available_at BETWEEN ${since} AND ${until}
       AND (s.observed->>'eventTime')::timestamptz>=${since}
       AND (${!c.TELEGRAM_WATCHLIST_ONLY} OR EXISTS(

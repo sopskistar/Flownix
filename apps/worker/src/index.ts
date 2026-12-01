@@ -19,6 +19,7 @@ import {
   setSetting,
   settingsValue,
   workerRequestPolicy,
+  refreshScoutFeed,
 } from "@flownix/db";
 import { registrySync, marketSync, scanToken } from "./ingest";
 import { claimNextJob, reconcileScanJobs } from "./scheduler";
@@ -282,8 +283,17 @@ async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {
     else if (job.kind === "notifications") {
       await queueResearchAlerts();
       await deliverNotifications();
-    } else if (job.kind === "outcomes") await outcomesSync();
-    else if (job.kind === "persistence") await persistenceSync();
+    } else if (job.kind === "outcomes") {
+      await outcomesSync();
+      const registry = process.env.SCOUT_FEED_REGISTRY;
+      if (registry && !stopping) {
+        try {
+          await refreshScoutFeed(registry.toLowerCase());
+        } catch {
+          console.warn(JSON.stringify({ event: "scout_feed_refresh_failed" }));
+        }
+      }
+    } else if (job.kind === "persistence") await persistenceSync();
     else if (job.kind === "operations") await monitorWorker();
     else if (job.kind === "derivatives") await derivativesSync();
     const delay =

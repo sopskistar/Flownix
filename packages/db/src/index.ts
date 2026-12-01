@@ -7,6 +7,7 @@ import { providerLookup, countMetric } from "@flownix/core";
 export * from "./worker-operations";
 export * from "./wallet-exchange";
 export type DbRows = postgres.Row[];
+export type DbTransaction = postgres.TransactionSql;
 let client: ReturnType<typeof postgres> | undefined;
 let ormClient: ReturnType<typeof postgres> | undefined;
 function createClient(max: number) {
@@ -142,3 +143,4 @@ export async function setSetting(
 ) {
   await client`INSERT INTO settings(key,value) VALUES(${key},${jsonParam(value)}::jsonb) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=now()`;
 }
+export * from "./scout-feed";

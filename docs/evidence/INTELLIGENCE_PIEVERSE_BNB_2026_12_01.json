@@ -1,0 +1,39 @@
+{
+  "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+  "token": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+  "chainId": "56",
+  "fromBlock": 136225964,
+  "throughBlock": 136725963,
+  "capturedAt": "2026-12-01T02:26:40.138Z",
+  "status": "partial",
+  "source": "Directional Alchemy discovery, canonical BNB receipts and fixed-block balanceOf",
+  "indexedTransactions": 1,
+  "pagesRemaining": false,
+  "failures": [],
+  "snapshot": {
+    "block": 136725963,
+    "hash": "0x7a805c921eb1a3de9acc77012bd13a6cd22e37c84f831a301be799b214a7ff96",
+    "time": "2026-12-01T02:26:26.000Z",
+    "raw": "10684856000000000000000000",
+    "decimals": 18,
+    "observedAt": "2026-12-01T02:26:39.911Z"
+  },
+  "events": [
+    {
+      "chain": "56",
+      "tokenId": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "txHash": "0x2490d558455d4afc59508f9975d70008eb4f80d2a4dfe9ae20e9b74673d627a9",
+      "logIndex": 115,
+      "blockNumber": 136718707,
+      "blockHash": "0xe03d4c4db1a6b22e6f2adcf58e567d6ca0ab1d6bd1a41e5fc694987f0e661ae8",
+      "eventTime": "2026-12-01T01:32:01.000Z",
+      "from": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "to": "0xb5893a55965a4a01c239f852d93ac47942415231",
+      "rawQuantity": "50000000000000000000000",
+      "decimals": 18,
+      "kind": "unknown_transfer",
+      "source": "canonical_receipt",
+      "availableAt": "2026-12-01T02:26:39.386Z"
+    }
+  ]
+}

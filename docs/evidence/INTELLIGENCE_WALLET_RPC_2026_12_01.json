@@ -1,0 +1,103 @@
+{
+  "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+  "results": [
+    {
+      "chainId": "56",
+      "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "capturedAt": "2026-12-01T08:29:23.461Z",
+      "block": {
+        "number": 136774323,
+        "hash": "0x1e5b9c847aad6262d61bb0bf6448fd46bf839fca01880797dab8ffe20cfde5cf",
+        "time": "2026-12-01T08:29:15.000Z"
+      },
+      "entity": "unidentified",
+      "indexStatus": "unavailable",
+      "indexedPages": 0,
+      "failures": ["Indexed token inventory unavailable for at least one page"],
+      "assets": [
+        {
+          "contract": null,
+          "raw": "77063939780625000000",
+          "decimals": 18,
+          "balance": "77.063939780625",
+          "source": "canonical_rpc",
+          "symbol": null
+        },
+        {
+          "contract": "0x000008d2175f9aeaddb2430c26f8a6f73c5a0000",
+          "raw": "20674155000000000000000000",
+          "decimals": 18,
+          "balance": "20674155",
+          "source": "canonical_rpc",
+          "symbol": "UP"
+        },
+        {
+          "contract": "0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+          "raw": "248810619000000000000000000",
+          "decimals": 18,
+          "balance": "248810619",
+          "source": "canonical_rpc",
+          "symbol": "BTW"
+        },
+        {
+          "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+          "raw": "10684856000000000000000000",
+          "decimals": 18,
+          "balance": "10684856",
+          "source": "canonical_rpc",
+          "symbol": "PIEVERSE"
+        }
+      ],
+      "providerHost": "bsc-rpc.publicnode.com"
+    },
+    {
+      "chainId": "1",
+      "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "capturedAt": "2026-12-01T08:29:23.465Z",
+      "block": {
+        "number": 26534059,
+        "hash": "0xa1a0d191ab5d9725e87b6540833efed009a9c75ae9237d2a5b7c3c677bf10425",
+        "time": "2026-12-01T08:26:11.000Z"
+      },
+      "entity": "unidentified",
+      "indexStatus": "unavailable",
+      "indexedPages": 0,
+      "failures": ["Indexed token inventory unavailable for at least one page"],
+      "assets": [
+        {
+          "contract": null,
+          "raw": "0",
+          "decimals": 18,
+          "balance": "0",
+          "source": "canonical_rpc",
+          "symbol": null
+        },
+        {
+          "contract": "0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+          "raw": "95000000000000000000",
+          "decimals": 18,
+          "balance": "95",
+          "source": "canonical_rpc",
+          "symbol": "EUL"
+        },
+        {
+          "contract": "0x0b010000b7624eb9b3dfbc279673c76e9d29d5f7",
+          "raw": "10136622000000000000000000",
+          "decimals": 18,
+          "balance": "10136622",
+          "source": "canonical_rpc",
+          "symbol": "OBOL"
+        },
+        {
+          "contract": "0x0f81001ef0a83ecce5ccebf63eb302c70a39a654",
+          "raw": "830000000000000000000",
+          "decimals": 18,
+          "balance": "830",
+          "source": "canonical_rpc",
+          "symbol": "DOLO"
+        }
+      ],
+      "providerHost": "ethereum-rpc.publicnode.com"
+    }
+  ]
+}

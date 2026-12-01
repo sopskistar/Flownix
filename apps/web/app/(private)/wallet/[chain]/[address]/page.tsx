@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "../../../../intelligence/intelligence.css";
 import { notFound } from "next/navigation";
 import { sqlClient } from "@flownix/db";
 import {
@@ -15,6 +16,10 @@ import { CopyAddress, ResearchNote } from "../../../../../components/controls";
 import { MutationForm } from "../../../../../components/forms";
 import { TokenIdentity } from "../../../../../components/token-identity";
 import { WalletExchangeContext } from "../../../../../components/wallet-exchange-context";
+import { PortfolioTable } from "../../../../../components/intelligence-portfolio-table";
+import { OwnerPortfolioTools } from "../../../../../components/intelligence-forms";
+import { portfolioRows } from "../../../../../lib/intelligence-data";
+import { describePortfolio } from "../../../../../lib/intelligence-portfolio";
 export const metadata = { title: "Wallet Detective" };
 function labelNote(value: string) {
   try {
@@ -43,6 +48,11 @@ export default async function Wallet({
     sql`SELECT * FROM wallet_labels WHERE chain_id=${chain} AND address=${address} ORDER BY created_at DESC`,
     sql`SELECT * FROM manual_research_notes WHERE chain_id=${chain} AND address=${address} ORDER BY created_at DESC LIMIT 50`,
   ]);
+  const portfolio = ["1", "56"].includes(chain)
+    ? await portfolioRows(address, false)
+        .then((rows) => describePortfolio(rows))
+        .catch(() => null)
+    : [];
   return (
     <>
       <div className="breadcrumbs">
@@ -80,6 +90,32 @@ export default async function Wallet({
           ? " Solana rows are individual token-account samples, not aggregated owner holdings or a complete wallet census."
           : ""}
       </div>
+      {["1", "56"].includes(chain) && (
+        <section className="intel workbench">
+          <div className="section-top">
+            <h2>Current portfolio</h2>
+          </div>
+          <div className="section-body">
+            <OwnerPortfolioTools
+              wallet={address}
+              chain={chain}
+              publicSnapshots={
+                process.env.INTELLIGENCE_PUBLIC_PORTFOLIOS === "true"
+              }
+            />
+            {portfolio?.map((snapshot) => (
+              <PortfolioTable key={snapshot.chainId} snapshot={snapshot} />
+            ))}
+            {!portfolio?.length && (
+              <p>
+                {portfolio === null
+                  ? "Portfolio storage is unavailable."
+                  : "No current portfolio snapshot has been collected."}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
       <WalletExchangeContext
         chain={chain}
         address={address}

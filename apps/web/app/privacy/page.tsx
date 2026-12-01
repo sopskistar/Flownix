@@ -16,9 +16,13 @@ export default function Privacy() {
         Provider secrets remain on the server.
       </p>
       <p>
-        The operator controls database backups, retention, deletion and hosting.
-        This local research application has no subscription or trading
-        execution.
+        Public intelligence contains explicitly published cases, wallet
+        snapshots and research contributions. Publishing a contribution can
+        expose its Agent ID wallet address, transaction and block timestamp.
+      </p>
+      <p>
+        The operator controls database backups, retention and hosting. Published
+        blockchain commitments and attribution remain on BNB Chain.
       </p>
       <Link href="/">Return to workspace</Link>
     </main>

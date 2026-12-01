@@ -39,6 +39,9 @@ export default async function Paper() {
           <Link className="button" href="/api/export?kind=outcomes">
             Export outcomes
           </Link>
+          <Link className="button" href="/intelligence/cases">
+            Published investigations
+          </Link>
         </div>
       </div>
       <div className="notice">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { oauthConfiguration } from "@flownix/core";
 import { AuthButton } from "../../components/auth-controls";
 export const dynamic = "force-dynamic";
@@ -64,6 +65,9 @@ export default function Login() {
           )}
         </div>
       )}
+      <p>
+        <Link href="/intelligence">Explore public intelligence</Link>
+      </p>
       <p className="muted">
         Independent research platform. Not affiliated with Binance.
       </p>

@@ -78,6 +78,7 @@ export class HttpClient {
     private fetcher: Fetcher = providerFetch,
     private sleep = wait,
     private maxAttempts = 3,
+    private timeoutMs = 15000,
   ) {}
   private async record(audit: RequestAudit) {
     try {
@@ -138,7 +139,7 @@ export class HttpClient {
         const r = await this.fetcher(url, {
           ...init,
           redirect: "error",
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(this.timeoutMs),
           headers: { Accept: "application/json", ...init.headers },
         });
         status = r.status;

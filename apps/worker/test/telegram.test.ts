@@ -138,7 +138,20 @@ it.skipIf(!process.env.DATABASE_URL)(
         for (const future of [false, true])
           await tx`INSERT INTO wallet_labels(chain_id,address,role,entity,source_url,confidence,valid_from,added_by,reviewed_by,notes,created_at) VALUES('56',${wallet},'possible_exchange',${future ? "FUTURE_LABEL_MUST_NOT_LEAK" : "Known label claim"},'https://example.com/synthetic-only','third_party_reviewed',now()-interval '1 day','fixture','fixture','Synthetic rollback-only test',now()+(${future ? 86400 : -600}*interval '1 second'))`;
         await tx`INSERT INTO settings(key,value) VALUES('telegram_activation',jsonb_build_object('since',now()-interval '10 minutes','acceptedTestId',${id}::text))`;
+        const tronToken = randomUUID().replaceAll("-", ""),
+          tronAlert = randomUUID(),
+          tronFinding = randomUUID();
+        await tx`INSERT INTO alpha_tokens(id,chain_id,contract,symbol,name,token_id,status,first_seen,last_seen,source,response_hash,metadata)
+          VALUES(${tronToken},'CT_195','TFczxzPhnThNSqr5by8tvxsdCFRRz6cPNq','TRON_FIXTURE','Excluded test identity',${tronToken},'current',now(),now(),'fixture','fixture','{}')`;
+        await tx`INSERT INTO signal_events(id,token_id,kind,rule_version,stage,first_detected_at,computed_at,data_available_at,evidence_confidence,thresholds,observed,counter_evidence,message)
+          VALUES(${tronAlert},${tronToken},'UNUSUAL_TRANSFER_ACTIVITY','fixture','INVESTIGATE',now(),now(),now(),'supported','{}','{}','[]','Excluded alert'),
+          (${tronFinding},${tronToken},'DOCUMENTED_EXCHANGE_FLOW','canonical-activity/1','OBSERVED',now(),now(),now(),'limited','{}',jsonb_build_object('eventTime',now()),'[]','Excluded finding')`;
         await queueResearchAlerts();
+        expect(
+          await tx`SELECT id FROM notification_deliveries WHERE signal_id=${tronAlert}`,
+        ).toEqual([]);
+        await tx`INSERT INTO notification_deliveries(id,signal_id,channel,status,payload)
+          VALUES('prequeued-tron',${tronAlert},'telegram','queued','{"text":"Excluded alert"}')`;
         const [digest] =
           await tx`SELECT payload FROM notification_deliveries WHERE signal_id=${signalId} AND channel='telegram'`;
         expect(digest.payload.priority).toBe("research_alert");
@@ -153,6 +166,11 @@ it.skipIf(!process.env.DATABASE_URL)(
         await tx`UPDATE signal_events SET evidence_confidence='limited' WHERE id=${signalId}`;
         await deliverNotifications();
         expect(fixture.sends).toBe(2);
+        expect(
+          (
+            await tx`SELECT attempts FROM notification_deliveries WHERE id='prequeued-tron'`
+          )[0].attempts,
+        ).toBe(0);
         expect(
           (
             await tx`SELECT status,attempts FROM notification_deliveries WHERE signal_id=${signalId}`
@@ -199,6 +217,7 @@ it.skipIf(!process.env.DATABASE_URL)(
         expect(cycleDigest.payload.text).toContain(currentTx);
         expect(cycleDigest.payload.text).not.toContain(historicalTx);
         expect(cycleDigest.payload.findingIds).toHaveLength(1);
+        expect(cycleDigest.payload.findingIds).not.toContain(tronFinding);
         const [finding] =
           await tx`SELECT kind,stage,evidence_confidence,observed,market_snapshot_id FROM signal_events WHERE id=${cycleDigest.payload.findingIds[0]}`;
         expect(finding).toMatchObject({

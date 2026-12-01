@@ -1,0 +1,9 @@
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+out = "artifacts/contracts/out"
+cache_path = "artifacts/contracts/cache"
+solc = "0.8.30"
+evm_version = "paris"
+optimizer = true
+optimizer_runs = 200

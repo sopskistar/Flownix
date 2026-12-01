@@ -29,6 +29,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <footer>
         <span>Flownix / private research workspace</span>
         <span>Evidence before inference. Simulation only.</span>
+        <Link href="/intelligence">Public intelligence</Link>
+        <Link href="/participation">Agent ID participation</Link>
         <Link href="/privacy">Privacy</Link>
         {process.env.ACCESS_MODE === "oauth" ? (
           <AuthButton kind="signout" />

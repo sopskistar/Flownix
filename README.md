@@ -6,9 +6,13 @@ The earlier Phase 2 snapshot had real persisted observations: **686 official Alp
 
 Latest recovery results and current limits: [local automatic acceptance](docs/LOCAL_AUTOMATIC_ACCEPTANCE_2026-11-21.md). Recently collected tickers and fresh provider prices are reported separately.
 
-Production dashboard: **https://flownix.xyz**, protected by GitHub OAuth for the configured owner. Existing Neon persistence and owner sign-in/logout are verified; the continuous production worker has not been deployed. Settings is included in **Data Health** (`/settings`). See [deployment](docs/DEPLOYMENT.md), [authentication](docs/AUTH_SETUP.md), and [remaining work](docs/NEXT_STEPS.md).
+Production dashboard: **https://flownix.xyz**, protected by GitHub OAuth for the configured owner. Existing Neon persistence and owner sign-in/logout are verified; the worker last passed hosted acceptance on a bounded Render duty cycle. Settings is included in **Data Health** (`/settings`). See [deployment](docs/DEPLOYMENT.md), [authentication](docs/AUTH_SETUP.md), and [remaining work](docs/NEXT_STEPS.md).
 
-Worker hosting is **undecided**. No paid hosting was activated. Compare [measured consumption and hosting costs](docs/WORKER_HOSTING_COMPARISON.md) and [portable deployment procedures](docs/WORKER_DEPLOYMENT.md). Vercel hosts the web app; Neon remains the only production database.
+The bounded Render worker has a verified $7/month base. See [hosted acceptance](docs/FIRST_HOSTED_ACCEPTANCE_2026_11_26.md), [measured costs](docs/WORKER_HOSTING_COMPARISON.md) and [deployment procedures](docs/WORKER_DEPLOYMENT.md). Vercel hosts the web app; Neon remains the only production database.
+
+## Proof of Intelligence
+
+Public investigations, Wallet Detective snapshots, Scout previews and Proof are available on the development branch at `/intelligence`. The Agent ID wallet signing and production rollout status are tracked in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). See [the intelligence architecture and runbook](docs/INTELLIGENCE.md) for evidence limits and API documentation.
 
 ## Local setup
 
@@ -66,7 +70,7 @@ Current adapters make no paid enrichment calls. Nansen/Bitquery/Arkham are not r
 
 ## Limits and evidence
 
-Transfers do not prove buys or accumulation. No verified DEX swap adapter, complete holder census, independently verified entity registry, historical Alpha archive or realized-return advantage exists in this release. Specialized supply-lock/quiet-accumulation/distribution/farming engines and statistically valid baseline comparisons remain gated future work. Market collection rotates bounded stale-first batches (default 100) across all active pairs; automatic investigation-queue identities also receive intensive depth/candle and wallet research. Every registry identity retains metadata, and missing or stale source prices remain explicit.
+Transfers do not prove buys or accumulation. Verified DEX swap coverage is bounded to supported pools and attributable receipts. A complete holder census, independently verified entity registry, historical Alpha archive and realized-return advantage remain unestablished. Specialized supply-lock/quiet-accumulation/distribution/farming engines and statistically valid baseline comparisons remain gated future work. Market collection rotates bounded stale-first batches (default 100) across all active pairs; automatic investigation-queue identities also receive intensive depth/candle and wallet research. Every registry identity retains metadata, and missing or stale source prices remain explicit.
 
 See [architecture](docs/ARCHITECTURE.md), [sources](docs/SOURCES.md), [coverage](docs/DATA_COVERAGE.md), [signals](docs/SIGNALS.md), [backtest policy](docs/BACKTEST.md), [operations](docs/OPERATIONS.md), [testing](docs/TESTING.md), [JCT/BTW case](docs/CASE_STUDY_JCT_BTW.md), and [brand](docs/BRAND.md).
 
@@ -76,23 +80,27 @@ Delivery details and exact verification limits: [build report](docs/BUILD_REPORT
 
 ## Cloud Engineering & DevOps
 
-*Project-specific implementation record for technical interviews and portfolio review. Items below distinguish completed work from unverified or planned infrastructure.*
+_Project-specific implementation record for technical interviews and portfolio review. Items below distinguish completed work from unverified or planned infrastructure._
 
 ### Cloud platforms
+
 - Production web application hosted on Vercel with managed PostgreSQL on Neon; GitHub OAuth protects owner-only research routes.
 - Custom domain flownix.xyz with documented DNS/TLS and environment/secrets configuration.
-- A separately runnable ingestion worker exists; **continuous production worker hosting is pending**.
+- A separately runnable ingestion worker exists; **bounded hosted duty-cycle collection was verified**.
 
 ### DevOps & CI/CD
+
 - GitHub Actions validates code; repository documents typechecking, lint, tests and browser journeys.
 - Docker Compose supports the **local** PostgreSQL/development environment; portable worker container/host procedures are documented, not represented as a proven 24/7 deployment.
 - PostgreSQL migrations, Drizzle persistence, leased background jobs, retry/backoff and worker heartbeat are implemented.
 
 ### Networking & API engineering
+
 - Server-side market-data and ETH/BSC/Base RPC integrations with explicit provider failures, quota limits and source provenance.
 - GitHub OAuth, protected API routes and session boundaries; external HTTP/TLS and custom-domain troubleshooting are documented.
 
 ### Monitoring & reliability
+
 - Data Health diagnostics, job heartbeat, freshness checks, source coverage and cost counters support investigations.
 - Production provider limits, RPC replay and historical-coverage failures remain disclosed; no verified database restore drill or full production availability target is claimed.
 
@@ -103,7 +111,7 @@ flowchart LR
   U[Authenticated owner] --> V[Next.js on Vercel]
   V --> A[Protected API and research views]
   A --> N[(Neon PostgreSQL)]
-  W[Independent TypeScript worker - production hosting pending] --> N
+  W[Independent TypeScript worker - bounded Render duty cycle] --> N
   W --> E[Binance market and chain RPC providers]
   GH[GitHub Actions] --> V
 ```
@@ -113,6 +121,5 @@ flowchart LR
 **Technical documentation and proof:** [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Worker procedures](docs/WORKER_DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Evidence limits](docs/DATA_COVERAGE.md) · [CI](.github/workflows/ci.yml).
 
 **Evidence boundary:** The current worker is not a continuously operating production collector. Terraform, Kubernetes, Redis queues and proven backup/restore are **not** claimed unless later implemented and tested.
-
 
 Latest operational research: [Grok/X addendum implementation and actual live verification](docs/RESEARCH_CONTEXT_2026-11-23.md). Includes exact-identity Futures research, conservative wallet graphs, coverage-aware supply analysis and source-linked catalyst intake. The worker remains unactivated pending hosting/database capacity approval; all historical strategy requirements remain mandatory.
