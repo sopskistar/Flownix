@@ -39,8 +39,11 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 
 ## Genuine pilot readiness
 
-- Two public BNB Chain RPC endpoints reported ERC-721 `balanceOf = 1` for the owner-supplied Agentic Wallet on the official contract at block 136776042. This verifies an eligible holder address for the pilot. Signing authorization and qualifying Flownix interaction counts remain pending.
-- Local pilot and production configuration remain separately gated. The supplied address was used only for read-only verification and pilot preparation.
+- **Holder** `0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036` on BNB Smart Chain mainnet, chain ID 56. The official registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f` returned `balanceOf = 1` through two public RPC endpoints at block 136776042. Both endpoints returned the same block hash. Block time was 2026-12-01 08:42:09 UTC, and the numeric checks finished at 08:42:21.729 UTC.
+- **Handle and token** `handleOf(address)` returned `sopski`. The registered name is **sopski.ai** under Binance's .ai naming convention. `ownerOf` matched the same wallet for token ID `60173514117168149498221899172847372205488103898047547156276600003538775388003`. The contract-returned metadata also lists `sopski`. [Token metadata](https://agentid.prd.space.id/metadata/sopski.json)
+- **Claim** Successful receipt in block 136772685 at 2026-12-01 08:16:57 UTC. The official registry emitted mint log 519 and registration log 520. [Claim transaction](https://bscscan.com/tx/0xced55fc3f4fbcc665b3293ebaece64ad27e4f683511dbabbf8fa9d7cd0c897be) · [Verification block](https://bscscan.com/block/136776042) · [Official registry](https://bscscan.com/address/0x60b9262456de011f7d15a54cdd8c48baaa8b022f)
+- **Flownix pilot** Prepared a 24-hour, zero-threshold Scout draft for the published PIEVERSE wallet and the verified author. The local draft is `artifacts/intelligence/sopski-agent-id-scout-draft.json`. Its destination and wallet simulation await a verified Flownix mainnet registry. The Agent ID claim is separate from Flownix activity and does not count as a qualifying interaction.
+- **Source release** The implementation milestone `03df4001eb77faccc7a4cac820a1d10d08c1df92` was pushed to the development branch. Anonymous retrieval of its Solidity source matched the local binary content. The remote `main` remained at `32f5efe9` in that check. Production remains pending.
 
 ## Deployment and exact next steps
 
