@@ -22,7 +22,7 @@ export default function IntelligenceLayout({
         <div className="intel-frame intel-mast-inner">
           <Link
             className="intel-brand"
-            href="/intelligence"
+            href="/"
             aria-label="Flownix intelligence"
           >
             <Image
@@ -39,7 +39,7 @@ export default function IntelligenceLayout({
             <Link href="/intelligence/scout">Scout</Link>
             <Link href="/intelligence/proof">Proof</Link>
           </nav>
-          <Link href="/login">Private workspace</Link>
+          <Link href="/owner">Owner Workspace</Link>
         </div>
       </header>
       <main className="intel-frame intel-main" id="intelligence-main">

@@ -24,7 +24,7 @@ export default function Privacy() {
         The operator controls database backups, retention and hosting. Published
         blockchain commitments and attribution remain on BNB Chain.
       </p>
-      <Link href="/">Return to workspace</Link>
+      <Link href="/owner">Return to Owner Workspace</Link>
     </main>
   );
 }

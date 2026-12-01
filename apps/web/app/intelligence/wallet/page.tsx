@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { evidenceAddress } from "@flownix/core";
 import { PortfolioTable } from "../../../components/intelligence-portfolio-table";
-import { initialWallet } from "../../../lib/intelligence-demo";
-import { portfolioRows } from "../../../lib/intelligence-data";
-import { describePortfolio } from "../../../lib/intelligence-portfolio";
+import {
+  curatedWallets,
+  publicWalletPortfolio,
+} from "../../../lib/public-wallets";
 
 export const metadata = { title: "Public Wallet Detective" };
 export default async function PublicPortfolio({
@@ -14,18 +15,17 @@ export default async function PublicPortfolio({
   const { address } = await searchParams;
   const query = typeof address === "string" ? address.trim() : "";
   const wallet = evidenceAddress.safeParse(query.toLowerCase());
-  const enabled = process.env.INTELLIGENCE_PUBLIC_PORTFOLIOS === "true";
-  const rows =
-    wallet.success && enabled
-      ? await portfolioRows(wallet.data, true)
-          .then((snapshots) => describePortfolio(snapshots, new Date(), true))
-          .catch(() => null)
-      : [];
+  const rows = wallet.success
+    ? await publicWalletPortfolio(wallet.data).catch(() => null)
+    : [];
   return (
     <>
       <header className="intel-intro">
         <h1>Wallet Detective</h1>
-        <p>Look up saved, published balances by public wallet address.</p>
+        <p>
+          Look up published snapshots by public wallet address. The public
+          service reads cached evidence. Coverage varies by wallet and network.
+        </p>
       </header>
       <form className="intel-form" method="get">
         <label>
@@ -39,23 +39,27 @@ export default async function PublicPortfolio({
         </label>
         <div className="intel-row">
           <button className="button primary">Find published portfolio</button>
-          <Link href={`?address=${initialWallet}`}>
-            Use investigation wallet
-          </Link>
         </div>
       </form>
-      {!enabled && (
-        <p className="intel-warn">
-          Public portfolio snapshots are currently unavailable.
-        </p>
-      )}
+      <section className="intel-section" aria-labelledby="curated-wallets">
+        <h2 id="curated-wallets">Curated wallet investigations</h2>
+        <ul className="intel-ledger">
+          {curatedWallets.map((item) => (
+            <li key={item.address}>
+              <Link href={`?address=${item.address}`}>{item.title}</Link>
+              <p>
+                {item.assets} · <code>{item.address}</code>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
       {query && !wallet.success && (
         <p className="intel-warn" role="status">
           Enter a valid EVM wallet address.
         </p>
       )}
       {wallet.success &&
-        enabled &&
         (rows === null ? (
           <p className="intel-warn">
             The portfolio index is temporarily unavailable.
@@ -65,7 +69,10 @@ export default async function PublicPortfolio({
             <PortfolioTable key={snapshot.chainId} snapshot={snapshot} />
           ))
         ) : (
-          <p>No published snapshot was found for this address.</p>
+          <p>
+            No snapshot is published for this address. Choose a curated
+            investigation above.
+          </p>
         ))}
     </>
   );

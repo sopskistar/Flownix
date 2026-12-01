@@ -1,0 +1,46 @@
+{
+  "wallet": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+  "chainId": "56",
+  "capturedAt": "2026-12-01T10:33:17.434Z",
+  "block": {
+    "number": 136790827,
+    "hash": "0x49f468319a2ee0fb33ba92bc3a6bd89aa491b4c46f12c722d4c9d7a350af150a",
+    "time": "2026-12-01T10:33:05.000Z"
+  },
+  "entity": "unidentified",
+  "providerHost": "bsc-dataseed.bnbchain.org",
+  "assets": [
+    {
+      "contract": null,
+      "symbol": null,
+      "raw": "93395276325520219",
+      "decimals": 18,
+      "balance": "0.093395276325520219",
+      "source": "canonical_rpc"
+    },
+    {
+      "contract": "0x2c3a8ee94ddd97244a93bc48298f97d2c412f7db",
+      "symbol": "AKE",
+      "raw": "0",
+      "decimals": 18,
+      "balance": "0",
+      "source": "canonical_rpc"
+    },
+    {
+      "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "symbol": "EVAA",
+      "raw": "37736200000000000000",
+      "decimals": 18,
+      "balance": "37.7362",
+      "source": "canonical_rpc"
+    },
+    {
+      "contract": "0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
+      "symbol": "Q",
+      "raw": "7950000000000000000",
+      "decimals": 18,
+      "balance": "7.95",
+      "source": "canonical_rpc"
+    }
+  ]
+}

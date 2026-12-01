@@ -83,3 +83,19 @@ The owner verified real GitHub login, Radar/navigation, Journal persistence, log
 Vercel hosts web only. **No production collector has been started.** Keep Data Health's worker-offline and unverified-market states visible. See [OPERATIONS.md](OPERATIONS.md) for a local or future persistent worker. Official Alpha universe count remains unverified; production stored tokens/transfers/signals are all zero. Deployment success does not establish live research coverage.
 
 Official references checked for this release: [Vercel monorepos](https://vercel.com/docs/monorepos), [project configuration](https://vercel.com/docs/project-configuration), [environment variables](https://vercel.com/docs/environment-variables), [Neon pooling](https://neon.com/docs/connect/connection-pooling).
+
+## Sentinel production promotion
+
+Two read-only transactions against direct and pooled Neon connections found the same target fingerprint `0680f95e6d42` on December 1. Migrations 0001–0016 were present. Migrations 0017–0019 and the canonical PIEVERSE demo receipt were absent. Recheck the target before the approved additive migration. Rehearse on a disposable database or existing staging target. Use the existing Vercel project and retain the current GitHub OAuth secret, domain and owner allowlist. [Release approval](PRODUCTION_RELEASE_APPROVAL.md)
+
+After migration, preflight the fixed launch case from the repository root. The importer performs seven bounded canonical RPC reads including receipt, block, balance and decimals checks. Set `INTELLIGENCE_BSC_ARCHIVE_RPC_URL` only if the default endpoint cannot retrieve the pinned historical state. Use an existing approved provider account and keep its URL server-side.
+
+```sh
+node --env-file=.env.deploy.local --import tsx apps/web/scripts/publish-launch-case.ts --dry-run
+```
+
+After separate approval to publish the case, apply with `FLOWNIX_LAUNCH_CASE_APPROVED=yes`, `FLOWNIX_LAUNCH_DATABASE_TAG=0680f95e6d42` and `--apply`. The importer checks for conflicts with existing canonical evidence. Record the resulting case ID and verify the case publicly after promotion. The portfolio page serves two fixed-block wallet investigations without chain or price-provider calls. Leave indexed public snapshot and quote publication off pending provider rights review. [Alchemy legal terms](https://legal.alchemy.com/)
+
+Before recruitment, configure one Vercel WAF rule covering `/api/v1/intelligence/` with a fixed 60-second window keyed by IP, a 30-request ceiling per IP, and HTTP 429 on excess. Keep the existing app-wide database rate lanes. Confirm support on the existing project plan before enabling the action. Probe from a single client after promotion and check that an independent client can still read. [Vercel WAF rate limits](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
+
+After promotion use the production smoke script to verify anonymous `/`, `/intelligence/alpha`, `/intelligence/wallet` and `/intelligence/cases`. Verify `/owner` and private routes require GitHub OAuth, then have the owner sign in with the existing account. Confirm the published case, deadlines, Proof coverage and disabled pilot until authorized. If promotion fails, restore the previous Vercel deployment, disable the pilot and remove the optional Render Scout registry setting if enabled. Keep additive migrations and evidence history intact.

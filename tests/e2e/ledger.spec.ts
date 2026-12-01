@@ -71,7 +71,7 @@ test("Universe Ledger sorts the entire filtered universe and preserves identity,
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto(`/?q=${prefix}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`/owner?q=${prefix}`, { waitUntil: "domcontentloaded" });
     const search = page.getByRole("searchbox", { name: "Search", exact: true }),
       sort = page.getByRole("combobox", { name: "Sort by", exact: true });
     await expect(search).toBeEnabled();
@@ -128,7 +128,7 @@ test("Universe Ledger sorts the entire filtered universe and preserves identity,
     const workspaceRequests: string[] = [];
     page.on("request", (r) => {
       const u = new URL(r.url());
-      if (u.pathname === "/" && u.searchParams.has("_rsc"))
+      if (u.pathname === "/owner" && u.searchParams.has("_rsc"))
         workspaceRequests.push(u.href);
     });
     for (const [key, field, asc] of [

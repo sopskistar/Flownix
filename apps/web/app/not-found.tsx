@@ -5,7 +5,7 @@ export default function NotFound() {
       <h1>This evidence isn’t here</h1>
       <p>The page or chain/contract identity could not be found.</p>
       <Link className="button primary" href="/">
-        Return to Alpha Radar
+        Return to Flownix
       </Link>
     </main>
   );

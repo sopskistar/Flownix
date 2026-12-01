@@ -13,7 +13,7 @@ export function AuthButton({ kind }: { kind: "signin" | "signout" }) {
           setPending(true);
           setError("");
           try {
-            if (kind === "signin") await signIn("github", { callbackUrl: "/" });
+            if (kind === "signin") await signIn("github", { callbackUrl: "/owner" });
             else await signOut({ callbackUrl: "/login" });
           } catch {
             setError("Unable to complete authentication. Try again.");

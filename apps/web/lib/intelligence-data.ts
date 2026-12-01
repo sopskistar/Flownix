@@ -130,10 +130,11 @@ export async function publishCase(
   scope: ResearchScope,
   question: string,
   windowHours: number,
+  observedThrough = new Date(),
 ) {
   const token = await alphaIdentity(scope);
   if (!token) return null;
-  const to = new Date().toISOString();
+  const to = observedThrough.toISOString();
   const from = new Date(Date.parse(to) - windowHours * 3_600_000).toISOString();
   const evidence = await collectEvidence(scope, token.id, from, to);
   if (!evidence.transfers.length && !evidence.balances.length) return null;

@@ -77,7 +77,7 @@ export default async function Token({
   return (
     <>
       <div className="breadcrumbs">
-        <Link href="/">Alpha Radar</Link>
+        <Link href="/owner">Alpha Radar</Link>
         <span>/</span>
         <span>{t.symbol}</span>
       </div>

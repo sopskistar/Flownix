@@ -62,7 +62,7 @@ test("private workspace renders honest states and working navigation, themes and
   page,
 }) => {
   test.setTimeout(420000);
-  await navigate(page, "/", { waitUntil: "domcontentloaded" });
+  await navigate(page, "/owner", { waitUntil: "domcontentloaded" });
   await expectPageReady(page, "Alpha Radar");
   await expect(
     page.getByRole("region", { name: "Scrollable Alpha token table" }),
@@ -165,7 +165,7 @@ test("phone, tablet and reduced motion layouts have no page overflow", async ({
     ["desktop", 1440, 1000],
   ] as const) {
     await page.setViewportSize({ width, height });
-    await navigate(page, "/", { waitUntil: "domcontentloaded" });
+    await navigate(page, "/owner", { waitUntil: "domcontentloaded" });
     await expectPageReady(page, "Alpha Radar");
     expect(
       await page.evaluate(
@@ -185,7 +185,7 @@ test("Radar filters preserve shared URLs, hydration and browser history without 
   test.setTimeout(240000);
   await navigate(
     page,
-    "/?q=nonexistent-initial&sort=name&context=shared#ledger",
+    "/owner?q=nonexistent-initial&sort=name&context=shared#ledger",
     {
       waitUntil: "domcontentloaded",
     },
@@ -241,7 +241,7 @@ test("Radar filters preserve shared URLs, hydration and browser history without 
 test("remote or forwarded requests and cross-origin mutations are rejected", async ({
   request,
 }) => {
-  const remote = await request.get("/", { headers: { Host: "example.com" } });
+  const remote = await request.get("/owner", { headers: { Host: "example.com" } });
   expect(remote.status()).toBe(200);
   expect(await remote.text()).toContain("Remote access is locked");
   const forwarded = await request.get("/api/export?kind=tokens", {
@@ -612,7 +612,7 @@ test("historical studies render native JSON while malformed evidence remains exp
 test("an idle workspace tab does not poll server data while freshness labels keep their local clock", async ({
   page,
 }) => {
-  await navigate(page, "/");
+  await navigate(page, "/owner");
   await expectPageReady(page, "Alpha Radar");
   await page.waitForLoadState("networkidle");
   await page.clock.install();

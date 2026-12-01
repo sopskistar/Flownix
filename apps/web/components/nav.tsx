@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 const links = [
-  ["/", "Alpha Radar"],
+  ["/owner", "Alpha Radar"],
   ["/watchlist", "Accumulation Watchlist"],
   ["/signals", "Alerts"],
   ["/journal", "Journal"],

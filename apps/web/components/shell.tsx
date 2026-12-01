@@ -10,7 +10,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </a>
       <header className="mast">
         <div className="mast-inner">
-          <Link href="/" className="brand" aria-label="Flownix home">
+          <Link href="/owner" className="brand" aria-label="Flownix home">
             <svg viewBox="0 0 40 40" aria-hidden="true">
               <path d="M6 9h11c8 0 8 11 16 11M6 20h27M6 31h11c8 0 8-11 16-11" />
               <path d="M12 9v22" />

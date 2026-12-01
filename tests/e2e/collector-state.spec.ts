@@ -45,7 +45,7 @@ test("planned duty sleep remains host-unverified while real registry staleness s
       ],
     ] as const)
       await sql`INSERT INTO settings(key,value) VALUES(${key},${sql.json(value)}) ON CONFLICT(key) DO UPDATE SET value=excluded.value`;
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/owner", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByText("Scheduled idle / host unverified", { exact: true }),
     ).toBeVisible();

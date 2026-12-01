@@ -34,7 +34,11 @@ export type DisplayPortfolio = {
       liquidity: string | null;
     } | null;
     estimatedValue: { amount: string; currency: string } | null;
-    change: { raw: string } | null;
+    change: {
+      raw: string;
+      from?: { time: string } | null;
+      to?: { time: string } | null;
+    } | null;
     firstObservedReceipt: string | null;
     lastObservedTransaction: string | null;
     activity: {
@@ -100,15 +104,22 @@ export function PortfolioTable({ snapshot }: { snapshot: DisplayPortfolio }) {
           at {snapshot.block.time}.
         </p>
       )}
-      <p className="intel-warn">
-        Token discovery{" "}
-        {snapshot.indexStatus === "exhausted"
-          ? "reached the end of the index"
-          : snapshot.indexStatus}
-        . {snapshot.indexedPages} index{" "}
-        {snapshot.indexedPages === 1 ? "page" : "pages"} read. Indexed-only
-        balances can reflect another block.
-      </p>
+      {snapshot.indexStatus === "curated" ? (
+        <p className="intel-warn">
+          Selected fixed-block holdings. Other holdings and current balances may
+          differ.
+        </p>
+      ) : (
+        <p className="intel-warn">
+          Token discovery{" "}
+          {snapshot.indexStatus === "exhausted"
+            ? "reached the end of the index"
+            : snapshot.indexStatus}
+          . {snapshot.indexedPages} index{" "}
+          {snapshot.indexedPages === 1 ? "page" : "pages"} read. Indexed-only
+          balances can reflect another block.
+        </p>
+      )}
       {!!snapshot.failures.length && (
         <ul>
           {snapshot.failures.map((failure) => (
@@ -184,6 +195,9 @@ export function PortfolioTable({ snapshot }: { snapshot: DisplayPortfolio }) {
                   {asset.change && (
                     <small>
                       Snapshot change {asset.change.raw} atomic units
+                      {asset.change.from && (
+                        <> since {asset.change.from.time}</>
+                      )}
                     </small>
                   )}
                 </td>

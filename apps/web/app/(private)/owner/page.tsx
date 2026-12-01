@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { health, safeRadar } from "../../lib/data";
-import { requireAccess } from "../../lib/auth";
-import { Radar } from "../../components/radar";
+import { health, safeRadar } from "../../../lib/data";
+import { requireAccess } from "../../../lib/auth";
+import { Radar } from "../../../components/radar";
 export const dynamic = "force-dynamic";
 
 async function RadarContent() {
@@ -9,7 +9,7 @@ async function RadarContent() {
   return <Radar tokens={tokens} health={h} asOf={Date.now()} />;
 }
 
-export default async function Home() {
+export default async function OwnerWorkspace() {
   await requireAccess();
   return (
     <Suspense fallback={<p role="status">Loading universe…</p>}>

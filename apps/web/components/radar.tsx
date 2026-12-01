@@ -504,7 +504,7 @@ export function Radar({
                     ? "Adjust the search or membership filter."
                     : "No live universe has been verified by this collector. Provider errors and setup steps are available in Data Health."}
               </p>
-              <Link className="button" href={watchlist ? "/" : "/settings"}>
+              <Link className="button" href={watchlist ? "/owner" : "/settings"}>
                 {watchlist ? "Explore Alpha Radar" : "Open Data Health"}
               </Link>
             </div>

@@ -167,7 +167,7 @@ export function SearchShortcut() {
     return () => window.removeEventListener("keydown", fn);
   }, []);
   return (
-    <form action="/" className="global-search">
+    <form action="/owner" className="global-search">
       <input
         ref={ref}
         type="search"

@@ -24,6 +24,12 @@ export default function IntelligenceOverview() {
           <h2 id="research-tools-label">Research tools</h2>
           <ul className="intel-ledger">
             <li>
+              <Link href="/intelligence/alpha">Browse Alpha intelligence</Link>
+              <p className="intel-muted">
+                Find token identities by chain and contract.
+              </p>
+            </li>
+            <li>
               <Link href={`/intelligence/wallet?address=${initialWallet}`}>
                 Inspect the first wallet
               </Link>
@@ -42,6 +48,11 @@ export default function IntelligenceOverview() {
               <p className="intel-muted">
                 Compare the document with its BNB Chain commitment.
               </p>
+            </li>
+            <li>
+              <Link href="/intelligence/developers#agent-id">
+                Agent ID onboarding
+              </Link>
             </li>
           </ul>
         </aside>

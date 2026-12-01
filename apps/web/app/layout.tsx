@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXTAUTH_URL ?? "http://127.0.0.1:3000"),
   title: { default: "Flownix — Alpha intelligence", template: "%s | Flownix" },
   description:
-    "Private, evidence-first long-term Binance Alpha accumulation research. Independent, no live execution.",
+    "Independent Binance Alpha intelligence, wallet investigation and verifiable research.",
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg", apple: "/brand/app-icon.png" },
   openGraph: {

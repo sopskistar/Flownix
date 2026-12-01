@@ -51,10 +51,35 @@ export default function DeveloperApi() {
           <code>flownix-intelligence/1</code>. Rate limits return HTTP 429.
         </p>
         <p>
-          Agent ID ownership is checked on-chain. Browser authorization from the
-          issuing Agentic Wallet is currently unavailable.
+          Agent ID ownership is checked against the official BNB Chain registry.
         </p>
         <Link href="/intelligence/proof">Open Proof verification</Link>
+      </section>
+      <section className="intel-section" id="agent-id">
+        <h2>Agent ID onboarding</h2>
+        <ol>
+          <li>
+            Claim Agent ID using the homepage banner in Binance App Wallet.
+          </li>
+          <li>Open a published case and preview a useful Scout mandate.</li>
+          <li>
+            For the optional signing pilot, use the Agentic Wallet that holds
+            the ID and review the on-device Developer Mode preview. Approve the
+            specific operation in Binance before returning its public
+            transaction hash.
+          </li>
+        </ol>
+        <p>
+          Browser authorization for the exact Agentic Wallet is unverified. Keep
+          wallet credentials and preview request IDs on your own device.
+        </p>
+        <p>
+          <Link href="/intelligence/scout">Open Scout</Link>
+          {" · "}
+          <a href="https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md">
+            Binance external signing guide
+          </a>
+        </p>
       </section>
     </>
   );

@@ -37,7 +37,12 @@ page.on("requestfailed", (request) => {
 });
 page.on("pageerror", (error) => errors.push(error.message));
 const target = (path) => new URL(path, origin).href;
-const result = { origin: origin.origin, privateRoutes: {}, screenshots: [] };
+const result = {
+  origin: origin.origin,
+  publicRoutes: {},
+  privateRoutes: {},
+  screenshots: [],
+};
 const secrets = [
   "GITHUB_CLIENT_SECRET",
   "NEXTAUTH_SECRET",
@@ -60,6 +65,21 @@ page.on("response", async (response) => {
   }
 });
 try {
+  for (const [path, heading] of [
+    ["/", "Proof of Intelligence"],
+    ["/intelligence/alpha", "Alpha intelligence"],
+    ["/intelligence/wallet", "Wallet Detective"],
+    ["/intelligence/cases", "Sentinel investigations"],
+  ]) {
+    const publicPage = await page.goto(target(path), {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(publicPage.status(), 200);
+    await page
+      .getByRole("heading", { level: 1, name: heading, exact: true })
+      .waitFor();
+    result.publicRoutes[path] = "anonymous access verified";
+  }
   let response;
   for (let attempt = 0; attempt < 2; attempt++) {
     const diagnosticStart = authDiagnostics.length;
@@ -126,7 +146,7 @@ try {
     result.screenshots.push(path);
   }
   for (const path of [
-    "/",
+    "/owner",
     "/watchlist",
     "/journal",
     "/signals",

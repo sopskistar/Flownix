@@ -7,6 +7,7 @@ import {
   scoutMandate,
 } from "@flownix/core";
 import { z } from "zod";
+import { publicWalletPortfolio } from "../../../../../lib/public-wallets";
 import { accessAllowed } from "../../../../../lib/auth";
 import {
   readIntelligenceJson,
@@ -16,7 +17,6 @@ import {
 import {
   alphaIdentity,
   caseFollowUp,
-  portfolioRows,
   publicCase,
   publicCases,
   publishCase,
@@ -168,14 +168,9 @@ export async function GET(request: Request, ctx: Params) {
     if (resource === "portfolios") {
       const wallet = asAddress(first);
       if (!wallet.success) return fail("INVALID_WALLET", 400);
-      if (process.env.INTELLIGENCE_PUBLIC_PORTFOLIOS !== "true")
-        return fail("PORTFOLIO_PUBLICATION_DISABLED", 503);
-      const snapshots = await portfolioRows(wallet.data, true);
+      const snapshots = await publicWalletPortfolio(wallet.data);
       return snapshots.length
-        ? ok({
-            wallet: wallet.data,
-            snapshots: await describePortfolio(snapshots, new Date(), true),
-          })
+        ? ok({ wallet: wallet.data, snapshots })
         : fail("NO_PUBLISHED_SNAPSHOT", 404);
     }
     if (!evidenceHash.safeParse(first).success)
