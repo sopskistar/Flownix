@@ -114,7 +114,7 @@ try {
   await page.getByText("Token image provenance", { exact: true }).click();
   await capture("token-details");
   await page.route("**/api/token-image/**", (r) => r.fulfill({ status: 404 }));
-  await page.goto(`${origin}/?q=Clearpool`);
+  await page.goto(`${origin}/owner?q=Clearpool`);
   const fallback = page.locator(".radar-mobile-token .token-identity").first();
   await fallback.scrollIntoViewIfNeeded();
   await page.waitForFunction(

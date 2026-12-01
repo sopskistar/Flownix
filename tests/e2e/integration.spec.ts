@@ -28,7 +28,7 @@ test("market observations retain distinct clocks and partial research links, wit
     await sql`INSERT INTO market_snapshots(token_id,symbol,source,source_kind,quote_asset,observed_at,provider_time,price,change_24h,response_hash,raw) VALUES(${id},'ALPHA_409USDT','synthetic-local-only','alpha_market','USDT',${collected},${provider},2.32,-10,'fixture','{}')`;
     await sql`INSERT INTO token_transfers(chain_id,tx_hash,log_index,token_id,block_number,block_hash,event_time,available_at,from_address,to_address,raw_quantity,decimals,kind,source) VALUES('56',${hash},0,${id},100,${hash},${provider},${collected},${address},${contract},1,18,'unknown_transfer','synthetic-local-only')`;
     await sql`INSERT INTO wallet_balance_snapshots(chain_id,address,token_id,block_number,block_hash,raw_quantity,observed_at,source,block_time,decimals) VALUES('56',${address},${id},100,${hash},1,${collected},'synthetic-local-only',${provider},18)`;
-    await page.goto(`/?q=${symbol}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`/owner?q=${symbol}`, { waitUntil: "domcontentloaded" });
     const row = page.locator(".radar-desktop tbody tr").first();
     await expect(row).toContainText("1 observed on-chain transfers");
     await expect(row).toContainText("Stale / unavailable market");
