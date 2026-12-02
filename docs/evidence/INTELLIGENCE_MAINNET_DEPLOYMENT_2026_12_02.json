@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-02T02:46:16.932Z",
+  "network": "BNB Smart Chain mainnet",
+  "chainId": 56,
+  "transactionHash": "0x99c1cbd12d08dd96d078339648c71d8f75a629bcaa1881a2652229cb6c017769",
+  "deployer": "0xf6d8a257638e721d53db3c9883fb6ac97fbcd25c",
+  "contractAddress": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+  "agentId": "0x60b9262456de011f7d15a54cdd8c48baaa8b022f",
+  "valueWei": "0",
+  "creationInputSha256": "56e04837ae212cc25b720f99cddd796526000caf4d17b904111ecb97f5ee779e",
+  "runtimeSha256": "821cbab40b488794a84266305d18ecc62a21b92adcfa55fd5bde501689099c96",
+  "observations": [
+    {
+      "host": "https://bsc-dataseed.bnbchain.org",
+      "depth": 1176,
+      "blockNumber": 136919333,
+      "blockHash": "0xb397eaa3c53885de134a13068e9dc03a29cea1417bdab8f475ea006f1cbaf5aa",
+      "runtimeCheckedAtBlock": 136920489,
+      "blockTime": "2026-12-02T02:37:24.000Z",
+      "gasUsed": "922226",
+      "effectiveGasPriceWei": "50000000",
+      "actualFeeWei": "46111300000000"
+    },
+    {
+      "host": "https://bsc-rpc.publicnode.com",
+      "depth": 1176,
+      "blockNumber": 136919333,
+      "blockHash": "0xb397eaa3c53885de134a13068e9dc03a29cea1417bdab8f475ea006f1cbaf5aa",
+      "runtimeCheckedAtBlock": 136920489,
+      "blockTime": "2026-12-02T02:37:24.000Z",
+      "gasUsed": "922226",
+      "effectiveGasPriceWei": "50000000",
+      "actualFeeWei": "46111300000000"
+    }
+  ],
+  "receiptStatus": "success",
+  "transactionType": "legacy",
+  "deployerNonce": 0,
+  "gasLimit": "1000000",
+  "maxFeeWei": "50000000000000",
+  "actualFeeBNB": "0.0000461113",
+  "compiler": "0.8.30+commit.73712a01",
+  "optimizerRuns": 200,
+  "evmVersion": "paris"
+}
