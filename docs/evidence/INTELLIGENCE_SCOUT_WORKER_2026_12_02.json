@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-02T10:53:50.298Z",
+  "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+  "serviceId": "srv-dc3qqrbl550s73fag4jg",
+  "plan": "starter",
+  "deployment": {
+    "id": "dep-dc7vgn5g1s2s7388vur0",
+    "status": "live",
+    "commit": "44207fe54c54939802d75a57c2f1e787eb5b485f",
+    "finishedAt": "2026-12-02T10:52:44.166391Z",
+    "createdAt": "2026-12-02T10:52:12.966486Z"
+  },
+  "previousDeploymentId": "dep-dc4q6315efls73aakg3g",
+  "otherDirectEnvironmentValuesUnchanged": true,
+  "preservedSettings": {
+    "WORKER_EXECUTION_MODE": "duty_cycle",
+    "WORKER_DUTY_INTERVAL_SECONDS": "43200",
+    "WORKER_DUTY_ACTIVE_SECONDS": "1500",
+    "WORKER_DUTY_NEON_MAX_CU": "2",
+    "WORKER_DUTY_MONTHLY_CU_LIMIT": "70",
+    "ALCHEMY_ENRICHMENT_DAILY_CU_LIMIT": "5000",
+    "ALCHEMY_HISTORICAL_DAILY_CU_LIMIT": "1000",
+    "ALCHEMY_MONTHLY_UNTRACKED_CU": "110000",
+    "PAID_ENRICHMENT_ENABLED": "false",
+    "PAID_DAILY_BUDGET_USD": "0",
+    "TELEGRAM_ENABLED": "false",
+    "TELEGRAM_RESEARCH_DIGEST_ENABLED": "false"
+  },
+  "duty": {
+    "phase": "idle",
+    "next_at": "2026-12-02T16:02:10.483Z",
+    "finished": "2026-12-02T04:25:56.747175+00:00",
+    "exit_code": "0"
+  },
+  "lastExistingCollectionObservation": "2026-12-02T04:25:56.607Z",
+  "existingJobKinds": [
+    "derivatives",
+    "market",
+    "notifications",
+    "operations",
+    "outcomes",
+    "persistence",
+    "registry",
+    "scan"
+  ],
+  "newWorkerReservedExistingWake": true,
+  "telegramDeliveryStateUnchanged": true,
+  "observedScoutSamples": {
+    "samples": 0,
+    "latest_sample": null
+  },
+  "genuineMandateTransactionObserved": false,
+  "unsignedPilotSimulation": {
+    "block": 136984897,
+    "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+    "from": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+    "expectedMandateId": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+    "observations": [
+      {
+        "host": "https://bsc-dataseed.bnbchain.org",
+        "blockHash": "0x711717fa0bf955bcaeafbe0e1cb611e1bf97ab4559e2321f1d02b547d82af1d1",
+        "agentIdBalance": "1",
+        "estimatedGas": "98521",
+        "gasPriceWei": "50000000",
+        "estimatedFeeWei": "4926050000000",
+        "balanceWei": "981531018118332"
+      },
+      {
+        "host": "https://bsc-rpc.publicnode.com",
+        "blockHash": "0x711717fa0bf955bcaeafbe0e1cb611e1bf97ab4559e2321f1d02b547d82af1d1",
+        "agentIdBalance": "1",
+        "estimatedGas": "98521",
+        "gasPriceWei": "50000000",
+        "estimatedFeeWei": "4926050000000",
+        "balanceWei": "981531018118332"
+      }
+    ]
+  }
+}
