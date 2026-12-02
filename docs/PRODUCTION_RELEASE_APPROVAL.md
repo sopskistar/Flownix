@@ -24,7 +24,9 @@ After one approved broadcast, resolve the confirmed receipt on two BNB RPCs and 
 - Configure the actual `INTELLIGENCE_REGISTRY`, `INTELLIGENCE_REGISTRY_RUNTIME_SHA256` and server-only `INTELLIGENCE_BSC_RPC_URL`. Keep existing GitHub OAuth and Neon settings. Keep external portfolio and quote distribution disabled while provider permissions are unresolved. Configure `INTELLIGENCE_ETH_RPC_URL` privately for owner refresh if available. Keep `INTELLIGENCE_AGENT_ID_PILOT` disabled until the genuine session is authorized. `SCOUT_FEED_REGISTRY` on Render is optional.
 - The separate Agentic Wallet `0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036` returned Agent ID balance 1 at block 136793901 on both RPCs. After deployment and production verification, authorize optional Developer Mode for this one-person test. Open the existing PIEVERSE Scout draft on the approved site, simulate the zero-value `createMandate` from that Agentic Wallet and compare the actual verified registry address and commitment in the Binance preview. Approve the exact action on the owner device only after reviewing its fee and scope. Then confirm the canonical receipt, index it and open the activated service. [Pilot runbook](AGENT_ID_PILOT.md)
 
-## Production approval request after mainnet deployment
+## Approved production scope after mainnet deployment
+
+The owner approved all three existing services without plan, spending or duty-setting changes.
 
 The confirmed registry is `0x583693778D5dE49A48EaD8197fE4C454d931e0ca` on BNB Smart Chain. Its canonical deployment block is 136919333. Use the reviewed application revision `44207fe54c54939802d75a57c2f1e787eb5b485f` or a directly descended documentation-only checkpoint. Approval covers the following existing services and operations. [Canonical receipt](https://bscscan.com/tx/0x99c1cbd12d08dd96d078339648c71d8f75a629bcaa1881a2652229cb6c017769) · [Passing CI](https://github.com/sopskistar/Flownix/actions/runs/46647936556)
 
@@ -39,5 +41,7 @@ Set `INTELLIGENCE_REGISTRY=0x583693778d5de49a48ead8197fe4c454d931e0ca` and `INTE
 Wait for BscScan to display the exact verified source before pilot enablement or recruitment. If application promotion fails, restore the last healthy Vercel deployment and disable any newly enabled Scout feed setting. Keep additive migrations and the evidence ledger. No new plan, resource allocation, deployment transaction or spend is part of this request. [Rollout and rollback procedure](DEPLOYMENT.md)
 
 ### Explorer source publication
+
+BscScan confirmed verification for the deployed registry after the owner completed publication. [BscScan verified source](https://bscscan.com/address/0x583693778d5de49a48ead8197fe4c454d931e0ca#code)
 
 The public final form requires a human CAPTCHA. Upload the exact Standard JSON in `artifacts/intelligence/mainnet-standard-input.json`. The form already selects compiler `v0.8.30+commit.73712a01` and MIT. If BscScan requests the constructor argument, enter `00000000000000000000000060b9262456de011f7d15a54cdd8c48baaa8b022f`. After solving the CAPTCHA, select **Verify and Publish**. Confirm the exact-match source and compiler in the contract’s Code tab. [BscScan verification form](https://bscscan.com/verifyContract-solc-json?a=0x583693778d5de49a48ead8197fe4c454d931e0ca&c=v0.8.30%2bcommit.73712a01&lictype=3) · [Contract Code tab](https://bscscan.com/address/0x583693778d5de49a48ead8197fe4c454d931e0ca#code)

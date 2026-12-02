@@ -19,7 +19,7 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 ## BNB mainnet deployment — December 2 UTC
 
 - The owner deployed the registry at `0x583693778D5dE49A48EaD8197fE4C454d931e0ca` in block 136919333 at 02:37:24 UTC. Two RPCs confirmed the same canonical receipt, sender, zero transferred value, creation payload, immutable official Agent ID getter and runtime SHA-256. The transaction used 922,226 gas at 0.05 gwei and paid 0.0000461113 BNB. The registry has no administrator, custody or upgrade mechanism. [Canonical deployment evidence](docs/evidence/INTELLIGENCE_MAINNET_DEPLOYMENT_2026_12_02.json) · [BscScan transaction](https://bscscan.com/tx/0x99c1cbd12d08dd96d078339648c71d8f75a629bcaa1881a2652229cb6c017769)
-- The matching Solidity Standard JSON compiles to the reviewed creation input and ABI. BscScan accepted the address and compiler selection. Its final source publication form requires a human CAPTCHA. Production Neon, Vercel and optional Render changes await separate approval. [Rollout approval](docs/PRODUCTION_RELEASE_APPROVAL.md)
+- The matching Solidity Standard JSON compiles to the reviewed creation input and ABI. The owner submitted the source and BscScan subsequently confirmed verification for the deployed address. Production Neon, Vercel and Render rollout was separately approved. [Rollout approval](docs/PRODUCTION_RELEASE_APPROVAL.md) · [BscScan verified source](https://bscscan.com/address/0x583693778d5de49a48ead8197fe4c454d931e0ca#code)
 
 ## Research release
 
@@ -61,7 +61,7 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 ## Deployment and exact next steps
 
 1. Authorize the documented opt-in Developer Mode flow with one genuine Agent ID holder and the separate production deployment steps. [Participant and operator pilot instructions](docs/AGENT_ID_PILOT.md). Browser injection, mobile dApp and WalletConnect signing remain unverified. Users must never provide session tokens, pairing codes or keys to Flownix.
-2. Complete BscScan source verification using the compiled Standard JSON and the human CAPTCHA. Apply migrations to the target Neon database and promote the existing web app after the separate rollout approval. Confirm provider redistribution rights before enabling indexed public portfolio or quote distribution.
+2. BscScan source verification is confirmed. Apply the approved migrations to the target Neon database and promote the reviewed app on the existing Vercel project. Confirm provider redistribution rights before enabling indexed public portfolio or quote distribution.
 3. Verify real signed mandate activation, finding and independent review. Index genuine eligible events and reconcile the on-chain log window. Binance’s December 9 08:00 UTC deadline and 30 distinct qualifying addresses remain separate from local implementation status.
 4. Add ordinary researcher sessions, user-owned private preferences, Scout notifications, richer portfolio metadata/history, API consumer quotas and time-aligned public finding outcome studies. Advance historical recovery independently of the release.
 
