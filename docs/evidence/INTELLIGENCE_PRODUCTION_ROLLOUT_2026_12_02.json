@@ -1,0 +1,67 @@
+{
+  "observedAt": "2026-12-02T03:39:11+00:00",
+  "domain": "https://flownix.xyz",
+  "applicationRevision": "44207fe54c54939802d75a57c2f1e787eb5b485f",
+  "appliedMigrations": [
+    "0017_public_intelligence.sql",
+    "0018_intelligence_attestation_reorgs.sql",
+    "0019_scout_feed.sql"
+  ],
+  "publishedCaseId": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+  "vercel": {
+    "deploymentId": "dpl_2nPcXFKY476SRBfBm3W6KmPdE733",
+    "previousDeploymentId": "dpl_GjnkGcfxQuT4h7H1ML1XJqEyriXU",
+    "rateLimit": {
+      "ruleId": "rule_flownix_intelligence_api_per_ip_89M5Jz",
+      "pathPrefix": "/api/v1/intelligence/",
+      "windowSeconds": 60,
+      "limitPerIp": 30,
+      "published": true,
+      "liveProbe": {
+        "checkedAt": "2026-12-02T03:38:57.848Z",
+        "counts": {
+          "200": 30,
+          "429": 4
+        },
+        "firstLimited": {
+          "status": 429,
+          "mitigation": "deny",
+          "server": "Vercel"
+        }
+      }
+    },
+    "temporarySmokeBypassRevoked": true,
+    "deployedSourceCommit": "d0a0175daf21e689062626f3b3ed7868f0fafdb5"
+  },
+  "anonymousBrowser": {
+    "publicRoutes": [
+      "/",
+      "/intelligence/alpha",
+      "/intelligence/wallet",
+      "/intelligence/cases"
+    ],
+    "protectedRoutesChecked": 11,
+    "privateApi": "401; empty session",
+    "ownerRoute": "requires login",
+    "sessionCookiesSecure": true,
+    "oauthHandoff": "GitHub authorization request emitted; GitHub page load and real user sign-in remain unverified",
+    "detectedSecretLeak": false,
+    "ownerAuthenticatedSessionChecked": false,
+    "mobileWorkflow": [
+      "Published PIEVERSE case",
+      "Scout on-demand preview",
+      "Proof no-record lookup"
+    ]
+  },
+  "scout": {
+    "unsignedDraftSimulated": true,
+    "pilotEnabledInProduction": false,
+    "scheduledWorkerEnabled": false,
+    "renderBlocker": "Render CLI authentication expired",
+    "scheduledSamplesAtCheck": 0,
+    "simulationBlock": 136927604,
+    "estimatedGas": 98521,
+    "estimatedFeeBNB": "0.00000492605"
+  },
+  "databaseFingerprint": "0680f95e6d42"
+}

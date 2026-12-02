@@ -19,7 +19,14 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 ## BNB mainnet deployment — December 2 UTC
 
 - The owner deployed the registry at `0x583693778D5dE49A48EaD8197fE4C454d931e0ca` in block 136919333 at 02:37:24 UTC. Two RPCs confirmed the same canonical receipt, sender, zero transferred value, creation payload, immutable official Agent ID getter and runtime SHA-256. The transaction used 922,226 gas at 0.05 gwei and paid 0.0000461113 BNB. The registry has no administrator, custody or upgrade mechanism. [Canonical deployment evidence](docs/evidence/INTELLIGENCE_MAINNET_DEPLOYMENT_2026_12_02.json) · [BscScan transaction](https://bscscan.com/tx/0x99c1cbd12d08dd96d078339648c71d8f75a629bcaa1881a2652229cb6c017769)
-- The matching Solidity Standard JSON compiles to the reviewed creation input and ABI. The owner submitted the source and BscScan subsequently confirmed verification for the deployed address. Production Neon, Vercel and Render rollout was separately approved. [Rollout approval](docs/PRODUCTION_RELEASE_APPROVAL.md) · [BscScan verified source](https://bscscan.com/address/0x583693778d5de49a48ead8197fe4c454d931e0ca#code)
+- The matching Solidity Standard JSON compiles to the reviewed creation input and ABI. The owner submitted the source and BscScan subsequently confirmed verification for the deployed address. The owner separately approved the existing Neon, Vercel and Render rollout. [Rollout approval](docs/PRODUCTION_RELEASE_APPROVAL.md) · [BscScan verified source](https://bscscan.com/address/0x583693778d5de49a48ead8197fe4c454d931e0ca#code)
+
+## Public production rollout — December 2 UTC
+
+- Neon fingerprint `0680f95e6d42` received additive migrations 0017–0019 and the verified PIEVERSE launch case. Vercel promoted `dpl_2nPcXFKY476SRBfBm3W6KmPdE733` to `flownix.xyz`. Its predecessor `dpl_GjnkGcfxQuT4h7H1ML1XJqEyriXU` is available for rollback. The deployment used the existing project and plans.
+- Unauthenticated Chromium verified the public homepage, Alpha, Wallet Detective and cases. A separate mobile browser completed the published case → Scout preview → Proof no-record workflow. Owner routes redirected to login, protected API requests returned 401, and GitHub OAuth handoff was emitted. A real owner sign-in still needs the owner session.
+- The published Vercel per-IP firewall rule returned 30 successful responses followed by four HTTP 429 responses in a bounded live run. The candidate smoke test's temporary automation bypass was revoked.
+- The existing Render CLI token expired. No Render setting or duty change was applied. A read-only worker check found zero Scout samples. The genuine Scout mandate is unsigned, and the signing pilot remains disabled pending separate approval. [Production rollout evidence](docs/evidence/INTELLIGENCE_PRODUCTION_ROLLOUT_2026_12_02.json)
 
 ## Research release
 
@@ -29,7 +36,7 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 - Added PostgreSQL migrations 0017–0019 for explicit snapshot/case publication, append-only research and mandate versions, indexed receipts with canonical block reconciliation and the bounded Scout cache. Added the versioned API and fixed database lane limits. See [architecture and operator guide](docs/INTELLIGENCE.md).
 - Inspected the named wallet without trusting the social claim. BNB Chain portfolio coverage was partial. A real PIEVERSE outgoing transfer and balance and a separate BTW balance were verified. No dollar valuation is established. The raw local capture is under `artifacts/intelligence/`. See the [tracked PIEVERSE receipt and balance evidence](docs/evidence/INTELLIGENCE_PIEVERSE_BNB_2026_12_01.json).
 
-- Scheduled Scout uses the existing outcomes job and previously collected canonical transfers. It makes zero extra RPC calls. The dedicated mandate page separates the immediate check and the latest cached worker sample. The optional Render configuration is awaiting approval.
+- Scheduled Scout uses the existing outcomes job and previously collected canonical transfers. It makes zero extra RPC calls. The dedicated mandate page separates the immediate check and the latest cached worker sample. Render activation was approved. The existing CLI session expired and needs the operator to sign in again.
 - Wallet Detective now prioritizes recently observed Alpha contracts inside the existing direct-read budget, tolerates malformed index entries, and exposes sorted case or owner-ledger activity. A fresh read using public RPC confirmed holdings beyond PIEVERSE on both chains. [Fixed-block wallet RPC evidence](docs/evidence/INTELLIGENCE_WALLET_RPC_2026_12_01.json)
 
 ## Validation
@@ -61,8 +68,8 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 ## Deployment and exact next steps
 
 1. Authorize the documented opt-in Developer Mode flow with one genuine Agent ID holder and the separate production deployment steps. [Participant and operator pilot instructions](docs/AGENT_ID_PILOT.md). Browser injection, mobile dApp and WalletConnect signing remain unverified. Users must never provide session tokens, pairing codes or keys to Flownix.
-2. BscScan source verification is confirmed. Apply the approved migrations to the target Neon database and promote the reviewed app on the existing Vercel project. Confirm provider redistribution rights before enabling indexed public portfolio or quote distribution.
+2. BscScan source verification is confirmed. The approved Neon migrations and Vercel promotion are complete. Renew Render authentication before enabling the approved worker setting. Confirm provider redistribution rights before enabling indexed public portfolio or quote distribution.
 3. Verify real signed mandate activation, finding and independent review. Index genuine eligible events and reconcile the on-chain log window. Binance’s December 9 08:00 UTC deadline and 30 distinct qualifying addresses remain separate from local implementation status.
 4. Add ordinary researcher sessions, user-owned private preferences, Scout notifications, richer portfolio metadata/history, API consumer quotas and time-aligned public finding outcome studies. Advance historical recovery independently of the release.
 
-The mainnet registry is deployed. Application promotion, participant recruitment, billing and provider settings still await their respective release decisions. No signing credentials were collected.
+The mainnet registry is deployed. The application is publicly live. A genuine signed Scout pilot and participant recruitment are pending. No signing credentials were collected.
