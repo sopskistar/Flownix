@@ -1,0 +1,78 @@
+{
+  "approvedRevision": "0f32655afbf91b1af604c674dad0fd5142c74b7c",
+  "neon": {
+    "checked_at": "2026-12-03T07:21:35.882Z",
+    "migration_applied": "2026-12-03T07:13:17.175Z",
+    "cache_exists": true
+  },
+  "render": {
+    "deployment": {
+      "id": "dep-dc8hgcec6qcc73f23a30",
+      "status": "live",
+      "commit": "0f32655afbf91b1af604c674dad0fd5142c74b7c",
+      "finishedAt": "2026-12-03T07:21:19.043221Z",
+      "createdAt": "2026-12-03T07:20:17.644722Z"
+    },
+    "plan": "starter",
+    "duty": {
+      "phase": "idle",
+      "next_at": "2026-12-03T16:02:11.894Z",
+      "finished": "2026-12-03T04:25:59.019289+00:00",
+      "exit_code": "0"
+    },
+    "settings": {
+      "WORKER_EXECUTION_MODE": "duty_cycle",
+      "WORKER_DUTY_INTERVAL_SECONDS": "43200",
+      "WORKER_DUTY_ACTIVE_SECONDS": "1500",
+      "WORKER_DUTY_NEON_MAX_CU": "2",
+      "WORKER_DUTY_MONTHLY_CU_LIMIT": "70",
+      "ALCHEMY_ENRICHMENT_DAILY_CU_LIMIT": "5000",
+      "ALCHEMY_HISTORICAL_DAILY_CU_LIMIT": "1000",
+      "ALCHEMY_MONTHLY_UNTRACKED_CU": "110000",
+      "PAID_ENRICHMENT_ENABLED": "false",
+      "PAID_DAILY_BUDGET_USD": "0",
+      "TELEGRAM_ENABLED": "false",
+      "TELEGRAM_RESEARCH_DIGEST_ENABLED": "false"
+    },
+    "scoutBeforeNextWake": {
+      "samples": 1,
+      "latest_sample": "2026-12-03T04:05:19.876Z"
+    },
+    "telegram": [
+      {
+        "status": "delivered",
+        "count": 1,
+        "latest_delivery": "2026-11-27T14:30:25.607Z"
+      }
+    ]
+  },
+  "vercel": {
+    "firstPromotion": "dpl_He3yJU1LjAbnBURZWoukTRp51Zky",
+    "archiveConfiguredPromotion": "dpl_DEBz8BWVe51RCaesnLNhGoaUtKs5",
+    "preRolloutRollback": "dpl_2nPcXFKY476SRBfBm3W6KmPdE733",
+    "publicWalletLookupEnabled": false,
+    "anonymousChromiumFlow": "passed"
+  },
+  "twoEgressWaf": {
+    "startedAt": "2026-12-03T07:55:11.347Z",
+    "receivedAt": "2026-12-03T07:55:19.692Z",
+    "path": "/api/v1/intelligence/cases",
+    "local": {
+      "count200": 30,
+      "count429": 2,
+      "stillLimitedAfterRemote": 429
+    },
+    "independent": {
+      "node": "is1.node.check-host.net",
+      "status": 200,
+      "publishedReport": "https://check-host.net/check-report/5cb83b91k261"
+    }
+  },
+  "archiveConfig": {
+    "checkedAt": "2026-12-03T07:36:43.997Z",
+    "chainId": 56,
+    "endPoint": "existing_authenticated_bsc_archive",
+    "secretUpdated": "INTELLIGENCE_BSC_RPC_URL",
+    "environment": "production"
+  }
+}

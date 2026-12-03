@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-03T07:21:19.020Z",
+  "chainId": 56,
+  "transactionHash": "0xf4e1c66726b037a107a9b8b3e783572d7600b30d6d8aea9a16671ea4928799e0",
+  "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+  "confirmation": {
+    "proof": {
+      "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+      "transaction": "0xf4e1c66726b037a107a9b8b3e783572d7600b30d6d8aea9a16671ea4928799e0",
+      "logIndex": 298,
+      "blockNumber": 137148565,
+      "blockHash": "0x877aa3c5cc1ae210c67334244c29f7a0897c530e8b01011828b5769131f82db0",
+      "blockTime": "2026-12-03T07:17:55.000Z",
+      "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+      "action": "case",
+      "subject": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+      "commitment": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f"
+    },
+    "agentIdBalance": "1",
+    "gasUsed": "51368",
+    "effectiveGasPriceWei": "69001912",
+    "feeWei": "3544490215616"
+  },
+  "independentProviders": [
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org"
+  ],
+  "ownershipReadBlocks": [
+    137148985,
+    137148986
+  ],
+  "ownershipAtExecutionEnforcedByVerifiedRegistry": true,
+  "withinSubmissionWindow": true,
+  "finding": {
+    "hash": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+    "calldata": "0x9a857471353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+    "previews": [
+      {
+        "gas": "104914",
+        "priceWei": "50000000",
+        "feeWei": "5245700000000",
+        "simulation": true
+      },
+      {
+        "gas": "104914",
+        "priceWei": "50000000",
+        "feeWei": "5245700000000",
+        "simulation": true
+      }
+    ]
+  }
+}

@@ -78,6 +78,7 @@ let drainScanAfterRegistry = false;
 let scanAfterMarket = false;
 let maintenanceAfterMarket = false;
 let scansSinceRetry = 0;
+let scansSinceScout = 5;
 let pulseInFlight: Promise<void> | undefined;
 let lastPulseAt = Date.now();
 const platform = ["oracle", "digitalocean", "gcp", "aws", "linux"].includes(
@@ -215,6 +216,7 @@ async function next(
   excluded: string[] = [],
   preferredKinds?: string[],
   retryOnly = false,
+  scoutRegistry?: string,
 ) {
   const allowedKinds =
     process.env.WORKER_JOB_KINDS?.split(",") ?? Object.keys(intervals);
@@ -226,7 +228,15 @@ async function next(
   const kinds = requestedKinds.filter((kind) => !activeJobs.has(kind));
   if (kinds.some((kind) => !Object.hasOwn(intervals, kind)))
     throw Error("INVALID_JOB_KINDS");
-  return claimNextJob(owner, kinds, excluded, sql, retryOnly, diagnosticJobKey);
+  return claimNextJob(
+    owner,
+    kinds,
+    excluded,
+    sql,
+    retryOnly,
+    diagnosticJobKey,
+    scoutRegistry,
+  );
 }
 async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {
   const startedAt = new Date(),
@@ -416,10 +426,22 @@ async function main() {
       const excludedOnce = once
         ? [...seen].filter((key) => key !== "registry")
         : [];
-      let job =
-        scanAfterMarket && allowedKinds.includes("scan")
-          ? await next(excludedOnce, ["registry", "scan"])
-          : null;
+      let job = null;
+      const scoutRegistry = process.env.SCOUT_FEED_REGISTRY?.toLowerCase();
+      if (
+        !diagnosticJobKey &&
+        scoutRegistry &&
+        allowedKinds.includes("scan") &&
+        scansSinceScout >= 5
+      ) {
+        job = await next(excludedOnce, ["registry"]);
+        if (!job) {
+          job = await next(excludedOnce, ["scan"], false, scoutRegistry);
+          scansSinceScout = job ? -1 : 0;
+        }
+      }
+      if (!job && scanAfterMarket && allowedKinds.includes("scan"))
+        job = await next(excludedOnce, ["registry", "scan"]);
       scanAfterMarket = false;
       if (!job && maintenanceAfterMarket) {
         maintenanceAfterMarket = false;
@@ -450,7 +472,10 @@ async function main() {
       if (stopping && drainScanAfterRegistry && job.kind === "scan")
         drainScanAfterRegistry = false;
       seen.add(job.key);
-      if (job.kind === "scan") scansSinceRetry++;
+      if (job.kind === "scan") {
+        scansSinceRetry++;
+        scansSinceScout++;
+      }
       // Binance market pacing is independent from RPC pacing. Keep one
       // market job and one foreground job at most, under this same advisory
       // lock and durable leases. Baseline scans remain strictly serial.

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { expect, it } from "vitest";
+import { claimNextJob } from "../apps/worker/src/scheduler";
 import {
   closeDb,
   sqlClient,
@@ -82,6 +83,27 @@ it.skipIf(!process.env.DATABASE_URL)(
             begin: (run: (savepoint: typeof tx) => Promise<unknown>) =>
               tx.savepoint(run),
           }) as unknown as typeof sql;
+          await tx`INSERT INTO alpha_tokens(id,chain_id,contract,symbol,name,token_id,status,first_seen,last_seen,source,response_hash,metadata)
+            VALUES('other','56',${address("8")},'OTHER','Other stream','other','current',now(),now(),'fixture','fixture','{}')`;
+          await tx`INSERT INTO worker_jobs(key,kind,payload,run_after) VALUES
+            ('scan:other','scan','{"tokenId":"other","chainId":"56"}',now()-interval '2 hours'),
+            ('scan:fixture','scan','{"tokenId":"fixture","chainId":"56"}',now()-interval '1 hour')`;
+          expect(
+            (
+              await claimNextJob(
+                "scout",
+                ["scan"],
+                [],
+                adapter,
+                false,
+                undefined,
+                registry,
+              )
+            )?.key,
+          ).toBe("scan:fixture");
+          expect(
+            (await claimNextJob("baseline", ["scan"], [], adapter))?.key,
+          ).toBe("scan:other");
           expect(await refreshScoutFeed(registry, adapter)).toBe(1);
           expect(await refreshScoutFeed(registry, adapter)).toBe(0);
           expect(
@@ -99,6 +121,18 @@ it.skipIf(!process.env.DATABASE_URL)(
           ).toEqual([]);
           await tx`INSERT INTO intelligence_attestations(registry,tx_hash,log_index,block_number,block_hash,block_time,author,action,subject,commitment)
             VALUES(${registry},${hash("e")},0,13,${hash("7")},now(),${author},'mandate_deactivate',${mandate},${hash("d")})`;
+          await tx`UPDATE worker_jobs SET status='done',run_after=now()-interval '1 hour' WHERE key='scan:fixture'`;
+          expect(
+            await claimNextJob(
+              "scout",
+              ["scan"],
+              [],
+              adapter,
+              false,
+              undefined,
+              registry,
+            ),
+          ).toBeNull();
           await tx`UPDATE intelligence_scout_feed SET refreshed_at=now()-interval '2 hours'`;
           expect(await refreshScoutFeed(registry, adapter)).toBe(0);
           const fresh = sql.json({

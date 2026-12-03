@@ -51,6 +51,8 @@ type Preview = {
   preview: {
     source: string;
     coverage: string;
+    collectionStatus?: "recent" | "stale" | "failed" | "unsupported";
+    coveredThrough?: string | null;
     lastSuccessfulUpdate: string | null;
     generatedAt: string;
     transfers: { transaction: string; logIndex: number; raw: string }[];
@@ -66,14 +68,14 @@ type Preview = {
 function AgenticPilot({
   publication,
   mandate = false,
+  verifyBeforePreview = true,
 }: {
   publication?: unknown;
   mandate?: boolean;
+  verifyBeforePreview?: boolean;
 }) {
   const [prepared, setPrepared] = useState<{
-    registry: string;
-    author: string;
-    block: number;
+    block?: number;
     hash: string;
     previewCommand: string;
   }>();
@@ -105,12 +107,30 @@ function AgenticPilot({
         }
       : publication;
     try {
-      setPrepared(
-        await send("pilot", {
-          publication: next,
-          developerModeChecked: fields.has("modeChecked"),
-        }),
-      );
+      if (verifyBeforePreview) {
+        setPrepared(
+          await send("pilot", {
+            publication: next,
+            developerModeChecked: fields.has("modeChecked"),
+          }),
+        );
+      } else {
+        const draft = await send("draft", next);
+        const author = address(fields, "pilotAuthor");
+        const tx = draft.transaction;
+        if (
+          tx?.chainId !== 56 ||
+          tx.value !== "0x0" ||
+          !/^0x[0-9a-f]{40}$/.test(tx.to) ||
+          !/^0x[0-9a-f]+$/.test(tx.data) ||
+          !/^0x[0-9a-f]{40}$/.test(author)
+        )
+          throw Error("REGISTRY_UNAVAILABLE");
+        setPrepared({
+          hash: draft.hash,
+          previewCommand: `baw contract-call preview --binanceChainId 56 --from ${author} --to ${tx.to} --value 0 --inputData ${tx.data} --json`,
+        });
+      }
       setEnvelope(next);
     } catch (cause) {
       setError(feedback(cause));
@@ -140,7 +160,11 @@ function AgenticPilot({
   }
   return (
     <details>
-      <summary>Optional Agent ID signing pilot</summary>
+      <summary>
+        {verifyBeforePreview
+          ? "Optional Agent ID signing pilot"
+          : "Activate with your Agent ID"}
+      </summary>
       <p>
         Use the exact Agentic Wallet address that holds your Agent ID. On your
         device, check Developer Mode with{" "}
@@ -158,16 +182,26 @@ function AgenticPilot({
           Developer Mode on my device
         </label>
         <button className="button" disabled={busy}>
-          Check Agent ID and prepare preview
+          {verifyBeforePreview
+            ? "Check Agent ID and prepare preview"
+            : "Prepare wallet preview"}
         </button>
       </form>
       {prepared && (
         <div aria-live="polite">
           <p>
-            Agent ID balance verified at BNB Chain block {prepared.block}. The
-            operation carries zero BNB value. Network gas applies.
+            {prepared.block
+              ? `Agent ID balance verified at BNB Chain block ${prepared.block}. `
+              : "Confirm Agent ID ownership and simulation in the Binance preview. "}
+            The operation carries zero BNB value. Network gas applies.
           </p>
           <pre>{prepared.previewCommand}</pre>
+          <details>
+            <summary>
+              Save your original publication JSON for receipt submission
+            </summary>
+            <pre>{JSON.stringify(envelope, null, 2)}</pre>
+          </details>
           <p>
             Run the preview on your device. Review the parsed call, simulation,
             risks and permission changes with the official wallet, then
@@ -316,10 +350,16 @@ export function ScoutPreview({
       {report && (
         <section className="intel-section" aria-live="polite">
           <h2>On-demand results</h2>
-          <p>{report.preview.source}. Coverage is partial.</p>
+          <p>
+            {report.preview.source}. Coverage is {report.preview.coverage}.
+          </p>
           <dl className="intel-kv">
+            <dt>Collection status</dt>
+            <dd>{report.preview.collectionStatus ?? "Unavailable"}</dd>
             <dt>Last collection</dt>
             <dd>{report.preview.lastSuccessfulUpdate ?? "Unavailable"}</dd>
+            <dt>Collected through</dt>
+            <dd>{report.preview.coveredThrough ?? "Unavailable"}</dd>
             <dt>Generated</dt>
             <dd>{report.preview.generatedAt}</dd>
             <dt>Matching transfers</dt>
@@ -348,7 +388,11 @@ export function ScoutPreview({
               <li key={check.id}>{check.observation}</li>
             ))}
           </ul>
-          {pilot && <AgenticPilot publication={configuration} mandate />}
+          <AgenticPilot
+            publication={configuration}
+            mandate
+            verifyBeforePreview={pilot}
+          />
         </section>
       )}
     </>

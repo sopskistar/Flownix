@@ -237,20 +237,34 @@ export async function scoutResults(
       return [{ transaction, source, observedRecipientCount: recipients.size }];
     })
     .slice(0, 8);
-  const [update] =
-    await sqlClient()`SELECT max(available_at) AS collected_at FROM scan_windows
-    WHERE token_id=${token.id} AND complete`;
+  const [collection] = await sqlClient()`SELECT
+    max(w.available_at) AS collected_at, max(w.end_time) AS covered_through,
+    coalesce(bool_or(w.start_time<=${from} AND w.end_time>=${to}), false) AS covers_window,
+    (SELECT status FROM worker_jobs WHERE key='scan:'||${token.id}) AS job_status
+    FROM scan_windows w WHERE w.token_id=${token.id} AND w.complete AND w.available_at<=${to}`;
+  const coveredThrough = collection.covered_through?.toISOString() ?? null;
+  const staleBefore = new Date(
+    Math.max(Date.parse(from), Date.parse(to) - 13 * 3600000),
+  ).toISOString();
+  const collectionStatus =
+    token.status !== "current" || !collection.job_status
+      ? "unsupported"
+      : ["retry", "failed"].includes(collection.job_status)
+        ? "failed"
+        : !coveredThrough || coveredThrough < staleBefore
+          ? "stale"
+          : "recent";
+  const coverage =
+    collection.covers_window && !evidence.truncated ? "complete" : "partial";
   return {
     scope,
     window: { from, to },
     generatedAt: to,
-    coverage: "partial",
+    coverage,
+    collectionStatus,
+    coveredThrough,
     source: "Flownix canonical Alpha transfer, swap and balance observations",
-    lastSuccessfulUpdate:
-      [update?.collected_at?.toISOString(), evidence.lastCollectedAt]
-        .filter(Boolean)
-        .sort()
-        .at(-1) ?? null,
+    lastSuccessfulUpdate: collection.collected_at?.toISOString() ?? null,
     mode: "on_demand",
     monitoring: "on_demand",
     transfers: walletTransfers,

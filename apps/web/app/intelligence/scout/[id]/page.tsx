@@ -33,6 +33,13 @@ export default async function ScoutMandatePage({
   ]);
   if (!current) notFound();
   const events = (feed?.events ?? []) as FeedEvent[];
+  const collectionMessage = {
+    stale: "Collection is stale for this research window.",
+    failed:
+      "The latest collection attempt failed. Previously collected evidence remains available.",
+    unsupported: "This scope is currently outside the scheduled collector.",
+    recent: "A recent confirmed block window was collected.",
+  }[current.collectionStatus];
   return (
     <>
       <header className="intel-intro">
@@ -53,14 +60,24 @@ export default async function ScoutMandatePage({
           </dd>
           <dt>Latest collection</dt>
           <dd>{current.lastSuccessfulUpdate ?? "Unavailable"}</dd>
+          <dt>Collected through</dt>
+          <dd>{current.coveredThrough ?? "Unavailable"}</dd>
         </dl>
       </header>
       <section className="intel-section">
         <h2>On-demand evidence</h2>
+        <p>{collectionMessage}</p>
         <p>
-          {current.transfers.length} transfers in the available{" "}
-          {config.windowHours}-hour sample. Coverage is partial.
+          {current.transfers.length} matching transfers in the{" "}
+          {config.windowHours}-hour window. Coverage is {current.coverage}.
         </p>
+        {current.transfers.length === 0 && (
+          <p>
+            {current.coverage === "complete"
+              ? "No matching transfers were observed within the covered window."
+              : "Uncollected blocks may contain additional activity."}
+          </p>
+        )}
         <ul>
           {current.forensics.map((check) => (
             <li key={check.id}>{check.observation}</li>
@@ -81,7 +98,10 @@ export default async function ScoutMandatePage({
           </p>
         )}
         {feed && !events.length && (
-          <p>No matching confirmed transfers were found in this sample.</p>
+          <p>
+            No matching confirmed transfers were found in this partial sample.
+            Uncollected blocks may contain additional activity.
+          </p>
         )}
         <ul className="intel-ledger">
           {events.map((event) => (
