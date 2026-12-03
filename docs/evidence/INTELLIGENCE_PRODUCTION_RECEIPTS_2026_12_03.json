@@ -74,5 +74,38 @@
     "endPoint": "existing_authenticated_bsc_archive",
     "secretUpdated": "INTELLIGENCE_BSC_RPC_URL",
     "environment": "production"
+  },
+  "anonymousReceiptAcceptance": {
+    "checkedAt": "2026-12-03T14:20:51.400Z",
+    "authenticated": false,
+    "caseRegistration": {
+      "http": 200,
+      "proof": {
+        "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+        "transaction": "0xf4e1c66726b037a107a9b8b3e783572d7600b30d6d8aea9a16671ea4928799e0",
+        "logIndex": 298,
+        "blockNumber": 137148565,
+        "blockHash": "0x877aa3c5cc1ae210c67334244c29f7a0897c530e8b01011828b5769131f82db0",
+        "blockTime": "2026-12-03T07:17:55.000Z",
+        "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+        "action": "case",
+        "subject": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+        "commitment": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f"
+      }
+    },
+    "scoutReplay": {
+      "http": 200,
+      "transaction": "0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1",
+      "activeReportHttp": 200
+    },
+    "walletLookup": {
+      "http": 503,
+      "code": "ALPHA_DISCOVERY_DISABLED"
+    },
+    "findingDraft": {
+      "http": 200,
+      "hash": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+      "matchesCalldata": true
+    }
   }
 }
