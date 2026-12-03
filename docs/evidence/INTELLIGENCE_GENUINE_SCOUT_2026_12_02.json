@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-02T23:51:39.669Z",
+  "chainId": 56,
+  "transactionHash": "0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1",
+  "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+  "confirmation": {
+    "proof": {
+      "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+      "transaction": "0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1",
+      "logIndex": 103,
+      "blockNumber": 137087523,
+      "blockHash": "0x86d365e140a69131a7ae6da2f9b0b1c2efcedecf40860bcba4edb26e9cf7f74f",
+      "blockTime": "2026-12-02T23:39:52.000Z",
+      "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+      "action": "mandate_create",
+      "subject": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+      "commitment": "0x0be39f136237906f11c7cf5d164e9fae28526bcd3f29c0697897d1e045a6d7b1"
+    },
+    "agentIdBalance": "1",
+    "gasUsed": "97551",
+    "effectiveGasPriceWei": "72588204",
+    "feeWei": "7081051888404"
+  },
+  "independentProviders": [
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org"
+  ],
+  "ownershipReadBlocks": [
+    137089066,
+    137089066
+  ],
+  "ownershipAtExecutionEnforcedByVerifiedRegistry": true,
+  "withinSubmissionWindow": true,
+  "indexed": {
+    "id": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+    "hash": "0x0be39f136237906f11c7cf5d164e9fae28526bcd3f29c0697897d1e045a6d7b1",
+    "publicMandate": "https://flownix.xyz/intelligence/scout/0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+    "api": "https://flownix.xyz/api/v1/intelligence/scout/0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+    "method": "Existing application indexer with durable request policy and historical RPC after public POST returned 503",
+    "immediate": {
+      "window": {
+        "from": "2026-12-02T00:04:17.230Z",
+        "to": "2026-12-03T00:04:17.230Z"
+      },
+      "coverage": "partial",
+      "lastSuccessfulUpdate": "2026-11-21T14:50:01.251Z",
+      "matchingTransfers": 0,
+      "forensics": [
+        {
+          "id": "transfer-versus-purchase",
+          "result": "insufficient_data",
+          "observation": "Available data do not establish a swap purchase for these receipts."
+        },
+        {
+          "id": "circular-transfers",
+          "result": "insufficient_data",
+          "observation": "No two- or three-edge return path was observed in the sample."
+        },
+        {
+          "id": "repeated-patterns",
+          "result": "insufficient_data",
+          "observation": "The sample did not meet the three-transaction repetition rule."
+        },
+        {
+          "id": "balance-persistence",
+          "result": "insufficient_data",
+          "observation": "The latest receipt requires a prior and two subsequent canonical samples."
+        },
+        {
+          "id": "evidence-sufficiency",
+          "result": "insufficient_data",
+          "observation": "This dataset can support specific observed events. It leaves broader acquisition, intent and full-window activity unresolved."
+        }
+      ]
+    },
+    "scheduledFeed": null
+  },
+  "tracking": {
+    "provisionallyQualifyingAddresses": 1,
+    "officialOrganizerDetermination": false,
+    "criteria": [
+      "successful Agent ID-gated createMandate on the submitted BNB Chain registry",
+      "within the official submission window",
+      "owner authorized the genuine wallet transaction"
+    ]
+  }
+}

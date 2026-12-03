@@ -1,0 +1,1498 @@
+{
+  "observedAt": "2026-12-02T23:21:37.301Z",
+  "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+  "chainId": "56",
+  "block": {
+    "number": 137085057,
+    "hash": "0x946c9061b98090139d0ae3eeed3d4d54ee389c2519b6fe8bcfeac57f2c3d0fa9",
+    "time": "2026-12-02T23:21:22.000Z"
+  },
+  "hosts": [
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org"
+  ],
+  "tested": 288,
+  "successful": 288,
+  "unknownContracts": [],
+  "nativeRaw": "77063928638325000000",
+  "assets": [
+    {
+      "symbol": "UP",
+      "contract": "0x000008d2175f9aeaddb2430c26f8a6f73c5a0000",
+      "alphaId": "ALPHA_804",
+      "decimals": 18,
+      "raw": "20674155000000000000000000",
+      "amount": "20674155",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "STABLE",
+      "contract": "0x011ebe7d75e2c9d1e0bd0be0bef5c36f0a90075f",
+      "alphaId": "ALPHA_488",
+      "decimals": 18,
+      "raw": "590008428000000000000000000",
+      "amount": "590008428",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "SLX",
+      "contract": "0x02bcc4c181b83a8c0a342bc003389cbecb4bc54d",
+      "alphaId": "ALPHA_978",
+      "decimals": 6,
+      "raw": "2664883000000",
+      "amount": "2664883",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "X",
+      "contract": "0x0510101ec6c49d24ed911f0011e22a0d697ee776",
+      "alphaId": "ALPHA_313",
+      "decimals": 18,
+      "raw": "40000000000000000000000000",
+      "amount": "40000000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CT",
+      "contract": "0x0a092e544da31150b439a1aaa1a3a2214a867f46",
+      "alphaId": "ALPHA_1228",
+      "decimals": 18,
+      "raw": "1081867000000000000000000",
+      "amount": "1081867",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "COAI",
+      "contract": "0x0a8d6c86e1bce73fe4d0bd531e1a567306836ea5",
+      "alphaId": "ALPHA_391",
+      "decimals": 18,
+      "raw": "22462384000000000000000000",
+      "amount": "22462384",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "LISA",
+      "contract": "0x0aa9d742a1e3c4ad2947ebbf268afa15d7c9bfbd",
+      "alphaId": "ALPHA_501",
+      "decimals": 18,
+      "raw": "19977000000000000000000000",
+      "amount": "19977000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CYS",
+      "contract": "0x0c69199c1562233640e0db5ce2c399a88eb507c7",
+      "alphaId": "ALPHA_495",
+      "decimals": 18,
+      "raw": "10569080000000000000000000",
+      "amount": "10569080",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CESS",
+      "contract": "0x0c78d4605c2972e5f989de9019de1fb00c5d3462",
+      "alphaId": "ALPHA_249",
+      "decimals": 18,
+      "raw": "99949999999999900000000000",
+      "amount": "99949999.9999999",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ON",
+      "contract": "0x0e4f6209ed984b21edea43ace6e09559ed051d48",
+      "alphaId": "ALPHA_444",
+      "decimals": 18,
+      "raw": "9938660000000000000000000",
+      "amount": "9938660",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PIEVERSE",
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "alphaId": "ALPHA_469",
+      "decimals": 18,
+      "raw": "10684856000000000000000000",
+      "amount": "10684856",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "BAS",
+      "contract": "0x0f0df6cb17ee5e883eddfef9153fc6036bdb4e37",
+      "alphaId": "ALPHA_328",
+      "decimals": 18,
+      "raw": "10200000000000000000000000",
+      "amount": "10200000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "XTER",
+      "contract": "0x103071da56e7cd95b415320760d6a0ddc4da1ca5",
+      "alphaId": "ALPHA_194",
+      "decimals": 18,
+      "raw": "26151239999999900000000000",
+      "amount": "26151239.9999999",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DGAI",
+      "contract": "0x10d4183389e99233db3cc981c43443ebd28ebd5e",
+      "alphaId": "ALPHA_1185",
+      "decimals": 18,
+      "raw": "1109879940646400000000000",
+      "amount": "1109879.9406464",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "FOREST",
+      "contract": "0x11cf6bf6d87cb0eb9c294fd6cbfec91ee3a1a7d0",
+      "alphaId": "ALPHA_348",
+      "decimals": 18,
+      "raw": "34792045000000000000000000",
+      "amount": "34792045",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RLS",
+      "contract": "0x17ea10b6ae4fde59fdbf471bd28ab9710f508816",
+      "alphaId": "ALPHA_486",
+      "decimals": 18,
+      "raw": "46696800000000000000000000",
+      "amount": "46696800",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SPA",
+      "contract": "0x1a9fd6ec3144da3dd6ea13ec1c25c58423a379b1",
+      "alphaId": "ALPHA_274",
+      "decimals": 18,
+      "raw": "117708403600000000000000000",
+      "amount": "117708403.6",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "NAORIS",
+      "contract": "0x1b379a79c91a540b2bcd612b4d713f31de1b80cc",
+      "alphaId": "ALPHA_301",
+      "decimals": 18,
+      "raw": "14624940000000000000000000",
+      "amount": "14624940",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BASED",
+      "contract": "0x1d28d989f9e3ccb8b15d0cec601734514f958e4d",
+      "alphaId": "ALPHA_837",
+      "decimals": 18,
+      "raw": "767946000000000000000000",
+      "amount": "767946",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "WAI",
+      "contract": "0x1e3dbc0aad9671fdd31e58b2fcc6cf1ca9947994",
+      "alphaId": "ALPHA_319",
+      "decimals": 18,
+      "raw": "39999200000000000000000000",
+      "amount": "39999200",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "REKT",
+      "contract": "0x20482b0b4d9d8f60d3ab432b92f4c4b901a0d10c",
+      "alphaId": "ALPHA_250",
+      "decimals": 18,
+      "raw": "7117046128528000000000000000000",
+      "amount": "7117046128528",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "R2",
+      "contract": "0x223a20e1b83aa3832e78d4b7b132df022e739222",
+      "alphaId": "ALPHA_836",
+      "decimals": 18,
+      "raw": "24999500000000000000000000",
+      "amount": "24999500",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TSLAon",
+      "contract": "0x2494b603319d4d9f9715c9f4496d9e0364b59d93",
+      "alphaId": "ALPHA_745",
+      "decimals": 18,
+      "raw": "40458298000000000000",
+      "amount": "40.458298",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AEON",
+      "contract": "0x277add739c6e0477616948357af9e79fe1ec9b80",
+      "alphaId": "ALPHA_1053",
+      "decimals": 8,
+      "raw": "1135983600000000",
+      "amount": "11359836",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "APR",
+      "contract": "0x299ad4299da5b2b93fba4c96967b040c7f611099",
+      "alphaId": "ALPHA_442",
+      "decimals": 18,
+      "raw": "24573880000000000000000000",
+      "amount": "24573880",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AKE",
+      "contract": "0x2c3a8ee94ddd97244a93bc48298f97d2c412f7db",
+      "alphaId": "ALPHA_331",
+      "decimals": 18,
+      "raw": "2816791597000000000000000000",
+      "amount": "2816791597",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "NODE",
+      "contract": "0x2f714d7b9a035d4ce24af8d9b6091c07e37f43fb",
+      "alphaId": "ALPHA_252",
+      "decimals": 18,
+      "raw": "6788327000000000000000000",
+      "amount": "6788327",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GWEI",
+      "contract": "0x30117e4bc17d7b044194b76a38365c53b72f7d49",
+      "alphaId": "ALPHA_588",
+      "decimals": 18,
+      "raw": "48948725000000000000000000",
+      "amount": "48948725",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TAIKO",
+      "contract": "0x30c60b20c25b2810ca524810467a0c342294fc61",
+      "alphaId": "ALPHA_207",
+      "decimals": 18,
+      "raw": "85830000000000000000000",
+      "amount": "85830",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "NEX",
+      "contract": "0x365de036a1f7dccb621530d517133521debb2013",
+      "alphaId": "ALPHA_971",
+      "decimals": 18,
+      "raw": "362188433583000000000000000000",
+      "amount": "362188433583",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MLK",
+      "contract": "0x374c5fb7979d5fdbaad2d95409e235e5cbdfd43c",
+      "alphaId": "ALPHA_324",
+      "decimals": 8,
+      "raw": "21245600000000",
+      "amount": "212456",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AVAIL",
+      "contract": "0x39702843a6733932ec7ce0dde404e5a6dbd8c989",
+      "alphaId": "ALPHA_237",
+      "decimals": 18,
+      "raw": "147611480000000000000000000",
+      "amount": "147611480",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "IDOL",
+      "contract": "0x3b4de3c7855c03bb9f50ea252cd2c9fa1125ab07",
+      "alphaId": "ALPHA_223",
+      "decimals": 18,
+      "raw": "154413253000000000000000000",
+      "amount": "154413253",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TMX",
+      "contract": "0x3c2f61f2e27c865981d2e7aaf6b2cdf823030039",
+      "alphaId": "ALPHA_1107",
+      "decimals": 18,
+      "raw": "26161834420000000000000000",
+      "amount": "26161834.42",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "UAI",
+      "contract": "0x3e5d4f8aee0d9b3082d5f6da5d6e225d17ba9ea0",
+      "alphaId": "ALPHA_461",
+      "decimals": 18,
+      "raw": "47939626000000000000000000",
+      "amount": "47939626",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "OL",
+      "contract": "0x3f160760535eb715d5809a26cf55408a2d9844c1",
+      "alphaId": "ALPHA_218",
+      "decimals": 18,
+      "raw": "38106450000000000000000000",
+      "amount": "38106450",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ROAM",
+      "contract": "0x3fefe29da25bea166fb5f6ade7b5976d2b0e586b",
+      "alphaId": "ALPHA_226",
+      "decimals": 6,
+      "raw": "146621000000",
+      "amount": "146621",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "UB",
+      "contract": "0x40b8129b786d766267a7a118cf8c07e31cdb6fde",
+      "alphaId": "ALPHA_370",
+      "decimals": 18,
+      "raw": "149649133000000000000000000",
+      "amount": "149649133",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "BTW",
+      "contract": "0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+      "alphaId": "ALPHA_778",
+      "decimals": 18,
+      "raw": "248810619000000000000000000",
+      "amount": "248810619",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "INX",
+      "contract": "0x45f55b46689402583073ff227b6ac20520052a24",
+      "alphaId": "ALPHA_638",
+      "decimals": 18,
+      "raw": "27100000000000000000000",
+      "amount": "27100",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PIGGY",
+      "contract": "0x46345336e7c5c89bd15d557203040f2c1ab4dd18",
+      "alphaId": "ALPHA_621",
+      "decimals": 18,
+      "raw": "2489256000000000000000000",
+      "amount": "2489256",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GRVT",
+      "contract": "0x46f2564e0fa8248d15125e7e54173cfbdef91be7",
+      "alphaId": "ALPHA_1067",
+      "decimals": 18,
+      "raw": "16334002000000000000000",
+      "amount": "16334.002",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "LIGHT",
+      "contract": "0x477c2c0459004e3354ba427fa285d7c053203c0e",
+      "alphaId": "ALPHA_396",
+      "decimals": 6,
+      "raw": "4199850000000",
+      "amount": "4199850",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RTX",
+      "contract": "0x4829a1d1fb6ded1f81d26868ab8976648baf9893",
+      "alphaId": "ALPHA_503",
+      "decimals": 18,
+      "raw": "21503000000000000000000",
+      "amount": "21503",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "COLLECT",
+      "contract": "0x4b3d30992f003c8167699735f5ab2831b2a087d3",
+      "alphaId": "ALPHA_506",
+      "decimals": 18,
+      "raw": "92380000043180000000000000",
+      "amount": "92380000.04318",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RHEA",
+      "contract": "0x4c067de26475e1cefee8b8d1f6e2266b33a2372e",
+      "alphaId": "ALPHA_299",
+      "decimals": 18,
+      "raw": "30000000000000000000000000",
+      "amount": "30000000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BTG",
+      "contract": "0x4c9027e10c5271efca82379d3123917ae3f2374e",
+      "alphaId": "ALPHA_406",
+      "decimals": 18,
+      "raw": "497921000000000000000000",
+      "amount": "497921",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "QAIT",
+      "contract": "0x4d41a5d412f4ef44a35b9f53b06db65ede249493",
+      "alphaId": "ALPHA_980",
+      "decimals": 8,
+      "raw": "617144600000000",
+      "amount": "6171446",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "O",
+      "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "alphaId": "ALPHA_991",
+      "decimals": 18,
+      "raw": "7902075702000000000000000",
+      "amount": "7902075.702",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BOB",
+      "contract": "0x52b5fb4b0f6572b8c44d0251cc224513ac5eb7e7",
+      "alphaId": "ALPHA_473",
+      "decimals": 18,
+      "raw": "80952123000000000000000000",
+      "amount": "80952123",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AIA",
+      "contract": "0x53ec33cd4fa46b9eced9ca3f6db626c5ffcd55cc",
+      "alphaId": "ALPHA_496",
+      "decimals": 9,
+      "raw": "4927013400000000",
+      "amount": "4927013.4",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZEST",
+      "contract": "0x5506599c722389a60580b5213ea1da60d64754a1",
+      "alphaId": "ALPHA_970",
+      "decimals": 18,
+      "raw": "7491200000000000000000000",
+      "amount": "7491200",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AIOT",
+      "contract": "0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5",
+      "alphaId": "ALPHA_158",
+      "decimals": 18,
+      "raw": "32699840000000000000000000",
+      "amount": "32699840",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CYC",
+      "contract": "0x5845684b49aef79a5c0f887f50401c247dca7ac6",
+      "alphaId": "ALPHA_306",
+      "decimals": 18,
+      "raw": "19999200000120000000000000",
+      "amount": "19999200.00012",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BSB",
+      "contract": "0x595deaad1eb5476ff1e649fdb7efc36f1e4679cc",
+      "alphaId": "ALPHA_790",
+      "decimals": 18,
+      "raw": "1428441000000000000000000",
+      "amount": "1428441",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BULLA",
+      "contract": "0x595e21b20e78674f8a64c1566a20b2b316bc3511",
+      "alphaId": "ALPHA_240",
+      "decimals": 18,
+      "raw": "18399002000000000000000000",
+      "amount": "18399002",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "FUEL",
+      "contract": "0x5c8daeabc57e9249606d3bd6d1e097ef492ea3c5",
+      "alphaId": "ALPHA_251",
+      "decimals": 9,
+      "raw": "103842604000000000",
+      "amount": "103842604",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GOATED",
+      "contract": "0x5d7909f951436d4e6974d841316057df3a622962",
+      "alphaId": "ALPHA_395",
+      "decimals": 18,
+      "raw": "4990626391952000000000000",
+      "amount": "4990626.391952",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AGT",
+      "contract": "0x5dbde81fce337ff4bcaaee4ca3466c00aecae274",
+      "alphaId": "ALPHA_191",
+      "decimals": 18,
+      "raw": "122676524000000000000000000",
+      "amount": "122676524",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MGO",
+      "contract": "0x5e0d6791edbeeba6a14d1d38e2b8233257118eb1",
+      "alphaId": "ALPHA_242",
+      "decimals": 9,
+      "raw": "6803202000000000",
+      "amount": "6803202",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "IN",
+      "contract": "0x61fac5f038515572d6f42d4bcb6b581642753d50",
+      "alphaId": "ALPHA_312",
+      "decimals": 18,
+      "raw": "58322000000000000000000",
+      "amount": "58322",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "HANA",
+      "contract": "0x6261963ebe9ff014aad10ecc3b0238d4d04e8353",
+      "alphaId": "ALPHA_394",
+      "decimals": 18,
+      "raw": "7499260000000000000000000",
+      "amount": "7499260",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DEBIT",
+      "contract": "0x66661c7229901f568f16bd1551b3ba826f83ce49",
+      "alphaId": "ALPHA_1108",
+      "decimals": 18,
+      "raw": "2094491000000000000000000",
+      "amount": "2094491",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TOSHI",
+      "contract": "0x6a2608dabe09bc1128eec7275b92dfb939d5db3f",
+      "alphaId": "ALPHA_303",
+      "decimals": 18,
+      "raw": "1327651000000000000000000",
+      "amount": "1327651",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ANOME",
+      "contract": "0x6bc3855827fa6ee1229c937a26bb9fca1a0ffbf0",
+      "alphaId": "ALPHA_433",
+      "decimals": 18,
+      "raw": "37058681000000000000000000",
+      "amount": "37058681",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CROSS",
+      "contract": "0x6bf62ca91e397b5a7d1d6bce97d9092065d7a510",
+      "alphaId": "ALPHA_259",
+      "decimals": 18,
+      "raw": "98937000000000000000000",
+      "amount": "98937",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ALEO",
+      "contract": "0x6cfffa5bfd4277a04d83307feedfe2d18d944dd2",
+      "alphaId": "ALPHA_373",
+      "decimals": 6,
+      "raw": "63396000000",
+      "amount": "63396",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ACU",
+      "contract": "0x6ef2ffb38d64afe18ce782da280b300e358cfeaf",
+      "alphaId": "ALPHA_587",
+      "decimals": 12,
+      "raw": "4657225001000000000",
+      "amount": "4657225.001",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ST",
+      "contract": "0x70be40667385500c5da7f108a022e21b606045dd",
+      "alphaId": "ALPHA_889",
+      "decimals": 18,
+      "raw": "6671044000000000000000000",
+      "amount": "6671044",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "EDGE",
+      "contract": "0x70f2eadf1ca1969ff42b0c78e9da519e8937cbaf",
+      "alphaId": "ALPHA_838",
+      "decimals": 18,
+      "raw": "166726000000000000000000",
+      "amount": "166726",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DOOD",
+      "contract": "0x722294f6c97102fb0ddb5b907c8d16bdeab3f6d9",
+      "alphaId": "ALPHA_177",
+      "decimals": 18,
+      "raw": "1844215000000000000000000",
+      "amount": "1844215",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "APM",
+      "contract": "0x72a22faa6a522c81a8f5d508381e18af3da0921e",
+      "alphaId": "ALPHA_1189",
+      "decimals": 18,
+      "raw": "249985000000000000000000000",
+      "amount": "249985000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "XAN",
+      "contract": "0x7427bd9542e64d1ac207a540cfce194b7390a07f",
+      "alphaId": "ALPHA_399",
+      "decimals": 18,
+      "raw": "46000000000000000000000",
+      "amount": "46000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MPLX",
+      "contract": "0x75a5863a19af60ec0098d62ed8c34cc594fb470f",
+      "alphaId": "ALPHA_261",
+      "decimals": 6,
+      "raw": "5594822000000",
+      "amount": "5594822",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ESIM",
+      "contract": "0x7765a659c5b0cfbfd9fbc2ef2298b75a598f2d2d",
+      "alphaId": "ALPHA_509",
+      "decimals": 18,
+      "raw": "14999125000000000000000000",
+      "amount": "14999125",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BABYSHARK",
+      "contract": "0x777bf78ad4546b61607a17bf4a1977dbbea98c28",
+      "alphaId": "ALPHA_935",
+      "decimals": 18,
+      "raw": "4489960000000000000000000",
+      "amount": "4489960",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "B2",
+      "contract": "0x783c3f003f172c6ac5ac700218a357d2d66ee2a2",
+      "alphaId": "ALPHA_162",
+      "decimals": 18,
+      "raw": "4410776000000000000000000",
+      "amount": "4410776",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PUNDIAI",
+      "contract": "0x7a986ba67227acfab86385ff33436a80e2bb4cc5",
+      "alphaId": "ALPHA_291",
+      "decimals": 18,
+      "raw": "591899630620250000000000",
+      "amount": "591899.63062025",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BLESS",
+      "contract": "0x7c8217517ed4711fe2deccdfeffe8d906b9ae11f",
+      "alphaId": "ALPHA_389",
+      "decimals": 9,
+      "raw": "27560168670000000",
+      "amount": "27560168.67",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MIA",
+      "contract": "0x7cea5b9548a4b48cf9551813ef9e73de916e41e0",
+      "alphaId": "ALPHA_302",
+      "decimals": 18,
+      "raw": "4984260000000000000000000",
+      "amount": "4984260",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "LAB",
+      "contract": "0x7ec43cf65f1663f820427c62a5780b8f2e25593a",
+      "alphaId": "ALPHA_428",
+      "decimals": 18,
+      "raw": "5990334000000000000000000",
+      "amount": "5990334",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ARTX",
+      "contract": "0x8105743e8a19c915a604d7d9e7aa3a060a4c2c32",
+      "alphaId": "ALPHA_474",
+      "decimals": 18,
+      "raw": "8862632000000000000000000",
+      "amount": "8862632",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "P",
+      "contract": "0x810df4c7daf4ee06ae7c621d0680e73a505c9a06",
+      "alphaId": "ALPHA_408",
+      "decimals": 18,
+      "raw": "39999500000000000000000000",
+      "amount": "39999500",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AIO",
+      "contract": "0x81a7da4074b8e0ed51bea40f9dcbdf4d9d4832b4",
+      "alphaId": "ALPHA_361",
+      "decimals": 18,
+      "raw": "27565750000000000000000000",
+      "amount": "27565750",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CLO",
+      "contract": "0x81d3a238b02827f62b9f390f947d36d4a5bf89d2",
+      "alphaId": "ALPHA_429",
+      "decimals": 18,
+      "raw": "7965313000000000000000000",
+      "amount": "7965313",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GAME",
+      "contract": "0x825459139c897d769339f295e962396c4f9e4a4d",
+      "alphaId": "ALPHA_316",
+      "decimals": 18,
+      "raw": "116263985000000000000000000",
+      "amount": "116263985",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "42",
+      "contract": "0x834baf4f7832cc3c00734ddb2e0c61c68d975822",
+      "alphaId": "ALPHA_445",
+      "decimals": 18,
+      "raw": "34980000000000000000000000",
+      "amount": "34980000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SIGMA",
+      "contract": "0x85375d3e9c4a39350f1140280a8b0de6890a40e7",
+      "alphaId": "ALPHA_439",
+      "decimals": 18,
+      "raw": "16874750000000000000000000",
+      "amount": "16874750",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZTC",
+      "contract": "0x87033d521f1a5db206860f2688ca161719f85187",
+      "alphaId": "ALPHA_511",
+      "decimals": 18,
+      "raw": "420000000000000000000000000",
+      "amount": "420000000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "VOOI",
+      "contract": "0x876cecb73c9ed1b1526f8e35c6a5a51a31bcf341",
+      "alphaId": "ALPHA_502",
+      "decimals": 18,
+      "raw": "19990000000000000000000000",
+      "amount": "19990000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PUBLIC",
+      "contract": "0x87aa6aeb62ff128aaa96e275d7b24cd12a72aba1",
+      "alphaId": "ALPHA_322",
+      "decimals": 18,
+      "raw": "19996130000000000000000000",
+      "amount": "19996130",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SPACE",
+      "contract": "0x87acfa3fd7a6e0d48677d070644d76905c2bdc00",
+      "alphaId": "ALPHA_606",
+      "decimals": 18,
+      "raw": "120960000000000000000000",
+      "amount": "120960",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PUFFER",
+      "contract": "0x87d00066cf131ff54b72b134a217d5401e5392b6",
+      "alphaId": "ALPHA_180",
+      "decimals": 18,
+      "raw": "20548371000000000000000000",
+      "amount": "20548371",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "VELVET",
+      "contract": "0x8b194370825e37b33373e74a41009161808c1488",
+      "alphaId": "ALPHA_267",
+      "decimals": 18,
+      "raw": "19787668000000000000000000",
+      "amount": "19787668",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MUon",
+      "contract": "0x8b6acf6041a81567f012ff6a4c6d96d5818d74bf",
+      "alphaId": "ALPHA_786",
+      "decimals": 18,
+      "raw": "29965846950000000000",
+      "amount": "29.96584695",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZENT",
+      "contract": "0x8c321c2e323bc26c01df0dc62311482a1256fdf5",
+      "alphaId": "ALPHA_346",
+      "decimals": 18,
+      "raw": "867956000000000000000000",
+      "amount": "867956",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "STBL",
+      "contract": "0x8dedf84656fa932157e27c060d8613824e7979e3",
+      "alphaId": "ALPHA_376",
+      "decimals": 18,
+      "raw": "178535649690000000000000000",
+      "amount": "178535649.69",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "STAR",
+      "contract": "0x8fce7206e3043dd360f115afa956ee31b90b787c",
+      "alphaId": "ALPHA_359",
+      "decimals": 18,
+      "raw": "14035401000000000000000000",
+      "amount": "14035401",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SENTIS",
+      "contract": "0x8fd0d741e09a98e82256c63f25f90301ea71a83e",
+      "alphaId": "ALPHA_459",
+      "decimals": 18,
+      "raw": "30908160000000000000000000",
+      "amount": "30908160",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "IRYS",
+      "contract": "0x91152b4ef635403efbae860edd0f8c321d7c035d",
+      "alphaId": "ALPHA_479",
+      "decimals": 18,
+      "raw": "2272090000000000000000000",
+      "amount": "2272090",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TRADOOR",
+      "contract": "0x9123400446a56176eb1b6be9ee5cf703e409f492",
+      "alphaId": "ALPHA_356",
+      "decimals": 18,
+      "raw": "1467296000000000000000000",
+      "amount": "1467296",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AB",
+      "contract": "0x95034f653d5d161890836ad2b6b8cc49d14e029a",
+      "alphaId": "ALPHA_217",
+      "decimals": 18,
+      "raw": "4783071000000000000000000",
+      "amount": "4783071",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AIN",
+      "contract": "0x9558a9254890b2a8b057a789f413631b9084f4a3",
+      "alphaId": "ALPHA_260",
+      "decimals": 18,
+      "raw": "28457874000000000000000000",
+      "amount": "28457874",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RAVE",
+      "contract": "0x97693439ea2f0ecdeb9135881e49f354656a911c",
+      "alphaId": "ALPHA_497",
+      "decimals": 18,
+      "raw": "11200643000000000000000000",
+      "amount": "11200643",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BOOP",
+      "contract": "0x9a70815dfb644a24b57358e1041f8d0324c8f6e1",
+      "alphaId": "ALPHA_168",
+      "decimals": 18,
+      "raw": "22730238000000000000000000",
+      "amount": "22730238",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RWA",
+      "contract": "0x9c8b5ca345247396bdfac0395638ca9045c6586e",
+      "alphaId": "ALPHA_198",
+      "decimals": 18,
+      "raw": "228642442702987000000000000",
+      "amount": "228642442.702987",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "POWER",
+      "contract": "0x9dc44ae5be187eca9e2a67e33f27a4c91cea1223",
+      "alphaId": "ALPHA_487",
+      "decimals": 18,
+      "raw": "1258465000000000000000000",
+      "amount": "1258465",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MERL",
+      "contract": "0xa0c56a8c0692bd10b3fa8f8ba79cf5332b7107f9",
+      "alphaId": "ALPHA_195",
+      "decimals": 18,
+      "raw": "2859472000000000000000000",
+      "amount": "2859472",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZEUS",
+      "contract": "0xa2be3e48170a60119b5f0400c65f65f3158fbeee",
+      "alphaId": "ALPHA_372",
+      "decimals": 6,
+      "raw": "290980000000",
+      "amount": "290980",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "POP",
+      "contract": "0xa3cfb853339b77f385b994799b015cb04b208fe6",
+      "alphaId": "ALPHA_366",
+      "decimals": 18,
+      "raw": "299680000000000000000000000",
+      "amount": "299680000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "FROGGIE",
+      "contract": "0xa45f5eb48cecd034751651aeeda6271bd5df8888",
+      "alphaId": "ALPHA_386",
+      "decimals": 18,
+      "raw": "76000000000000000000000",
+      "amount": "76000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BGSC",
+      "contract": "0xa4b68d48d7bc6f04420e8077e6f74bdef809dea3",
+      "alphaId": "ALPHA_253",
+      "decimals": 18,
+      "raw": "748992900000000000000000000",
+      "amount": "748992900",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GUA",
+      "contract": "0xa5c8e1513b6a08334b479fe4d71f1253259469be",
+      "alphaId": "ALPHA_483",
+      "decimals": 18,
+      "raw": "31015399100000000000000000",
+      "amount": "31015399.1",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BAY",
+      "contract": "0xa7bef5abd9265ab97ee43d2fc4a56e0ba25aca25",
+      "alphaId": "ALPHA_452",
+      "decimals": 18,
+      "raw": "229633720000000000",
+      "amount": "0.22963372",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DNA",
+      "contract": "0xa991f61940095aea0724ef54077223b048c5cf7b",
+      "alphaId": "ALPHA_1247",
+      "decimals": 18,
+      "raw": "18974656000000000000000000",
+      "amount": "18974656",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "EVAA",
+      "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "alphaId": "ALPHA_409",
+      "decimals": 18,
+      "raw": "613119000000000000000000",
+      "amount": "613119",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "IR",
+      "contract": "0xace9de5af92eb82a97a5973b00eff85024bdcb39",
+      "alphaId": "ALPHA_500",
+      "decimals": 18,
+      "raw": "1137000000000000000000000",
+      "amount": "1137000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ASP",
+      "contract": "0xad8c787992428cd158e451aab109f724b6bc36de",
+      "alphaId": "ALPHA_290",
+      "decimals": 18,
+      "raw": "5472417000000000000000000",
+      "amount": "5472417",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TRIA",
+      "contract": "0xb0b92de23baa85fb06208277e925ced53edab482",
+      "alphaId": "ALPHA_669",
+      "decimals": 18,
+      "raw": "169000000000000000000000",
+      "amount": "169000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DOS",
+      "contract": "0xb0f09ea9ae0515c3551080d4a745c8115aa30e37",
+      "alphaId": "ALPHA_1086",
+      "decimals": 18,
+      "raw": "19426700000000000000000000",
+      "amount": "19426700",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "FIGHT",
+      "contract": "0xb2d97c4ed2d0ef452654f5cab3da3735b5e6f3ab",
+      "alphaId": "ALPHA_604",
+      "decimals": 18,
+      "raw": "161569800000000000000000000",
+      "amount": "161569800",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TAC",
+      "contract": "0xb305e6954e4e0cd021c06ec355681abc8a00dbd7",
+      "alphaId": "ALPHA_1129",
+      "decimals": 18,
+      "raw": "36624565000000000000000000",
+      "amount": "36624565",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RICE",
+      "contract": "0xb5761f36fdfe2892f1b54bc8ee8babb2a1b698d3",
+      "alphaId": "ALPHA_326",
+      "decimals": 18,
+      "raw": "32785578000000000000000000",
+      "amount": "32785578",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "WOD",
+      "contract": "0xb994882a1b9bd98a71dd6ea5f61577c42848b0e8",
+      "alphaId": "ALPHA_347",
+      "decimals": 18,
+      "raw": "15000000000000000000000",
+      "amount": "15000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "LOT",
+      "contract": "0xbfe78de7d1c51e0868501d5fa3e88e674c79acdd",
+      "alphaId": "ALPHA_238",
+      "decimals": 18,
+      "raw": "40000000000000000000000000",
+      "amount": "40000000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "Q",
+      "contract": "0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
+      "alphaId": "ALPHA_349",
+      "decimals": 18,
+      "raw": "62500000000000000000000",
+      "amount": "62500",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CARV",
+      "contract": "0xc08cd26474722ce93f4d0c34d16201461c10aa8c",
+      "alphaId": "ALPHA_241",
+      "decimals": 18,
+      "raw": "170350100000000000000000",
+      "amount": "170350.1",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RION",
+      "contract": "0xc0c240c870606a5cb3150795e2d0dfff9f1f7456",
+      "alphaId": "ALPHA_278",
+      "decimals": 18,
+      "raw": "2501468000000000000000000",
+      "amount": "2501468",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "GAIB",
+      "contract": "0xc19d38925f9f645337b1d1f37baf3c0647a48e50",
+      "alphaId": "ALPHA_472",
+      "decimals": 18,
+      "raw": "9995700000000000000000000",
+      "amount": "9995700",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "TCOM",
+      "contract": "0xc23db46993f643f1fa0494cd30f9f43505885d84",
+      "alphaId": "ALPHA_323",
+      "decimals": 18,
+      "raw": "19999400000000000000000000",
+      "amount": "19999400",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "NB",
+      "contract": "0xc2bd425a63800731e3ae42b6596bdd783299fcb1",
+      "alphaId": "ALPHA_450",
+      "decimals": 18,
+      "raw": "19882115000000000000000000",
+      "amount": "19882115",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "NUMI",
+      "contract": "0xc61eb549acf4a05ed6e3fe0966f5e213b23541ce",
+      "alphaId": "ALPHA_387",
+      "decimals": 18,
+      "raw": "10054850000000000000000000",
+      "amount": "10054850",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "CNPY",
+      "contract": "0xc69b16cf18cea1e5d0bb6a1a9db802097790ddd2",
+      "alphaId": "ALPHA_1155",
+      "decimals": 6,
+      "raw": "6887830030000",
+      "amount": "6887830.03",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZKJ",
+      "contract": "0xc71b5f631354be6853efe9c3ab6b9590f8302e81",
+      "alphaId": "ALPHA_173",
+      "decimals": 18,
+      "raw": "16841985648161800000000000",
+      "amount": "16841985.6481618",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "IAUon",
+      "contract": "0xcb2a0f46f67dc4c58a316f1c008edef5c2311795",
+      "alphaId": "ALPHA_789",
+      "decimals": 18,
+      "raw": "181060140000000000000",
+      "amount": "181.06014",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DL",
+      "contract": "0xcd806d0eb9465020994c9e977cbe34fe430172ae",
+      "alphaId": "ALPHA_384",
+      "decimals": 18,
+      "raw": "149995000000000000000000000",
+      "amount": "149995000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BEAT",
+      "contract": "0xcf3232b85b43bca90e51d38cc06cc8bb8c8a3e36",
+      "alphaId": "ALPHA_451",
+      "decimals": 18,
+      "raw": "19223157000000000000000000",
+      "amount": "19223157",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "PRL",
+      "contract": "0xd20fb09a49a8e75fef536a2dbc68222900287bac",
+      "alphaId": "ALPHA_823",
+      "decimals": 8,
+      "raw": "556400000000000",
+      "amount": "5564000",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "AOP",
+      "contract": "0xd5df4d260d7a0145f655bcbf3b398076f21016c7",
+      "alphaId": "ALPHA_382",
+      "decimals": 18,
+      "raw": "44853150000000000000000000",
+      "amount": "44853150",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ARX",
+      "contract": "0xd5f6ef5deabe61e6d5cdb49bfb6f156f2c1ca715",
+      "alphaId": "ALPHA_993",
+      "decimals": 18,
+      "raw": "3039714000000000000000000",
+      "amount": "3039714",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MYX",
+      "contract": "0xd82544bf0dfe8385ef8fa34d67e6e4940cc63e16",
+      "alphaId": "ALPHA_171",
+      "decimals": 18,
+      "raw": "34551667000000000000000000",
+      "amount": "34551667",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "XPIN",
+      "contract": "0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6",
+      "alphaId": "ALPHA_334",
+      "decimals": 18,
+      "raw": "3262880244000000000000000000",
+      "amount": "3262880244",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "RIVER",
+      "contract": "0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+      "alphaId": "ALPHA_381",
+      "decimals": 18,
+      "raw": "162333000500000000000000",
+      "amount": "162333.0005",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ZRC",
+      "contract": "0xdac991621fd8048d9f235324780abd6c3ad26421",
+      "alphaId": "ALPHA_211",
+      "decimals": 18,
+      "raw": "201592243000000000000000000",
+      "amount": "201592243",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BEE",
+      "contract": "0xdb6f1f098b55e36b036603c8e54663a8d907d6e1",
+      "alphaId": "ALPHA_235",
+      "decimals": 18,
+      "raw": "36875068000000000000000000",
+      "amount": "36875068",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BILL",
+      "contract": "0xdf24f8c21cb404b3031a450d8e049d6e39fc1fa5",
+      "alphaId": "ALPHA_953",
+      "decimals": 18,
+      "raw": "82957253904000000000000000",
+      "amount": "82957253.904",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "XNY",
+      "contract": "0xe3225e11cab122f1a126a28997788e5230838ab9",
+      "alphaId": "ALPHA_289",
+      "decimals": 18,
+      "raw": "84998000564416700000000000",
+      "amount": "84998000.5644167",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "XCX",
+      "contract": "0xe32f9e8f7f7222fcd83ee0fc68baf12118448eaf",
+      "alphaId": "ALPHA_317",
+      "decimals": 18,
+      "raw": "20000010000000000000000000",
+      "amount": "20000010",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SQD",
+      "contract": "0xe50e3d1a46070444f44df911359033f2937fcc13",
+      "alphaId": "ALPHA_209",
+      "decimals": 18,
+      "raw": "285740995780000000000000",
+      "amount": "285740.99578",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "SHARE",
+      "contract": "0xe5e5e1d77125fc910d8f39cdd55b7a24ec69ce34",
+      "alphaId": "ALPHA_1287",
+      "decimals": 18,
+      "raw": "89997040000000000000000000",
+      "amount": "89997040",
+      "independentlyVerified": true
+    },
+    {
+      "symbol": "TAKE",
+      "contract": "0xe747e54783ba3f77a8e5251a3cba19ebe9c0e197",
+      "alphaId": "ALPHA_337",
+      "decimals": 18,
+      "raw": "30488463000000000000000000",
+      "amount": "30488463",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "JCT",
+      "contract": "0xea37a8de1de2d9d10772eeb569e28bfa5cb17707",
+      "alphaId": "ALPHA_466",
+      "decimals": 18,
+      "raw": "256246930000000000000000000",
+      "amount": "256246930",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BLUAI",
+      "contract": "0xed9ae3def8d6f052971bb8b6d1975ff267cf9aad",
+      "alphaId": "ALPHA_438",
+      "decimals": 18,
+      "raw": "113081210000000000000000000",
+      "amount": "113081210",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "KII",
+      "contract": "0xeec6574eabba52bac3f0277f2cd5ac7e67197886",
+      "alphaId": "ALPHA_1088",
+      "decimals": 18,
+      "raw": "30406343000000000000000000",
+      "amount": "30406343",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "ESPORTS",
+      "contract": "0xf39e4b21c84e737df08e2c3b32541d856f508e48",
+      "alphaId": "ALPHA_283",
+      "decimals": 18,
+      "raw": "34290400000000000000000000",
+      "amount": "34290400",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "KGEN",
+      "contract": "0xf3d5b4c34ed623478cc5141861776e6cf7ae3a1e",
+      "alphaId": "ALPHA_414",
+      "decimals": 8,
+      "raw": "1481663820000000",
+      "amount": "14816638.2",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "VELO",
+      "contract": "0xf486ad071f3bee968384d2e39e2d8af0fcf6fd46",
+      "alphaId": "ALPHA_229",
+      "decimals": 18,
+      "raw": "23917960000000000000000",
+      "amount": "23917.96",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "EGL1",
+      "contract": "0xf4b385849f2e817e92bffbfb9aeb48f950ff4444",
+      "alphaId": "ALPHA_254",
+      "decimals": 18,
+      "raw": "30000100000000000000000000",
+      "amount": "30000100",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "WARD",
+      "contract": "0xf5cb7cc90040aa717a16887c8b7d7c10a7c60984",
+      "alphaId": "ALPHA_1270",
+      "decimals": 18,
+      "raw": "14999420000000000000000000",
+      "amount": "14999420",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "DAM",
+      "contract": "0xf9ca3fe094212ffa705742d3626a8ab96aababf8",
+      "alphaId": "ALPHA_327",
+      "decimals": 18,
+      "raw": "113540000010000000000000",
+      "amount": "113540.00001",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "MAT",
+      "contract": "0xfe2dd2d57a05f89438f3aec94eafa4070396bab0",
+      "alphaId": "ALPHA_236",
+      "decimals": 18,
+      "raw": "379760000000000000000000",
+      "amount": "379760",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BTR",
+      "contract": "0xfed13d0c40790220fbde712987079eda1ed75c51",
+      "alphaId": "ALPHA_340",
+      "decimals": 18,
+      "raw": "20039539000000000000000000",
+      "amount": "20039539",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "BR",
+      "contract": "0xff7d6a96ae471bbcd7713af9cb1feeb16cf56b41",
+      "alphaId": "ALPHA_118",
+      "decimals": 18,
+      "raw": "44870402850000000000000",
+      "amount": "44870.40285",
+      "independentlyVerified": false
+    },
+    {
+      "symbol": "FOLKS",
+      "contract": "0xff7f8f301f7a706e3cfd3d2275f5dc0b9ee8009b",
+      "alphaId": "ALPHA_462",
+      "decimals": 6,
+      "raw": "13059000000",
+      "amount": "13059",
+      "independentlyVerified": false
+    }
+  ],
+  "registryResponseSha256": "022a03bf67eeb7ceb5fb7ba2f9c948cd5490ffaf50be2a3a6ae38b1f492803d5",
+  "methodology": "Fixed-block Multicall3 ERC-20 balanceOf for current BSC Alpha contracts. Seven reported identities matched direct balanceOf on a second RPC. Registry metadata supplies decimals. Scope excludes non-Alpha assets, valuations and full history."
+}

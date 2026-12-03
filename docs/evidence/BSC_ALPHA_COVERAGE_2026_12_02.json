@@ -1,0 +1,153 @@
+{
+  "source": "https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list",
+  "responseSha256": "022a03bf67eeb7ceb5fb7ba2f9c948cd5490ffaf50be2a3a6ae38b1f492803d5",
+  "criteria": {
+    "collection": "Completed bounded window available during the trailing 24 hours",
+    "transfer": "At least one canonical observation timed within 24 hours",
+    "swap": "At least three distinct canonical swap transactions in seven days for triage only",
+    "windows": "Individual complete collector windows ending within 24 hours. Union describes actual block coverage. Sum can overcount overlap.",
+    "scout": "Current production permits published wallet and token cases."
+  },
+  "asOf": "2026-12-02T23:21:36.989Z",
+  "officialBscEntries": 503,
+  "officialCurrentIdentities": 288,
+  "currentUniqueContracts": 288,
+  "offlineUniqueContracts": 215,
+  "unknownUniqueContracts": 0,
+  "dbCurrentMatches": 288,
+  "enabledScopes": 288,
+  "failedOrRetryingScopes": 0,
+  "successfulCollection24h": 19,
+  "canonicalTransfer24h": 1,
+  "swapTriageContracts7d": 0,
+  "anyCompleteWindow24h": 19,
+  "publicScoutContracts": 1,
+  "publicScopes": [
+    {
+      "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "symbol": "PIEVERSE",
+      "status": "current"
+    }
+  ],
+  "dbCurrentMissingFromOfficialCount": 0,
+  "withoutSuccessfulCollection24h": 269,
+  "contractsWithVerifiedSwap7d": 0,
+  "recentWindows": [
+    {
+      "symbol": "SLX",
+      "contract": "0x02bcc4c181b83a8c0a342bc003389cbecb4bc54d",
+      "blockRanges": "{[136933104,136933114)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "IEMGon",
+      "contract": "0x22092c94a91d019ad15536725598b0a6be0a73c0",
+      "blockRanges": "{[136932821,136932831)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "RIVNon",
+      "contract": "0x277e1fa8704c5511fed7e30bc691f922aa30101b",
+      "blockRanges": "{[137027295,137027305)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "BTW",
+      "contract": "0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+      "blockRanges": "{[137029199,137029209)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "quq",
+      "contract": "0x4fa7c69a7b69f8bc48233024d546bc299d6b03bf",
+      "blockRanges": "{[137028653,137028663)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "BOB",
+      "contract": "0x52b5fb4b0f6572b8c44d0251cc224513ac5eb7e7",
+      "blockRanges": "{[136931924,136931934)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "TOSHI",
+      "contract": "0x6a2608dabe09bc1128eec7275b92dfb939d5db3f",
+      "blockRanges": "{[137028938,137028948)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "CROSS",
+      "contract": "0x6bf62ca91e397b5a7d1d6bce97d9092065d7a510",
+      "blockRanges": "{[137028378,137028388)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "CLO",
+      "contract": "0x81d3a238b02827f62b9f390f947d36d4a5bf89d2",
+      "blockRanges": "{[136933355,136933365)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "ZTC",
+      "contract": "0x87033d521f1a5db206860f2688ca161719f85187",
+      "blockRanges": "{[136932548,136932558)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "VOOI",
+      "contract": "0x876cecb73c9ed1b1526f8e35c6a5a51a31bcf341",
+      "blockRanges": "{[136932261,136932271)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "PUFFER",
+      "contract": "0x87d00066cf131ff54b72b134a217d5401e5392b6",
+      "blockRanges": "{[137029449,137029459)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "USOon",
+      "contract": "0x94174e3d1335db402dd03a092f7aa7ac2cb32be4",
+      "blockRanges": "{[137027675,137027685)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "BID",
+      "contract": "0xa1832f7f4e534ae557f9b5ab76de54b1873e498b",
+      "blockRanges": "{[136931546,136931556)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "ZEUS",
+      "contract": "0xa2be3e48170a60119b5f0400c65f65f3158fbeee",
+      "blockRanges": "{[136933651,136933661)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "LOT",
+      "contract": "0xbfe78de7d1c51e0868501d5fa3e88e674c79acdd",
+      "blockRanges": "{[137026899,137026909)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "CRMon",
+      "contract": "0xd04a2bb053277721a8321d7441eed5b42fdf7250",
+      "blockRanges": "{[136931164,136931174)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "ONDSon",
+      "contract": "0xd85d4ce29b4ca361ff72ef0e53d6236e334c5db6",
+      "blockRanges": "{[136930762,136930772)}",
+      "completeWindows": 1
+    },
+    {
+      "symbol": "BTR",
+      "contract": "0xfed13d0c40790220fbde712987079eda1ed75c51",
+      "blockRanges": "{[137028056,137028066)}",
+      "completeWindows": 1
+    }
+  ],
+  "longestContiguousBlockCount24h": 10
+}
