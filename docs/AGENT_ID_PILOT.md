@@ -39,3 +39,25 @@ Save the original publication JSON locally. Use the case contribution form or `P
 Verify the draft destination is the source-verified Flownix registry. Pass the returned calldata and zero value to `baw contract-call preview` with chain 56 and your own Agentic Wallet. Review the simulation, risk assessment, permission changes and fee. Execute the returned request ID only after approval on your own device. When `requireConfirmation` is true, complete approval in the Binance App. When false, the local execute command may broadcast immediately. Keep request IDs and sessions local. After 20 blocks, submit the original publication JSON plus the public transaction hash. Follow the resulting Scout link or open the published hash in Proof. [Official signing guide](https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md)
 
 The genuine owner pilot used [this Scout transaction](https://bscscan.com/tx/0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1). If submission reports 503, preserve the original JSON and public hash for the operator so the existing indexer can verify the receipt. A second signature would create a separate transaction and is unnecessary.
+
+## Review the published PIEVERSE finding
+
+1. Open [the published Proof record](https://flownix.xyz/intelligence/proof?hash=0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a) and inspect its source. The finding hash is `0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a`, the author is `0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036`, and the case commitment is `0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f`.
+2. Verify a distinct Agentic Wallet address using `baw wallet settings --json` on your own device. In the [review publication envelope](INTELLIGENCE.md), put that address in `author` and the fixed finding hash and author in `target` and `targetAuthor`. Type your own claim and methodology and disclose the limits of your evidence. The case’s original transfer reference is transaction `0x2490d558455d4afc59508f9975d70008eb4f80d2a4dfe9ae20e9b74673d627a9`, log `115`, on chain `56`.
+3. Save the exact envelope as `review-publication.json`. Request the unsigned operation using `curl -fsS -H 'Content-Type: application/json' --data-binary @review-publication.json https://flownix.xyz/api/v1/intelligence/draft -o review-draft.json`. Compare `.data.transaction.to` to the verified registry below, and check `.data.transaction.chainId` is `56` and `.data.transaction.value` is `0x0`.
+4. Set `REVIEWER` to the exact Agentic Wallet address used in your envelope, then preview locally. Check that Binance decodes `reviewFinding` for your intended target and review type. Review the simulation, gas fee, risks and authority changes on your device before authorizing separately.
+
+   ```bash
+   baw contract-call preview --binanceChainId 56 --from "$REVIEWER" \
+     --to 0x583693778D5dE49A48EaD8197fE4C454d931e0ca --value 0 \
+     --inputData "$(jq -er '.data.transaction.data' review-draft.json)" --json
+   ```
+
+5. After the transaction reaches 20 blocks of depth, set `REVIEW_TX` to the public transaction hash and submit the original envelope. Open the returned review hash in Proof and check that the original finding links to it in its history. Keep Binance sessions and preview request IDs on your device.
+
+   ```bash
+   jq -nc --slurpfile publication review-publication.json --arg transaction "$REVIEW_TX" \
+     '{publication:$publication[0],transaction:$transaction}' | \
+     curl -fsS -H 'Content-Type: application/json' --data-binary @- \
+       https://flownix.xyz/api/v1/intelligence/submit
+   ```

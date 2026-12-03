@@ -1,0 +1,529 @@
+{
+  "revision": "130afa172fb2f5c31d18e6ac49724035d435295a",
+  "services": {
+    "vercel": "dpl_4za8gyYHoTf22SYoWuNDiNh2pwFS",
+    "render": "dep-dc8p07tg1s2s73algo5g",
+    "renderPlan": "starter",
+    "settingsPreserved": true,
+    "telegramDeliveryPreserved": true,
+    "protectedOwner": {
+      "httpStatus": 307,
+      "redirect": "/login"
+    },
+    "deployedWalletFlag": {
+      "httpStatus": 503,
+      "error": "ALPHA_DISCOVERY_DISABLED"
+    },
+    "mobileScout": {
+      "verified": true,
+      "mobileWidth": 390,
+      "scope": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "publicDraftWithoutHostedPilot": true,
+      "submitInputVisible": true,
+      "noOverflow": true
+    }
+  },
+  "productionCycle": {
+    "since": "2026-12-03T16:02:11Z",
+    "checkedAt": "2026-12-03T16:28:16.190Z",
+    "duty": {
+      "phase": "idle",
+      "nextAt": "2026-12-04T04:02:11.997Z",
+      "lastFinishedAt": "2026-12-03T16:25:59.76762+00:00",
+      "lastExitCode": 0
+    },
+    "jobGroups": [
+      {
+        "job_kind": "market",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 14,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:02:31.464Z",
+        "last_finished": "2026-12-03T16:25:52.343Z"
+      },
+      {
+        "job_kind": "notifications",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 13,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:03:36.092Z",
+        "last_finished": "2026-12-03T16:25:02.089Z"
+      },
+      {
+        "job_kind": "operations",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 4,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:02:31.247Z",
+        "last_finished": "2026-12-03T16:20:50.744Z"
+      },
+      {
+        "job_kind": "outcomes",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:05:30.432Z",
+        "last_finished": "2026-12-03T16:05:30.459Z"
+      },
+      {
+        "job_kind": "persistence",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:05:30.489Z",
+        "last_finished": "2026-12-03T16:05:31.769Z"
+      },
+      {
+        "job_kind": "registry",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 3,
+        "tokens": 0,
+        "first_started": "2026-12-03T16:02:19.768Z",
+        "last_finished": "2026-12-03T16:18:54.973Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "1",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 10,
+        "tokens": 10,
+        "first_started": "2026-12-03T16:03:27.987Z",
+        "last_finished": "2026-12-03T16:25:17.331Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "146",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 4,
+        "tokens": 4,
+        "first_started": "2026-12-03T16:02:39.650Z",
+        "last_finished": "2026-12-03T16:11:58.445Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "42161",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 2,
+        "tokens": 2,
+        "first_started": "2026-12-03T16:02:31.505Z",
+        "last_finished": "2026-12-03T16:05:47.016Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "4663",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 5,
+        "tokens": 5,
+        "first_started": "2026-12-03T16:03:03.855Z",
+        "last_finished": "2026-12-03T16:14:58.470Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "56",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 10,
+        "tokens": 10,
+        "first_started": "2026-12-03T16:02:21.090Z",
+        "last_finished": "2026-12-03T16:25:09.231Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "8453",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 9,
+        "tokens": 9,
+        "first_started": "2026-12-03T16:05:22.334Z",
+        "last_finished": "2026-12-03T16:25:02.056Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "CT_501",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 9,
+        "tokens": 9,
+        "first_started": "2026-12-03T16:03:36.134Z",
+        "last_finished": "2026-12-03T16:24:53.922Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "CT_501",
+        "status": "retry",
+        "error_code": "COLLECTION_STOPPED",
+        "jobs": 1,
+        "tokens": 1,
+        "first_started": "2026-12-03T16:25:17.363Z",
+        "last_finished": "2026-12-03T16:25:59.412Z"
+      }
+    ],
+    "bscScanJobs": [
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "started_at": "2026-12-03T16:02:21.090Z",
+        "finished_at": "2026-12-03T16:02:31.221Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "SQQQon",
+        "contract": "0x17515b68378d86c38f394c666e79907da05dcba9",
+        "started_at": "2026-12-03T16:05:31.800Z",
+        "finished_at": "2026-12-03T16:05:38.886Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "RLS",
+        "contract": "0x17ea10b6ae4fde59fdbf471bd28ab9710f508816",
+        "started_at": "2026-12-03T16:08:38.386Z",
+        "finished_at": "2026-12-03T16:08:45.481Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "ZEST",
+        "contract": "0x5506599c722389a60580b5213ea1da60d64754a1",
+        "started_at": "2026-12-03T16:11:27.144Z",
+        "finished_at": "2026-12-03T16:11:34.223Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "LIGHT",
+        "contract": "0x477c2c0459004e3354ba427fa285d7c053203c0e",
+        "started_at": "2026-12-03T16:14:27.253Z",
+        "finished_at": "2026-12-03T16:14:34.346Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "UNHon",
+        "contract": "0x3385cb29cca0ac66f5d2354d13ef977b49a2510f",
+        "started_at": "2026-12-03T16:16:41.035Z",
+        "finished_at": "2026-12-03T16:16:48.129Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "DEBIT",
+        "contract": "0x66661c7229901f568f16bd1551b3ba826f83ce49",
+        "started_at": "2026-12-03T16:18:42.563Z",
+        "finished_at": "2026-12-03T16:18:49.685Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "COLLECT",
+        "contract": "0x4b3d30992f003c8167699735f5ab2831b2a087d3",
+        "started_at": "2026-12-03T16:20:50.839Z",
+        "finished_at": "2026-12-03T16:20:57.936Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "PIGGY",
+        "contract": "0x46345336e7c5c89bd15d557203040f2c1ab4dd18",
+        "started_at": "2026-12-03T16:22:56.384Z",
+        "finished_at": "2026-12-03T16:23:03.649Z",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "symbol": "WARD",
+        "contract": "0xf5cb7cc90040aa717a16887c8b7d7c10a7c60984",
+        "started_at": "2026-12-03T16:25:02.149Z",
+        "finished_at": "2026-12-03T16:25:09.231Z",
+        "status": "completed",
+        "error_code": null
+      }
+    ],
+    "completeBscWindows": {
+      "complete_window_contracts": 10,
+      "complete_windows": 10,
+      "observed_ordinary_transfers": 6,
+      "swaps_contracts": 0
+    },
+    "targetWindows": [
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "from_block": "137217714",
+        "to_block": "137217723",
+        "start_time": "2026-12-03T16:02:08.000Z",
+        "end_time": "2026-12-03T16:02:12.000Z",
+        "available_at": "2026-12-03T16:02:30.241Z",
+        "complete": true,
+        "count": 6
+      }
+    ]
+  },
+  "registryCoverage": {
+    "checkedAt": "2026-12-03T16:28:28.703Z",
+    "source": "https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list",
+    "responseSha256": "19011832aff4913169aca7a56e668674f5d1ccf29dc22e032e47ea793655dbed",
+    "officialCurrent": 287,
+    "dbMatches": 287,
+    "configured": 287,
+    "catalogRowsStillCurrentOutsideOfficial": [],
+    "coverageClassification": {
+      "partial": 20,
+      "staleOrNo24HourWindow": 267,
+      "retryOrFailed": 0,
+      "notScheduled": 0
+    },
+    "completeBoundedWindowContracts24h": 20,
+    "maximumSummedBlocksAcrossOneToken24h": 10,
+    "complete24HourCoverageProven": 0,
+    "canonicalTransfersContracts24h": 1,
+    "verifiedSwapContracts7d": 0
+  },
+  "pieverse": {
+    "symbol": "PIEVERSE",
+    "window": {
+      "symbol": "PIEVERSE",
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "from_block": "137217714",
+      "to_block": "137217723",
+      "start_time": "2026-12-03T16:02:08.000Z",
+      "end_time": "2026-12-03T16:02:12.000Z",
+      "available_at": "2026-12-03T16:02:30.241Z",
+      "complete": true,
+      "count": 6
+    },
+    "canonicalLogs": 6,
+    "ordinaryTransfers": 6,
+    "independentLogProvider": "PublicNode",
+    "independentReceiptProvider": "BNB Chain official RPC",
+    "blockHashes": {
+      "from": "0xa21f29228304695c807ba25a817522cfc28b1dbdc7276a8c528d02cf00c3fae6",
+      "to": "0x27a03119e528703660a6c76c9a5d8c0dd6778ac7115468f6c5f9d5cc449b70ec"
+    },
+    "sample": {
+      "tx_hash": "0xe8af3d872377fb1a39e5611e7a752eabc7c11104932ab0e5b457855290541729",
+      "log_index": 556,
+      "block_number": "137217714",
+      "block_hash": "0xa21f29228304695c807ba25a817522cfc28b1dbdc7276a8c528d02cf00c3fae6",
+      "event_time": "2026-12-03T16:02:08.000Z",
+      "from_address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+      "to_address": "0x238a358808379702088667322f80ac48bad5e6c4",
+      "raw_quantity": "41996561290665212021",
+      "kind": "unknown_transfer"
+    },
+    "allMatchedProductionReceipts": [
+      {
+        "transaction": "0xb89fc5e0323e9474cd0036721753a71afa4436ac15bc3d568a2232c7393a81f4",
+        "logIndex": 345,
+        "blockNumber": "137217719",
+        "blockHash": "0xc89a97e06e413b72474b397de58b179acda087f9e28760ae04545b1f7c3e4475"
+      },
+      {
+        "transaction": "0xb89fc5e0323e9474cd0036721753a71afa4436ac15bc3d568a2232c7393a81f4",
+        "logIndex": 344,
+        "blockNumber": "137217719",
+        "blockHash": "0xc89a97e06e413b72474b397de58b179acda087f9e28760ae04545b1f7c3e4475"
+      },
+      {
+        "transaction": "0xd84171d9a84afc49a12de3789e6f3759d2e909704bce2faf9ae68b2d74daff54",
+        "logIndex": 336,
+        "blockNumber": "137217717",
+        "blockHash": "0x474c7e2a528e2f8784ea6036622c546eeccc5fc643d4876be4f3b9fee15acae4"
+      },
+      {
+        "transaction": "0xd84171d9a84afc49a12de3789e6f3759d2e909704bce2faf9ae68b2d74daff54",
+        "logIndex": 335,
+        "blockNumber": "137217717",
+        "blockHash": "0x474c7e2a528e2f8784ea6036622c546eeccc5fc643d4876be4f3b9fee15acae4"
+      },
+      {
+        "transaction": "0xe8af3d872377fb1a39e5611e7a752eabc7c11104932ab0e5b457855290541729",
+        "logIndex": 556,
+        "blockNumber": "137217714",
+        "blockHash": "0xa21f29228304695c807ba25a817522cfc28b1dbdc7276a8c528d02cf00c3fae6"
+      },
+      {
+        "transaction": "0xef1da7b5cf44aad863be2411b502c3d62e0a22428b0ae0f8c80462cd19adc0ef",
+        "logIndex": 118,
+        "blockNumber": "137217716",
+        "blockHash": "0x6ac0094eca5b5acd6775d9c35cf64a888230cecddec4e92474615775d8a11707"
+      }
+    ]
+  },
+  "evaa": {
+    "checkedAt": "2026-12-03T16:08:42.414Z",
+    "chainId": 56,
+    "symbol": "EVAA",
+    "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+    "from": 137218478,
+    "to": 137218485,
+    "endHash": "0xc82ce6a3cd559e0465880305a4ea0c3a18e50393af69c8f388e8526dcd007bdd",
+    "coveredThrough": "2026-12-03T16:08:30.000Z",
+    "ordinaryTransfers": 21,
+    "independentlyReconciledReceipts": [
+      {
+        "txHash": "0x58f6c09a75050d11f40cc7b3c10797daf627dbc029d293e2567241b4a3996fba",
+        "logIndex": 64,
+        "blockNumber": 137218478,
+        "blockHash": "0x0ed58ebc1235d873ee6a326c33ac1c21172014a822ad757496ba0f58a70bc535",
+        "raw": "7987035172974124780"
+      },
+      {
+        "txHash": "0xe4631b21dc06a02a3c8d39546b2681e0509a0cce0e9aec49b14bf4b8b8b3f39c",
+        "logIndex": 603,
+        "blockNumber": 137218478,
+        "blockHash": "0x0ed58ebc1235d873ee6a326c33ac1c21172014a822ad757496ba0f58a70bc535",
+        "raw": "28532237721792504647"
+      }
+    ],
+    "productionIngested": false,
+    "productionScope": {
+      "symbol": "EVAA",
+      "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "listing_status": "current",
+      "scheduled_job": "done",
+      "run_after": "2026-11-21T16:44:37.979Z",
+      "windows": 0,
+      "last_window": null,
+      "ordinary_transfers": null,
+      "live_through": null
+    },
+    "earlierDueCurrentBscJobs": 59
+  },
+  "scout": {
+    "checkedAt": "2026-12-03T16:07:16.061Z",
+    "ownerMandate": {
+      "id": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+      "scope": {
+        "chainId": "56",
+        "token": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3"
+      },
+      "collectionStatus": "recent",
+      "coveredThrough": "2026-12-03T16:02:12.000Z",
+      "collectionRunAt": "2026-12-03T16:02:30.241Z",
+      "coverage": "partial",
+      "matchingTransfers": 0,
+      "scheduledFeed": {
+        "refreshedAt": "2026-12-03T16:05:30.438Z",
+        "observedSince": "2026-12-02T23:39:52.000Z",
+        "events": [],
+        "status": "cached_worker_sample",
+        "coverage": "partial",
+        "maxEvents": 20
+      }
+    },
+    "demonstration": {
+      "scope": {
+        "chainId": "56",
+        "token": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "wallet": "0x238a358808379702088667322f80ac48bad5e6c4"
+      },
+      "activation": "preview",
+      "collectionStatus": "recent",
+      "coverage": "partial",
+      "coveredThrough": "2026-12-03T16:02:12.000Z",
+      "matchingTransfers": 4,
+      "verifiedMatch": {
+        "chainId": "56",
+        "transaction": "0xe8af3d872377fb1a39e5611e7a752eabc7c11104932ab0e5b457855290541729",
+        "logIndex": 556,
+        "block": 137217714,
+        "blockHash": "0xa21f29228304695c807ba25a817522cfc28b1dbdc7276a8c528d02cf00c3fae6",
+        "time": "2026-12-03T16:02:08.000Z",
+        "from": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+        "to": "0x238a358808379702088667322f80ac48bad5e6c4",
+        "raw": "41996561290665212021",
+        "decimals": 18,
+        "classification": "transfer"
+      }
+    }
+  },
+  "gapTests": {
+    "sharedLogQuery": {
+      "sampleContractCount": 32,
+      "blockRange": [
+        137217714,
+        137217723
+      ],
+      "independentProvider": "PublicNode",
+      "result": "HTTP_403; reconciliation did not complete"
+    },
+    "officialDirectWallet": {
+      "checkedAt": "2026-12-03T15:57:04.022Z",
+      "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "provider": "BNB Chain official public RPC",
+      "contracts": 287,
+      "block": {
+        "number": 137217046,
+        "hash": "0xf9e3daf6b6c3ebd9f0fa93b1d87eb6b6562e103be6c890a7272ae02f0b43a8a2",
+        "time": "2026-12-03T15:56:51.000Z"
+      },
+      "positive": 163,
+      "zero": 124,
+      "unavailable": 0,
+      "nativeRead": true,
+      "observedCorsOrigin": "*",
+      "productionConnectSources": [
+        "self"
+      ],
+      "hostedLookupVerified": false
+    }
+  },
+  "resumeVerification": {
+    "hostedWalletDirectCsp": {
+      "checkedAt": "2026-12-03T19:43:32.895Z",
+      "origin": "https://flownix.xyz",
+      "outcome": {
+        "error": "TypeError"
+      },
+      "violation": {
+        "directive": "connect-src",
+        "blockedURI": "https://bsc-dataseed-public.bnbchain.org/"
+      }
+    },
+    "findingDraft": {
+      "checkedAt": "2026-12-03T19:43:28.939Z",
+      "hash": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+      "calldata": "0x9a857471353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+      "caseId": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+      "caseRegisteredAtReadBlock": 137247077,
+      "publicProofHttp": 404,
+      "publication": "pending"
+    },
+    "render": {
+      "deployment": "dep-dc8p07tg1s2s73algo5g",
+      "revision": "130afa172fb2f5c31d18e6ac49724035d435295a",
+      "plan": "starter",
+      "duty": {
+        "phase": "idle",
+        "next_at": "2026-12-04T04:02:11.997Z",
+        "finished": "2026-12-03T16:25:59.76762+00:00",
+        "exit_code": "0"
+      }
+    },
+    "vercelAutomationBypassCount": 0
+  },
+  "queueAtResume": {
+    "checkedAt": "2026-12-03T19:53:18.248Z",
+    "dueCurrentBscScopes": 277,
+    "oldestDueAt": "2026-11-21T15:31:42.014Z"
+  }
+}

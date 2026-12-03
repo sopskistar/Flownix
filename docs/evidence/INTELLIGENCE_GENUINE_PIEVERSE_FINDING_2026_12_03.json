@@ -1,0 +1,87 @@
+{
+  "chain": {
+    "checkedAt": "2026-12-03T19:57:01.549Z",
+    "chainId": 56,
+    "transactionHash": "0x38af029368038eecd69c59b17f3274c32d25f9e83b3300149a3ab1857ceae38e",
+    "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+    "confirmation": {
+      "proof": {
+        "registry": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+        "transaction": "0x38af029368038eecd69c59b17f3274c32d25f9e83b3300149a3ab1857ceae38e",
+        "logIndex": 154,
+        "blockNumber": 137248263,
+        "blockHash": "0xb38642d2cd1e2e8d3ead6639ba2e4f84752e84e1d023a0c9119f7c5924dc79cb",
+        "blockTime": "2026-12-03T19:52:12.000Z",
+        "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+        "action": "finding",
+        "subject": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+        "commitment": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a"
+      },
+      "agentIdBalance": "1",
+      "gasUsed": "103919",
+      "effectiveGasPriceWei": "56854460",
+      "feeWei": "5908258628740"
+    },
+    "independentProviders": [
+      "https://bsc-rpc.publicnode.com",
+      "https://bsc-dataseed.bnbchain.org"
+    ],
+    "ownershipReadBlocks": [
+      137248263,
+      137248871
+    ],
+    "ownershipAtExecutionEnforcedByVerifiedRegistry": true,
+    "withinSubmissionWindow": true,
+    "calldata": "0x9a857471353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+    "valueWei": "0"
+  },
+  "publicVerification": {
+    "checkedAt": "2026-12-03T19:58:15.050Z",
+    "indexedHttp": 200,
+    "proofStatus": "matched_indexed_commitment",
+    "canonicalDocument": {
+      "kind": "finding",
+      "claim": "A canonical BNB Chain Transfer log records 50,000 PIEVERSE leaving the investigated address. The log alone cannot establish the economic purpose.",
+      "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+      "caseId": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+      "format": "flownix-research/1",
+      "category": "observation",
+      "evidence": [
+        {
+          "chainId": "56",
+          "logIndex": 115,
+          "transaction": "0x2490d558455d4afc59508f9975d70008eb4f80d2a4dfe9ae20e9b74673d627a9"
+        }
+      ],
+      "limitations": "No verified swap links the observed transfer to a purchase or sale, and the data does not identify the wallet owner.",
+      "methodology": "Read the chain-aware published PIEVERSE case, compared receipt log 115 and separated the later confirmed token balance from transaction intent.",
+      "alternatives": [
+        "The transfer may be a custody movement or other ordinary transfer."
+      ]
+    },
+    "independentlyCalculatedHash": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+    "alteredCalculatedHash": "0x9dfa0ad8f7b84f7125f4c2c8465c215e6e35dd8d17f61b2358dfde4edd5ada4b",
+    "alteredSubmission": {
+      "http": 422,
+      "error": "ATTESTATION_REJECTED",
+      "originalPreserved": true
+    },
+    "pages": [
+      {
+        "url": "https://flownix.xyz/intelligence/cases/0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+        "http": 200,
+        "claimVisible": true
+      },
+      {
+        "url": "https://flownix.xyz/intelligence/proof?hash=0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+        "http": 200,
+        "claimVisible": true
+      }
+    ]
+  },
+  "productionParticipation": {
+    "uniqueAddresses": 1,
+    "genuineCanonicalTransactions": 3,
+    "independentReviews": 0
+  }
+}
