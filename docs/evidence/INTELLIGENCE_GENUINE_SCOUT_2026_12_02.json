@@ -73,7 +73,14 @@
         }
       ]
     },
-    "scheduledFeed": null
+    "scheduledFeed": {
+      "refreshedAt": "2026-12-03T04:05:19.876Z",
+      "observedSince": "2026-12-02T23:39:52.000Z",
+      "events": [],
+      "status": "cached_worker_sample",
+      "coverage": "partial",
+      "maxEvents": 20
+    }
   },
   "tracking": {
     "provisionallyQualifyingAddresses": 1,
@@ -82,6 +89,60 @@
       "successful Agent ID-gated createMandate on the submitted BNB Chain registry",
       "within the official submission window",
       "owner authorized the genuine wallet transaction"
+    ]
+  },
+  "scheduledVerification": {
+    "verifiedVia": [
+      "anonymous live Scout API",
+      "read-only Neon sample and job ledger",
+      "live Render deployment"
+    ],
+    "deployment": {
+      "id": "dep-dc7vgn5g1s2s7388vur0",
+      "status": "live",
+      "commit": "44207fe54c54939802d75a57c2f1e787eb5b485f",
+      "finishedAt": "2026-12-02T10:52:44.166391Z",
+      "createdAt": "2026-12-02T10:52:12.966486Z"
+    },
+    "workerDuty": {
+      "phase": "idle",
+      "next_at": "2026-12-03T16:02:11.894Z",
+      "finished": "2026-12-03T04:25:59.019289+00:00",
+      "exit_code": "0"
+    },
+    "jobs": [
+      {
+        "job_kind": "notifications",
+        "status": "completed",
+        "count": 25,
+        "latest": "2026-12-03T04:25:12.833Z"
+      },
+      {
+        "job_kind": "outcomes",
+        "status": "completed",
+        "count": 2,
+        "latest": "2026-12-03T04:05:19.920Z"
+      },
+      {
+        "job_kind": "scan",
+        "status": "completed",
+        "count": 98,
+        "latest": "2026-12-03T04:25:28.034Z"
+      },
+      {
+        "job_kind": "scan",
+        "status": "retry",
+        "count": 2,
+        "latest": "2026-12-03T04:25:56.094Z"
+      }
+    ],
+    "telegramEnabled": false,
+    "telegramDelivery": [
+      {
+        "status": "delivered",
+        "count": 1,
+        "latest_delivery": "2026-11-27T14:30:25.607Z"
+      }
     ]
   }
 }

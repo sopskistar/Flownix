@@ -30,12 +30,12 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 
 ## Scheduled Scout rollout — December 2 UTC
 
-- Render deployment `dep-dc7vgn5g1s2s7388vur0` went live at 10:52:44 UTC with the approved production registry. The new process logged a duty reservation for the existing 16:02:10 UTC wake. Previous collection results and Telegram delivery records were unchanged at the idle handoff. The next real collection cycle and first genuine Scout sample await their normal schedule and an indexed mandate. [Worker and unsigned pilot evidence](docs/evidence/INTELLIGENCE_SCOUT_WORKER_2026_12_02.json)
+- Render deployment `dep-dc7vgn5g1s2s7388vur0` went live at 10:52:44 UTC with the approved production registry. The new process logged a duty reservation for the existing 16:02:10 UTC wake. Previous collection results and Telegram delivery records were unchanged at the idle handoff. The next normal cycle completed at December 3 04:25:59 UTC with exit code zero. Collection remained active, and Telegram’s delivery ledger was unchanged. [Worker and unsigned pilot evidence](docs/evidence/INTELLIGENCE_SCOUT_WORKER_2026_12_02.json)
 
 ## First genuine Scout mandate — December 2 UTC
 
 - The owner-authorized transaction at block 137087523 emitted the exact active mandate event at log 103. Two RPCs matched the canonical receipt, zero value, sender, registry, calldata and commitment. The verified registry checks Agent ID ownership on every create. Both RPCs also confirmed the holder afterward. The fee was 0.000007081051888404 BNB.
-- Indexing through the existing application path succeeded with a durable RPC policy and historical state access after the production submission route returned 503. The public Scout API returned an active on-demand report with partial coverage, zero matching transfers in its 24-hour window, and a last collection timestamp of November 21 14:50:01 UTC. The earlier verified PIEVERSE receipt falls outside this window. The scheduled sample is still pending.
+- Indexing through the existing application path succeeded with a durable RPC policy and historical state access after the production submission route returned 503. The public Scout API returned an active on-demand report with partial coverage, zero matching transfers in its 24-hour window, and a last collection timestamp of November 21 14:50:01 UTC. The earlier verified PIEVERSE receipt falls outside this window. The first scheduled sample appeared in the public API at December 3 04:05:19.876 UTC and matched the Neon cache. The post-activation window contained zero matching transfers with partial coverage.
 - Record one locally verified potentially qualifying address. Binance determines final eligibility. [Canonical Scout evidence](docs/evidence/INTELLIGENCE_GENUINE_SCOUT_2026_12_02.json) · [Public mandate](https://flownix.xyz/intelligence/scout/0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661)
 
 ## Research release
@@ -82,4 +82,4 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 3. Verify real signed mandate activation, finding and independent review. Index genuine eligible events and reconcile the on-chain log window. Binance’s December 9 08:00 UTC deadline and 30 distinct qualifying addresses remain separate from local implementation status.
 4. Add ordinary researcher sessions, user-owned private preferences, Scout notifications, richer portfolio metadata/history, API consumer quotas and time-aligned public finding outcome studies. Advance historical recovery independently of the release.
 
-The mainnet registry is deployed. The application is publicly live. The first genuine signed Scout mandate is indexed. The scheduled sample and independent participation remain outstanding. No signing credentials were collected.
+The mainnet registry is deployed. The application is publicly live. The first genuine signed Scout mandate is indexed. The first scheduled sample is verified. Independent participation remains outstanding. No signing credentials were collected.
