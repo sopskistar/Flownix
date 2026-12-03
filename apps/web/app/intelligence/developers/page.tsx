@@ -44,7 +44,9 @@ export default function DeveloperApi() {
           <code>POST /scout</code> previews a public mandate.{" "}
           <code>POST /draft</code> normalizes a contribution for preview.{" "}
           <code>POST /submit</code> verifies a confirmed BNB Chain transaction
-          and stores its document.
+          and stores its document. <code>POST /wallet-discovery</code> accepts a
+          single wallet address for a BNB Chain Alpha balance survey where
+          enabled.
         </p>
         <p>
           Use <code>application/json</code>. The response envelope is{" "}
@@ -61,12 +63,28 @@ export default function DeveloperApi() {
           <li>
             Claim Agent ID using the homepage banner in Binance App Wallet.
           </li>
-          <li>Open a published case and preview a useful Scout mandate.</li>
+          <li>Explore a public case or Scout scope without signing in.</li>
           <li>
-            For the optional signing pilot, use the Agentic Wallet that holds
-            the ID and review the on-device Developer Mode preview. Approve the
-            specific operation in Binance before returning its public
-            transaction hash.
+            Install the official Agentic Wallet CLI. In the Binance App, enable
+            Developer Mode for the wallet that holds your Agent ID. Check the
+            setting using <code>baw wallet settings --json</code>.
+          </li>
+          <li>
+            Create a personal Scout draft. For a finding, choose a public case
+            already registered on-chain and cite its evidence. To challenge a
+            finding, select Independent review and reference its hash and author
+            using your own Agentic Wallet.
+          </li>
+          <li>
+            Save the original publication JSON. Use <code>POST /draft</code> to
+            obtain the registry destination and calldata. Preview the exact call
+            with Binance, review the network fee and authorize on your own
+            device.
+          </li>
+          <li>
+            Once confirmed, submit the original publication and public
+            transaction hash through <code>POST /submit</code>. Open the active
+            mandate or the returned research hash in Proof.
           </li>
         </ol>
         <p>
@@ -75,6 +93,10 @@ export default function DeveloperApi() {
         </p>
         <p>
           <Link href="/intelligence/scout">Open Scout</Link>
+          {" · "}
+          <a href="https://web3.binance.com/en/dev-docs/products/agentic-wallet/install">
+            Official CLI installation
+          </a>
           {" · "}
           <a href="https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md">
             Binance external signing guide

@@ -1,20 +1,37 @@
-import { sqlClient } from "@flownix/db";
+import { sqlClient, type DbTransaction } from "@flownix/db";
 
-type Lane = "read" | "preview" | "anchor" | "portfolio" | "pilot";
+type Lane =
+  | "read"
+  | "preview"
+  | "anchor"
+  | "portfolio"
+  | "pilot"
+  | "wallet-public"
+  | "wallet-public-day"
+  | "wallet-client";
 const limits: Record<Lane, { seconds: number; hits: number }> = {
   read: { seconds: 60, hits: 240 },
   preview: { seconds: 60, hits: 30 },
   anchor: { seconds: 86400, hits: 25 },
   portfolio: { seconds: 86400, hits: 12 },
   pilot: { seconds: 3600, hits: 20 },
+  "wallet-public": { seconds: 3600, hits: 40 },
+  "wallet-public-day": { seconds: 86400, hits: 200 },
+  "wallet-client": { seconds: 3600, hits: 3 },
 };
 
-// Global, durable budgets use a fixed set of rows. Neither caller-supplied
-// addresses nor forwarding headers can create rate-limit keys or bypass them.
-export async function reserveIntelligence(lane: Lane) {
+// Durable global lanes use fixed keys. The wallet client lane uses only a
+// keyed digest of Vercel's trusted client IP, inside the wallet budget claim.
+export async function reserveIntelligence(
+  lane: Lane,
+  tx?: DbTransaction,
+  trustedClientKey?: string,
+) {
   const { seconds, hits } = limits[lane];
-  const [row] = await sqlClient()`
-    INSERT INTO api_rate_limits(key,window_start,hits) VALUES(${`intelligence:${lane}`},now(),1)
+  const key =
+    `intelligence:${lane}` + (trustedClientKey ? `:${trustedClientKey}` : "");
+  const [row] = await (tx ?? sqlClient())`
+    INSERT INTO api_rate_limits(key,window_start,hits) VALUES(${key},now(),1)
     ON CONFLICT(key) DO UPDATE SET
       hits=CASE WHEN api_rate_limits.window_start<=now()-${seconds}*interval '1 second' THEN 1 ELSE api_rate_limits.hits+1 END,
       window_start=CASE WHEN api_rate_limits.window_start<=now()-${seconds}*interval '1 second' THEN now() ELSE api_rate_limits.window_start END

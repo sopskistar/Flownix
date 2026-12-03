@@ -193,9 +193,14 @@ export async function scoutResults(
   const token = await alphaIdentity(configuration);
   if (!token) return null;
   if (publicOnly) {
-    const [eligible] = await sqlClient()`SELECT id FROM intelligence_cases
-      WHERE token_id=${token.id} AND wallet=${configuration.wallet} LIMIT 1`;
-    if (!eligible) return null;
+    const [eligibility] = await sqlClient()`SELECT
+      EXISTS (SELECT 1 FROM intelligence_cases WHERE token_id=${token.id} AND wallet=${configuration.wallet})
+      OR (${configuration.chainId === "56" && token.status === "current"} AND EXISTS (
+        SELECT 1 FROM token_transfers WHERE chain_id='56' AND token_id=${token.id} AND canonical
+        AND event_time>=now()-interval '7 days' AND available_at<=now()
+        AND (from_address=${configuration.wallet} OR to_address=${configuration.wallet})
+      )) AS eligible`;
+    if (!eligibility?.eligible) return null;
   }
   const to = new Date().toISOString();
   const from = new Date(
@@ -212,6 +217,26 @@ export async function scoutResults(
       (row.to === scope.wallet || row.from === scope.wallet) &&
       BigInt(row.raw) >= BigInt(configuration.minimumRaw),
   );
+  const receipts = new Map<string, Set<string>>();
+  for (const row of evidence.transfers) {
+    if (
+      row.classification !== "transfer" ||
+      row.from === row.to ||
+      /^0x0{40}$/.test(row.from)
+    )
+      continue;
+    const key = `${row.transaction}:${row.from}`;
+    const recipients = receipts.get(key) ?? new Set<string>();
+    recipients.add(row.to);
+    receipts.set(key, recipients);
+  }
+  const sharedReceiptObservations = Array.from(receipts.entries())
+    .flatMap(([key, recipients]) => {
+      if (recipients.size < 2 || !recipients.has(scope.wallet)) return [];
+      const [transaction, source] = key.split(":");
+      return [{ transaction, source, observedRecipientCount: recipients.size }];
+    })
+    .slice(0, 8);
   const [update] =
     await sqlClient()`SELECT max(available_at) AS collected_at FROM scan_windows
     WHERE token_id=${token.id} AND complete`;
@@ -229,8 +254,19 @@ export async function scoutResults(
     mode: "on_demand",
     monitoring: "on_demand",
     transfers: walletTransfers,
+    sharedReceiptObservations,
     forensics: runForensics({ ...scope, ...evidence, from, to }, to),
   };
+}
+
+export async function recentScoutOpportunities() {
+  return sqlClient()`SELECT a.symbol,a.contract,r.to_address AS wallet,r.tx_hash AS transaction,r.event_time,r.log_index AS "logIndex"
+    FROM alpha_tokens a CROSS JOIN LATERAL (
+      SELECT to_address,from_address,tx_hash,event_time,kind,log_index FROM token_transfers
+      WHERE token_id=a.id AND canonical ORDER BY block_number DESC,log_index DESC LIMIT 4
+    ) r WHERE a.chain_id='56' AND a.status='current' AND r.kind='unknown_transfer'
+      AND r.to_address<>r.from_address AND r.event_time>=now()-interval '7 days'
+    ORDER BY r.event_time DESC, a.contract LIMIT 8`;
 }
 
 export async function portfolioRows(address: string, publicOnly: boolean) {

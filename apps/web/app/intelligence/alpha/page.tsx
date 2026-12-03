@@ -1,6 +1,7 @@
 import { explorerUrl } from "@flownix/core";
 import Link from "next/link";
 import { tokenCatalog } from "../../../lib/intelligence-data";
+import bscCoverage from "../../../../../docs/evidence/BSC_ALPHA_COVERAGE_2026_12_02.json";
 
 export const metadata = { title: "Public Alpha intelligence" };
 
@@ -41,6 +42,31 @@ export default async function PublicAlpha({
           <Link href="/intelligence/cases">Published investigations</Link>
         </div>
       </header>
+      {chain === "56" && (
+        <section className="intel-section">
+          <h2>BNB Chain coverage</h2>
+          <p className="intel-muted">
+            Measured {bscCoverage.asOf}. The collection counts use a trailing
+            24-hour window.
+          </p>
+          <dl className="intel-kv">
+            <dt>Current official Alpha contracts</dt>
+            <dd>{bscCoverage.currentUniqueContracts}</dd>
+            <dt>Configured collection scopes</dt>
+            <dd>{bscCoverage.enabledScopes}</dd>
+            <dt>Contracts with a successful collection window</dt>
+            <dd>{bscCoverage.successfulCollection24h}</dd>
+            <dt>Contracts with a canonical transfer observation</dt>
+            <dd>{bscCoverage.canonicalTransfer24h}</dd>
+            <dt>Longest contiguous collected range</dt>
+            <dd>{bscCoverage.longestContiguousBlockCount24h} blocks</dd>
+          </dl>
+          <p>
+            The collector has partial recent coverage. The official registry
+            reports listing status separately.
+          </p>
+        </section>
+      )}
       {!rows?.length ? (
         <p>
           {rows

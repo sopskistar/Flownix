@@ -54,6 +54,11 @@ type Preview = {
     lastSuccessfulUpdate: string | null;
     generatedAt: string;
     transfers: { transaction: string; logIndex: number; raw: string }[];
+    sharedReceiptObservations?: {
+      transaction: string;
+      source: string;
+      observedRecipientCount: number;
+    }[];
     forensics: { id: string; observation: string }[];
   };
 };
@@ -320,6 +325,24 @@ export function ScoutPreview({
             <dt>Matching transfers</dt>
             <dd>{report.preview.transfers.length} in the available sample</dd>
           </dl>
+          {!!report.preview.sharedReceiptObservations?.length && (
+            <>
+              <h3>Shared-source receipts in the sample</h3>
+              <p>
+                One transaction can transfer tokens from a single sender to
+                several recipients. Wallet ownership remains unverified.
+              </p>
+              <ul>
+                {report.preview.sharedReceiptObservations.map((item) => (
+                  <li key={`${item.transaction}:${item.source}`}>
+                    <a href={`https://bscscan.com/tx/${item.transaction}`}>
+                      {item.observedRecipientCount} observed recipients
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <ul>
             {report.preview.forensics.map((check) => (
               <li key={check.id}>{check.observation}</li>

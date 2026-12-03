@@ -1,6 +1,6 @@
 # Flownix development status
 
-Updated December 1, 2026 New York time. See [release tracker and requirement matrix](HACKATHON_RELEASE_TRACKER.md).
+Updated December 3, 2026 UTC. See the [release tracker](HACKATHON_RELEASE_TRACKER.md) and [functional acceptance matrix](FUNCTIONAL_ACCEPTANCE.md).
 
 ## Handover audit
 
@@ -42,7 +42,7 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 
 - Added public intelligence routes and an owner-only participation view. Current portfolio discovery for BNB Chain and Ethereum connects directly to indexed token discovery and fixed-block chain reads.
 - Added five deterministic Forensics checks, immutable public case documents, a fixed 24-hour follow-up, research drafts and canonical SHA-256 verification. The owner can publish selected snapshots and cases. Scout offers previews and on-demand registered results. Owner wallet monitoring reuses the existing worker table and budgets.
-- Added the Agent ID-gated Solidity registry, Solidity tests, ABI, deployment preparation and event/receipt indexing. The optional local Developer Mode pilot prepares a zero-value preview after reading official Agent ID ownership and checking the pinned registry runtime. Genuine on-chain user authorization remains unverified.
+- Added the Agent ID-gated Solidity registry, Solidity tests, ABI, deployment preparation and event/receipt indexing. The optional local Developer Mode pilot prepares a zero-value preview after reading official Agent ID ownership and checking the pinned registry runtime. The owner’s genuine Scout authorization is verified above. A finding and an independent review remain unsigned.
 - Added PostgreSQL migrations 0017–0019 for explicit snapshot/case publication, append-only research and mandate versions, indexed receipts with canonical block reconciliation and the bounded Scout cache. Added the versioned API and fixed database lane limits. See [architecture and operator guide](docs/INTELLIGENCE.md).
 - Inspected the named wallet without trusting the social claim. BNB Chain portfolio coverage was partial. A real PIEVERSE outgoing transfer and balance and a separate BTW balance were verified. No dollar valuation is established. The raw local capture is under `artifacts/intelligence/`. See the [tracked PIEVERSE receipt and balance evidence](docs/evidence/INTELLIGENCE_PIEVERSE_BNB_2026_12_01.json).
 
@@ -50,6 +50,8 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 - Wallet Detective now prioritizes recently observed Alpha contracts inside the existing direct-read budget, tolerates malformed index entries, and exposes sorted case or owner-ledger activity. A fresh read using public RPC confirmed holdings beyond PIEVERSE on both chains. [Fixed-block wallet RPC evidence](docs/evidence/INTELLIGENCE_WALLET_RPC_2026_12_01.json)
 
 ## Validation
+
+- December 3 application suite passed **200/200 across 37 files** against isolated PostgreSQL, including the new 0020 wallet cache migration, strict batched balance decoding and Scout scheduling across 50 synthetic mandates. The contracts and published bytecode were unchanged. A live-chain lookup through a disposable database verified all 288 Alpha contracts, coalesced two concurrent lookups into one budget debit and reused the cached result. [Functional checks](docs/evidence/INTELLIGENCE_FUNCTIONAL_CHECKS_2026_12_03.json)
 
 - Applied migrations 0001–0019 to isolated PostgreSQL 17. Migration 0019 was also exercised in the roll-back storage test, including refresh deduplication, deactivation and reorganization filtering.
 - Existing repository suite passed **190/190**, including Tron alert queue and dispatch exclusions, against disposable PostgreSQL. A preliminary sandbox-only pass had 174 passes, 15 skips and one loopback listener denial.
@@ -73,13 +75,13 @@ Before this work the Next.js owner workspace, GitHub OAuth and protected action/
 - **Handle and token** `handleOf(address)` returned `sopski`. The registered name is **sopski.ai** under Binance's .ai naming convention. `ownerOf` matched the same wallet for token ID `60173514117168149498221899172847372205488103898047547156276600003538775388003`. The contract-returned metadata also lists `sopski`. [Token metadata](https://agentid.prd.space.id/metadata/sopski.json)
 - **Claim** Successful receipt in block 136772685 at 2026-12-01 08:16:57 UTC. The official registry emitted mint log 519 and registration log 520. [Claim transaction](https://bscscan.com/tx/0xced55fc3f4fbcc665b3293ebaece64ad27e4f683511dbabbf8fa9d7cd0c897be) · [Verification block](https://bscscan.com/block/136776042) · [Official registry](https://bscscan.com/address/0x60b9262456de011f7d15a54cdd8c48baaa8b022f)
 - **Flownix pilot** Prepared a 24-hour, zero-threshold Scout draft for the published PIEVERSE wallet and the verified author. The unsigned mainnet draft is `artifacts/intelligence/sopski-agent-id-scout-mainnet.json`. Both RPCs confirmed ownership and the simulated mandate ID at block 136920968. The owner authorized the exact call on the Binance CLI. The receipt and active results are recorded above. The Agent ID claim is separate from Flownix activity and does not count as a qualifying interaction.
-- **Source release** The implementation milestone `03df4001eb77faccc7a4cac820a1d10d08c1df92` was pushed to the development branch. Anonymous retrieval of its Solidity source matched the local binary content. The remote `main` remained at `32f5efe9` in that check. Production remains pending.
+- **Source release** Anonymous retrieval of the reviewed Solidity source from GitHub matched the local source. BscScan independently published the verified mainnet source. The application release described above is live.
 
 ## Deployment and exact next steps
 
-1. Authorize the documented opt-in Developer Mode flow with one genuine Agent ID holder and the separate production deployment steps. [Participant and operator pilot instructions](docs/AGENT_ID_PILOT.md). Browser injection, mobile dApp and WalletConnect signing remain unverified. Users must never provide session tokens, pairing codes or keys to Flownix.
-2. BscScan source verification is confirmed. The approved Neon migrations and Vercel promotion are complete. The approved Render worker setting is live. Confirm the owner-authorized mandate and the first sample on its regular schedule. Confirm provider redistribution rights before enabling indexed public portfolio or quote distribution.
-3. Verify real signed mandate activation, finding and independent review. Index genuine eligible events and reconcile the on-chain log window. Binance’s December 9 08:00 UTC deadline and 30 distinct qualifying addresses remain separate from local implementation status.
+1. Obtain separate production approval for the receipt submission fix and Scout rotation on existing Vercel and Render, plus additive Neon migration 0020 and the budget-controlled BSC Alpha wallet lookup flag. Keep the lookup disabled until deployment smoke checks and public endpoint terms review. Indexed portfolios and quotes remain subject to their own redistribution review.
+2. Prepare and confirm each genuine PIEVERSE publication step in the official Binance CLI, starting with case registration and then the finding. The independent reviewer uses their own Agent ID and approves their own review. Browser injection, mobile dApp and WalletConnect signing remain unverified. [Participant and operator pilot instructions](docs/AGENT_ID_PILOT.md)
+3. Index and verify independent interactions and reconcile canonical logs for the eligible period. Record 29 more distinct qualifying addresses before Binance’s December 9 08:00 UTC deadline, subject to the organizer’s decision. The existing Scout activation and first scheduled sample are verified above.
 4. Add ordinary researcher sessions, user-owned private preferences, Scout notifications, richer portfolio metadata/history, API consumer quotas and time-aligned public finding outcome studies. Advance historical recovery independently of the release.
 
 The mainnet registry is deployed. The application is publicly live. The first genuine signed Scout mandate is indexed. The first scheduled sample is verified. Independent participation remains outstanding. No signing credentials were collected.

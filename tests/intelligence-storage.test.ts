@@ -101,6 +101,26 @@ it.skipIf(!process.env.DATABASE_URL)(
             VALUES(${registry},${hash("e")},0,13,${hash("7")},now(),${author},'mandate_deactivate',${mandate},${hash("d")})`;
           await tx`UPDATE intelligence_scout_feed SET refreshed_at=now()-interval '2 hours'`;
           expect(await refreshScoutFeed(registry, adapter)).toBe(0);
+          const fresh = sql.json({
+            chainId: "56",
+            wallet: address("9"),
+            token: address("1"),
+            author,
+            windowHours: 24,
+            minimumRaw: "0",
+            visibility: "public",
+          });
+          await tx`INSERT INTO intelligence_attestations(registry,tx_hash,log_index,block_number,block_hash,block_time,author,action,subject,commitment)
+            SELECT ${registry},'0x'||lpad(to_hex(200+i),64,'0'),0,100+i,${hash("7")},now()-interval '1 minute',${author},'mandate_create',
+              '0x'||lpad(to_hex(300+i),64,'0'),${hash("d")} FROM generate_series(1,50) i`;
+          await tx`INSERT INTO intelligence_mandates(registry,id,version,active,configuration,tx_hash,log_index)
+            SELECT ${registry},'0x'||lpad(to_hex(300+i),64,'0'),1,true,${fresh},
+              '0x'||lpad(to_hex(200+i),64,'0'),0 FROM generate_series(1,50) i`;
+          const counts = [];
+          for (let batch = 0; batch < 7; batch++)
+            counts.push(await refreshScoutFeed(registry, adapter));
+          expect(counts).toEqual([8, 8, 8, 8, 8, 8, 2]);
+          expect(await refreshScoutFeed(registry, adapter)).toBe(0);
           throw Error("ROLLBACK_INTELLIGENCE_FIXTURE");
         }),
       ).rejects.toThrow("ROLLBACK_INTELLIGENCE_FIXTURE");

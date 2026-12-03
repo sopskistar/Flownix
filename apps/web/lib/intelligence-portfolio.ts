@@ -4,10 +4,11 @@ import {
   evidenceAddress,
   intelligenceChains,
   portfolioRpc,
+  withRequestPolicy,
   type PortfolioSnapshot,
   type ResearchTransfer,
 } from "@flownix/core";
-import { sqlClient } from "@flownix/db";
+import { sqlClient, workerRequestPolicy } from "@flownix/db";
 import { portfolioRows, savePortfolio } from "./intelligence-data";
 import { reserveIntelligence } from "./intelligence-access";
 
@@ -136,12 +137,14 @@ export async function ownerRefreshPortfolio(address: string) {
           ]),
         );
         await savePortfolio(
-          await discoverPortfolio(
-            portfolioRpc(chain, url),
-            chain,
-            wallet,
-            tokens,
-            known,
+          await withRequestPolicy(workerRequestPolicy(), () =>
+            discoverPortfolio(
+              portfolioRpc(chain, url),
+              chain,
+              wallet,
+              tokens,
+              known,
+            ),
           ),
           false,
         );

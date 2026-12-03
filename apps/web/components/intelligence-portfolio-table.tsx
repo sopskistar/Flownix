@@ -15,6 +15,13 @@ export type DisplayPortfolio = {
   entity: string;
   indexStatus: string;
   indexedPages: number;
+  alphaCoverage?: {
+    catalogSize: number;
+    catalogObservedAt: string | null;
+    attempted: number;
+    verified: number;
+    unavailable: number;
+  };
   failures: string[];
   assets: {
     contract: string | null;
@@ -104,7 +111,24 @@ export function PortfolioTable({ snapshot }: { snapshot: DisplayPortfolio }) {
           at {snapshot.block.time}.
         </p>
       )}
-      {snapshot.indexStatus === "curated" ? (
+      {snapshot.alphaCoverage && (
+        <p className="intel-muted">
+          Verified {snapshot.alphaCoverage.verified} of{" "}
+          {snapshot.alphaCoverage.attempted} attempted Alpha contracts.{" "}
+          {snapshot.alphaCoverage.unavailable} reads unavailable. Saved registry{" "}
+          {snapshot.alphaCoverage.catalogSize} contracts
+          {snapshot.alphaCoverage.catalogObservedAt
+            ? ` as observed on ${snapshot.alphaCoverage.catalogObservedAt}`
+            : ""}
+          . The lookup shows positive Alpha balances and the native balance.
+        </p>
+      )}
+      {snapshot.indexStatus === "alpha_direct" ? (
+        <p>
+          Fixed-block Alpha balance survey. Full portfolio history and
+          valuations are unavailable here.
+        </p>
+      ) : snapshot.indexStatus === "curated" ? (
         <p className="intel-warn">
           Selected fixed-block holdings. Other holdings and current balances may
           differ.

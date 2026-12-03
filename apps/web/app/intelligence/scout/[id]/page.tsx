@@ -28,7 +28,7 @@ export default async function ScoutMandatePage({
   if (!mandate?.active || mandate.service_status !== "on_demand") notFound();
   const config = scoutMandate.parse(mandate.configuration);
   const [current, feed] = await Promise.all([
-    scoutResults(config, true),
+    scoutResults(config, false),
     getScoutFeed(registry, id, mandate.version),
   ]);
   if (!current) notFound();

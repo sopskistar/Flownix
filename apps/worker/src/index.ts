@@ -288,7 +288,11 @@ async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {
       const registry = process.env.SCOUT_FEED_REGISTRY;
       if (registry && !stopping) {
         try {
-          await refreshScoutFeed(registry.toLowerCase());
+          // Service at most 56 due mandates per outcomes job, in oldest-first
+          // batches. Stop when caught up or when the duty process is stopping.
+          for (let batch = 0; batch < 7 && !stopping; batch++) {
+            if ((await refreshScoutFeed(registry.toLowerCase())) < 8) break;
+          }
         } catch {
           console.warn(JSON.stringify({ event: "scout_feed_refresh_failed" }));
         }

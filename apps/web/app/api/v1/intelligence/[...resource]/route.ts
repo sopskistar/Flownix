@@ -8,6 +8,10 @@ import {
 } from "@flownix/core";
 import { z } from "zod";
 import { publicWalletPortfolio } from "../../../../../lib/public-wallets";
+import {
+  publicAlphaDiscoveryEnabled,
+  publicAlphaWallet,
+} from "../../../../../lib/public-alpha-wallet";
 import { accessAllowed } from "../../../../../lib/auth";
 import {
   readIntelligenceJson,
@@ -191,7 +195,7 @@ export async function GET(request: Request, ctx: Params) {
         return fail("ACTIVE_MANDATE_NOT_FOUND", 404);
       const registry = configuredRegistry()!;
       const [report, scheduledFeed] = await Promise.all([
-        scoutResults(scoutMandate.parse(mandate.configuration), true),
+        scoutResults(scoutMandate.parse(mandate.configuration), false),
         getScoutFeed(registry, mandate.id, mandate.version),
       ]);
       return report
@@ -254,6 +258,7 @@ export async function POST(request: Request, ctx: Params) {
       "portfolio-refresh",
       "portfolio-publish",
       "watch-wallet",
+      "wallet-discovery",
     ].includes(resource)
   )
     return fail("NOT_FOUND", 404);
@@ -273,6 +278,19 @@ export async function POST(request: Request, ctx: Params) {
   const body = await readIntelligenceJson(request).catch(() => undefined);
   if (body === undefined) return fail("INVALID_BODY", 400);
   try {
+    if (resource === "wallet-discovery") {
+      if (!publicAlphaDiscoveryEnabled())
+        return fail("ALPHA_DISCOVERY_DISABLED", 503);
+      const parsed = z
+        .object({
+          address: z.string().trim().toLowerCase().pipe(evidenceAddress),
+        })
+        .strict()
+        .safeParse(body);
+      if (!parsed.success) return fail("INVALID_WALLET", 400);
+      const result = await publicAlphaWallet(parsed.data.address, request);
+      return ok(result, result.status === "pending" ? 202 : 200);
+    }
     if (resource === "portfolio-publish") {
       if (process.env.INTELLIGENCE_PUBLIC_PORTFOLIOS !== "true")
         return fail("PORTFOLIO_PUBLICATION_DISABLED", 503);
@@ -370,6 +388,12 @@ export async function POST(request: Request, ctx: Params) {
       : fail("DOCUMENT_SCOPE_OR_REFERENCE_UNAVAILABLE", 422);
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
+    if (code === "ALPHA_WALLET_RATE_LIMITED") return fail(code, 429);
+    if (
+      code === "ALPHA_CLIENT_ID_UNAVAILABLE" ||
+      code === "ALPHA_WALLET_RPC_UNAVAILABLE"
+    )
+      return fail(code, 503);
     if (code === "AGENT_ID_REQUIRED") return fail(code, 403);
     if (code === "PILOT_DISABLED") return fail(code, 503);
     if (

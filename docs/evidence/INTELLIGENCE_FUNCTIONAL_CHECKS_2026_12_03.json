@@ -1,0 +1,136 @@
+{
+  "productionResearch": {
+    "caseId": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+    "caseStatus": 200,
+    "receiptEvidenceStatus": 200,
+    "forensics": [
+      {
+        "id": "transfer-versus-purchase",
+        "result": "insufficient_data",
+        "observation": "Available data do not establish a swap purchase for these receipts."
+      },
+      {
+        "id": "circular-transfers",
+        "result": "not_observed",
+        "observation": "No two- or three-edge return path was observed in the sample."
+      },
+      {
+        "id": "repeated-patterns",
+        "result": "not_observed",
+        "observation": "The sample did not meet the three-transaction repetition rule."
+      },
+      {
+        "id": "balance-persistence",
+        "result": "insufficient_data",
+        "observation": "The latest receipt requires a prior and two subsequent canonical samples."
+      },
+      {
+        "id": "evidence-sufficiency",
+        "result": "inconclusive",
+        "observation": "This dataset can support specific observed events. It leaves broader acquisition, intent and full-window activity unresolved."
+      }
+    ],
+    "followUp": {
+      "from": "2026-12-01T02:26:40.138Z",
+      "to": "2026-12-02T02:26:40.138Z",
+      "generatedAt": "2026-12-03T05:39:09.369Z",
+      "status": "insufficient_data",
+      "transfers": []
+    },
+    "unsignedFindingHash": "0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+    "tamperChangesHash": true,
+    "caseRegistrationPrepared": true
+  },
+  "bscBackfillControl": {
+    "checkedAt": "2026-12-02T23:42:13.658Z",
+    "token": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+    "from": 137087694,
+    "to": 137087725,
+    "blockHash": "0x2452656bec2f806aa1e125e64511f12f19380e3747842a9c8abafd25c9c42dd9",
+    "provider": "PublicNode",
+    "rows": 14,
+    "pieces": [
+      {
+        "start": 137087694,
+        "end": 137087701,
+        "rows": 2
+      },
+      {
+        "start": 137087702,
+        "end": 137087709,
+        "rows": 0
+      },
+      {
+        "start": 137087710,
+        "end": 137087717,
+        "rows": 1
+      },
+      {
+        "start": 137087718,
+        "end": 137087725,
+        "rows": 11
+      }
+    ],
+    "independent": [
+      {
+        "name": "BNB official",
+        "error": "RPC_-32005"
+      },
+      {
+        "name": "dRPC",
+        "error": "HTTP_429"
+      },
+      {
+        "name": "1RPC",
+        "error": "RPC_-32005"
+      }
+    ],
+    "forensicCheck": "no_supported_positive_pattern"
+  },
+  "isolatedWalletLookup": {
+    "independentChainRead": true,
+    "concurrentRequests": [
+      "ready",
+      "pending"
+    ],
+    "cachedReplay": "ready",
+    "scope": {
+      "catalogSize": 288,
+      "catalogObservedAt": "2026-12-03T00:01:23.331Z",
+      "attempted": 288,
+      "verified": 288,
+      "unavailable": 0
+    },
+    "block": {
+      "number": 137090377,
+      "hash": "0xfca857c7926bb277622075db161992cb7a6c0759e024764d42d2084365ca8964",
+      "time": "2026-12-03T00:01:16.000Z"
+    },
+    "verifiedAssetRows": 165,
+    "globalBudgetDebits": 1
+  },
+  "productionEdgeSingleClient": {
+    "at": "2026-12-03T05:48:09.322Z",
+    "counts": {
+      "200": 30,
+      "429": 4
+    }
+  },
+  "isolatedChromium": [
+    {
+      "width": 375,
+      "verified": 288,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 768,
+      "verified": 288,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 1440,
+      "verified": 288,
+      "noHorizontalOverflow": true
+    }
+  ]
+}

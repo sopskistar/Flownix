@@ -30,3 +30,4 @@ export * from "./research-proof";
 export * from "./forensics";
 export * from "./wallet-portfolio";
 export * from "./intelligence-registry";
+export * from "./alpha-wallet";

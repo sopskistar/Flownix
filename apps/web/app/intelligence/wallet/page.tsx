@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AlphaWalletLookup } from "../../../components/alpha-wallet-lookup";
+import { publicAlphaDiscoveryEnabled } from "../../../lib/public-alpha-wallet";
 import { evidenceAddress } from "@flownix/core";
 import { PortfolioTable } from "../../../components/intelligence-portfolio-table";
 import {
@@ -41,6 +43,9 @@ export default async function PublicPortfolio({
           <button className="button primary">Find published portfolio</button>
         </div>
       </form>
+      {publicAlphaDiscoveryEnabled() && (
+        <AlphaWalletLookup initialAddress={query} />
+      )}
       <section className="intel-section" aria-labelledby="curated-wallets">
         <h2 id="curated-wallets">Curated wallet investigations</h2>
         <ul className="intel-ledger">

@@ -1,6 +1,8 @@
 import firstCapture from "../../../docs/evidence/INTELLIGENCE_WALLET_RPC_2026_12_01.json";
 import secondCapture from "../../../docs/evidence/INTELLIGENCE_WALLET_091D_RPC_2026_12_01.json";
 import secondResearch from "../../../docs/evidence/WALLET_091D_CASE_2026_11_26.json";
+import alphaCapture from "../../../docs/evidence/BSC_ALPHA_WALLET_5437_2026_12_02.json";
+import { tokenUnits } from "@flownix/core";
 import type { DisplayPortfolio } from "../components/intelligence-portfolio-table";
 import { portfolioRows } from "./intelligence-data";
 import { describePortfolio } from "./intelligence-portfolio";
@@ -9,7 +11,7 @@ export const curatedWallets = [
   {
     address: firstCapture.wallet,
     title: "PIEVERSE and cross-chain holdings",
-    assets: "BNB Chain and Ethereum samples",
+    assets: "BNB Chain Alpha balance survey and Ethereum sample",
   },
   {
     address: secondCapture.wallet,
@@ -19,6 +21,58 @@ export const curatedWallets = [
 ];
 
 type Capture = (typeof firstCapture.results)[number] | typeof secondCapture;
+function verifiedAlphaCapture(asOf: Date): DisplayPortfolio {
+  const assets = [
+    {
+      contract: null,
+      symbol: "BNB",
+      raw: alphaCapture.nativeRaw,
+      amount: tokenUnits(alphaCapture.nativeRaw, 18),
+      current: null,
+    },
+    ...alphaCapture.assets
+      .filter((asset) => asset.raw !== null && asset.raw !== "0")
+      .map((asset) => ({ ...asset, current: "current" })),
+  ];
+  return {
+    chainId: "56",
+    capturedAt: alphaCapture.observedAt,
+    stale: +asOf - Date.parse(alphaCapture.observedAt) > 900_000,
+    block: alphaCapture.block,
+    entity: "unavailable",
+    indexStatus: "alpha_direct",
+    indexedPages: 0,
+    failures: [],
+    alphaCoverage: {
+      catalogSize: alphaCapture.tested,
+      catalogObservedAt: alphaCapture.observedAt,
+      attempted: alphaCapture.tested,
+      verified: alphaCapture.successful,
+      unavailable: alphaCapture.unknownContracts.length,
+    },
+    assets: assets.map((asset) => ({
+      contract: asset.contract,
+      symbol: asset.symbol,
+      name: asset.symbol,
+      raw: asset.raw,
+      balance: asset.amount,
+      alpha: asset.current,
+      source: "canonical_rpc",
+      quality: "canonical_rpc",
+      price: null,
+      estimatedValue: null,
+      change: null,
+      firstObservedReceipt: null,
+      lastObservedTransaction: null,
+      activity: {
+        latest: null,
+        receipt: null,
+        acquisition: null,
+        coverage: "direct_balance_only",
+      },
+    })),
+  };
+}
 
 function fixedBlockView(capture: Capture, asOf: Date): DisplayPortfolio {
   return {
@@ -110,7 +164,11 @@ export async function publicWalletPortfolio(
       : address === secondCapture.wallet
         ? [secondCapture]
         : [];
-  const fixed = captures.map((capture) => fixedBlockView(capture, asOf));
+  const fixed = captures.map((capture) =>
+    address === alphaCapture.wallet && capture.chainId === "56"
+      ? verifiedAlphaCapture(asOf)
+      : fixedBlockView(capture, asOf),
+  );
   if (process.env.INTELLIGENCE_PUBLIC_PORTFOLIOS !== "true") return fixed;
   try {
     const published = await describePortfolio(

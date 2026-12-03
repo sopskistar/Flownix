@@ -15,9 +15,15 @@ import {
   researchDocument,
   researchHash,
   scoutMandate,
+  withRequestPolicy,
   type ConfirmedAttestation,
 } from "@flownix/core";
-import { jsonParam, sqlClient, type DbTransaction } from "@flownix/db";
+import {
+  jsonParam,
+  sqlClient,
+  workerRequestPolicy,
+  type DbTransaction,
+} from "@flownix/db";
 import { z } from "zod";
 import { publicCase, scoutResults } from "./intelligence-data";
 
@@ -117,7 +123,10 @@ async function prepare(input: Publication) {
       preview: null,
     };
   }
-  const preview = await scoutResults(input.document, true);
+  const preview = await scoutResults(
+    input.document,
+    input.action !== "mandate_deactivate",
+  );
   if (!preview || (input.version === 1) !== (input.action === "mandate_create"))
     return null;
   if (input.version > 1) {
@@ -178,6 +187,12 @@ export function pilotAvailable() {
 }
 
 export async function prepareAgenticPilot(input: Publication) {
+  return withRequestPolicy(workerRequestPolicy(), () =>
+    preparePilotWithPolicy(input),
+  );
+}
+
+async function preparePilotWithPolicy(input: Publication) {
   const configuration = verifiedRegistryConfiguration();
   if (!configuration || !pilotAvailable()) throw Error("PILOT_DISABLED");
   const prepared = await prepare(input);
@@ -234,6 +249,12 @@ async function persistAttestation(
 }
 
 export async function syncRegistryWindow(from: number, to: number) {
+  return withRequestPolicy(workerRequestPolicy(), () =>
+    syncRegistryWithPolicy(from, to),
+  );
+}
+
+async function syncRegistryWithPolicy(from: number, to: number) {
   const { registry, url, runtime } = verifiedRegistryConfiguration() ?? {};
   if (!registry || !url || !runtime) throw Error("REGISTRY_UNAVAILABLE");
   if (
@@ -309,19 +330,23 @@ export async function indexPublication(
   if (!configuration) throw Error("REGISTRY_UNAVAILABLE");
   const prepared = await prepare(input);
   if (!prepared?.registry) return null;
+  const registry = prepared.registry;
   const rpc = portfolioRpc("56", configuration.url);
-  const proof = await confirmAttestation(
-    rpc,
-    prepared.registry,
-    transaction,
-    prepared.expectation,
-  );
-  await validateRegistry(
-    rpc,
-    prepared.registry,
-    proof.blockNumber,
-    configuration.runtime,
-  );
+  const proof = await withRequestPolicy(workerRequestPolicy(), async () => {
+    const confirmed = await confirmAttestation(
+      rpc,
+      registry,
+      transaction,
+      prepared.expectation,
+    );
+    await validateRegistry(
+      rpc,
+      registry,
+      confirmed.blockNumber,
+      configuration.runtime,
+    );
+    return confirmed;
+  });
   const sql = sqlClient();
   await sql.begin(async (tx) => {
     await persistAttestation(tx, proof);

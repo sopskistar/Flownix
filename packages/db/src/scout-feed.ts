@@ -21,7 +21,6 @@ export async function refreshScoutFeed(registry: string, sql = sqlClient()) {
         LEFT JOIN intelligence_scout_feed f ON f.registry=m.registry AND f.mandate_id=m.id
         WHERE m.registry=${registry} AND m.active AND a.canonical AND m.configuration->>'visibility'='public'
         AND (f.version IS DISTINCT FROM m.version OR f.refreshed_at < now()-interval '1 hour')
-        AND EXISTS (SELECT 1 FROM intelligence_cases c WHERE c.token_id=t.id AND c.wallet=m.configuration->>'wallet')
         AND NOT EXISTS (
           SELECT 1 FROM intelligence_attestations n WHERE n.registry=m.registry AND n.subject=m.id AND n.canonical
           AND n.action IN ('mandate_create','mandate_update','mandate_deactivate')
