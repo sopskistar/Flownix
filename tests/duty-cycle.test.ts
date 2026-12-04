@@ -19,6 +19,7 @@ it.skipIf(!process.env.DATABASE_URL)(
       process.env.WORKER_DUTY_INTERVAL_SECONDS = "21600";
       process.env.WORKER_DUTY_NEON_MAX_CU = "2";
       process.env.WORKER_DUTY_MONTHLY_CU_LIMIT = "1";
+      process.env.WORKER_DUTY_SOLANA_FOREGROUND_SECONDS = "0";
       await sql.begin(async (tx) => {
         const schema = "duty_" + randomUUID().replaceAll("-", "");
         await tx.unsafe(`CREATE SCHEMA ${schema}`);
@@ -55,12 +56,27 @@ it.skipIf(!process.env.DATABASE_URL)(
           nextAt: first.nextAt,
           phase: "degraded_idle",
         });
-        await tx`UPDATE settings SET value=jsonb_set(value,'{nextAt}',to_jsonb((now()-interval '1 second')::text)) WHERE key='worker_duty_cycle'`;
-        expect((await reserveDutyCycle(client)).run).toBe(true);
+        const [{ planned }] =
+          await tx`SELECT now()-interval '1 second' AS planned`;
+        const target = new Date(planned).toISOString();
+        process.env.WORKER_DUTY_SOLANA_TRIAL_AT = target;
+        await tx`UPDATE settings SET value=jsonb_set(value,'{nextAt}',to_jsonb(${target}::text)) WHERE key='worker_duty_cycle'`;
+        const trial = await reserveDutyCycle(client);
+        expect(trial).toMatchObject({
+          run: true,
+          solanaTrial: { plannedAt: target, foregroundSeconds: 300 },
+        });
+        expect(await reserveDutyCycle(client)).toMatchObject({
+          run: false,
+          solanaTrial: null,
+        });
+        await finishDutyCycle(trial.owner!, 1, client);
+        expect(process.env.WORKER_DUTY_SOLANA_FOREGROUND_SECONDS).toBe("0");
         await tx`UPDATE settings SET value=jsonb_set(value,'{nextAt}',to_jsonb((now()-interval '1 second')::text)) WHERE key='worker_duty_cycle'`;
         expect(await reserveDutyCycle(client)).toMatchObject({
           run: false,
           reason: "budget_exhausted",
+          solanaTrial: null,
         });
         expect(
           (await tx`SELECT used::int FROM worker_budget_usage`)[0].used,

@@ -1,0 +1,147 @@
+{
+  "bounded-bsc": {
+    "checkedAt": "2026-12-04T15:50:09.062Z",
+    "benchmark": {
+      "tokenCount": 3,
+      "from": 137315071,
+      "to": 137315080,
+      "provider": "https://bsc-rpc.publicnode.com",
+      "batchCalls": 1,
+      "singleCalls": 3,
+      "batchMs": 1032,
+      "singleMs": [
+        235,
+        263,
+        221
+      ],
+      "count": 39,
+      "matchedCanonicalReferenceReceipts": 3
+    },
+    "pool": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+    "token": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+    "providers": [
+      "https://bsc-dataseed.bnbchain.org",
+      "https://bsc-rpc.publicnode.com"
+    ],
+    "proven": [
+      {
+        "transaction": "0x07c4c387ccbed414f27e30785acf9278e23334adb75179883e760dad9a2cbb38",
+        "block": 137315079,
+        "errors": [
+          "HTTP_403",
+          "RPC_-32000"
+        ]
+      },
+      {
+        "transaction": "0xbf0a6b644b5ca668e99f2c8b851529639f56e68fd0524e3f5a1554670e879a56",
+        "block": 137315071,
+        "errors": [
+          "HTTP_403",
+          "RPC_-32000"
+        ]
+      },
+      {
+        "transaction": "0xf735663699a865da2f700205f99cd7a0b14649df53731413ee14b2f3c677cc16",
+        "block": 137315072,
+        "errors": [
+          "HTTP_403",
+          "RPC_-32000"
+        ]
+      }
+    ]
+  },
+  "nearhead-swap": {
+    "checkedAt": "2026-12-04T15:51:21.213Z",
+    "pool": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+    "token": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+    "from": 137406023,
+    "to": 137406102,
+    "probeErrors": [
+      null,
+      null,
+      null
+    ],
+    "providers": [
+      "https://bsc-dataseed.bnbchain.org",
+      "https://bsc-rpc.publicnode.com"
+    ],
+    "poolRegistration": {
+      "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "token0": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "token1": "0x55d398326f99059ff775485246999027b3197955",
+      "fee": 100,
+      "verifiedBlock": 137406102
+    },
+    "logs": 28,
+    "canonicalExample": {
+      "swap": {
+        "eventId": "0x6eed80bef05e9953849d2a96643262072b910e538f2616ab5badcca40da23249:121",
+        "txHash": "0x6eed80bef05e9953849d2a96643262072b910e538f2616ab5badcca40da23249",
+        "logIndex": 121,
+        "blockNumber": 137406102,
+        "blockHash": "0xfad61bdcddbc6c046176e8d309b7d3364bc78a3d368c97b06f7a356fbb6bfbbb",
+        "pool": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+        "target": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+        "quote": "0x55d398326f99059ff775485246999027b3197955",
+        "side": "sell",
+        "rawQuantity": "31673014969072587577",
+        "rawQuote": "20202542096242485058",
+        "actor": null,
+        "classification": "verified_pool_swap_unattributed",
+        "settlementLogIndices": [],
+        "caveats": [
+          "Observed pool swap and direct token settlement only; no beneficial-owner identity or wallet independence established",
+          "Router, multi-hop, fee-token or other settlement ambiguity: no accumulator address assigned"
+        ]
+      },
+      "timestamp": "2026-12-04T15:51:07.000Z"
+    }
+  },
+  "productionIngestionChanged": false,
+  "productionSnapshot": {
+    "asOf": "2026-12-04T15:53:48.572Z",
+    "coverage": {
+      "current_bsc": 287,
+      "configured": 287,
+      "with_complete_bounded_window_24h": 19,
+      "without_complete_bounded_window_24h": 268,
+      "full_24h_with_5min_lag": 0,
+      "recorded_partial_rows_24h": 0,
+      "latest_job_retry_or_failed": 0,
+      "due": 287,
+      "contracts_with_canonical_transfers_24h": 2,
+      "canonical_transfers_24h": 9,
+      "intensive": 0
+    },
+    "swaps": {
+      "swaps_7d": 0,
+      "swap_contracts_7d": 0
+    },
+    "targets": [
+      {
+        "symbol": "EVAA",
+        "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+        "worker_status": "done",
+        "run_after": "2026-11-21T16:44:37.979Z",
+        "source_time": null,
+        "latest_bounded_window": "2026-11-21T15:44:31.979Z"
+      },
+      {
+        "symbol": "O",
+        "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+        "worker_status": "done",
+        "run_after": "2026-12-04T10:14:10.922Z",
+        "source_time": "2026-12-04T04:13:53.000Z",
+        "latest_bounded_window": "2026-12-04T04:14:09.928Z"
+      },
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "worker_status": "done",
+        "run_after": "2026-12-04T10:02:29.279Z",
+        "source_time": "2026-12-04T04:02:12.000Z",
+        "latest_bounded_window": "2026-12-04T04:02:28.243Z"
+      }
+    ]
+  }
+}

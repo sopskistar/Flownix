@@ -1,6 +1,25 @@
 import { randomUUID } from "node:crypto";
 import { config, dutyCycleModel } from "@flownix/core";
 import { sqlClient } from "@flownix/db";
+
+const solanaTrialSeconds = 300;
+const trialStartGraceMs = 5 * 60 * 1000;
+
+function solanaTrialAt(planned: unknown, now: Date, target?: string) {
+  if (!target || typeof planned !== "string") return null;
+  const timestamp = Date.parse(target);
+  if (
+    !Number.isFinite(timestamp) ||
+    new Date(timestamp).toISOString() !== target
+  )
+    return null;
+  return Date.parse(planned) === timestamp &&
+    +now >= timestamp &&
+    +now < timestamp + trialStartGraceMs
+    ? target
+    : null;
+}
+
 /** Same collector lock as the worker; reservation and next wake survive crashes. */
 export async function reserveDutyCycle(
   sql = sqlClient(),
@@ -25,6 +44,7 @@ export async function reserveDutyCycle(
         ).toISOString(),
         owner: null,
         lastExitCode: null,
+        solanaTrial: null,
       };
     return await sql.begin(async (tx) => {
       const now = new Date((await tx`SELECT now() AS at`)[0].at),
@@ -48,6 +68,7 @@ export async function reserveDutyCycle(
               typeof previous.lastExitCode === "number"
                 ? previous.lastExitCode
                 : null,
+            solanaTrial: null,
           };
       }
       authorizeAllocation(); // No writes before static launch safety has passed.
@@ -57,6 +78,17 @@ export async function reserveDutyCycle(
         nextAt = debit.length
           ? new Date(+now + model.intervalSeconds * 1000).toISOString()
           : nextMonth.toISOString();
+      const trialAt =
+        debit.length && c.WORKER_DUTY_SOLANA_FOREGROUND_SECONDS === 0
+          ? solanaTrialAt(
+              previous?.nextAt,
+              now,
+              process.env.WORKER_DUTY_SOLANA_TRIAL_AT,
+            )
+          : null;
+      const solanaTrial = trialAt
+        ? { plannedAt: trialAt, foregroundSeconds: solanaTrialSeconds }
+        : null;
       const state = {
         owner,
         at: now.toISOString(),
@@ -65,6 +97,7 @@ export async function reserveDutyCycle(
         model,
         estimatedMonthlyMicroCU: debit[0]?.used ?? null,
         accountUsageMeasured: false,
+        ...(solanaTrial ? { solanaTrial } : {}),
       };
       await tx`INSERT INTO settings(key,value) VALUES('worker_duty_cycle',${tx.json(state)}) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=now()`;
       if (!debit.length)
@@ -75,6 +108,7 @@ export async function reserveDutyCycle(
         nextAt,
         owner,
         lastExitCode: null,
+        solanaTrial,
       };
     });
   } finally {

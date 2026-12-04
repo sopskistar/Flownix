@@ -158,6 +158,13 @@ try {
             code = await subprocess("apps/worker/src/index.ts", {
               ...process.env,
               WORKER_RUN_SECONDS: String(Math.max(1, left - 90)),
+              ...(reservation.solanaTrial
+                ? {
+                    WORKER_DUTY_SOLANA_FOREGROUND_SECONDS: String(
+                      reservation.solanaTrial.foregroundSeconds,
+                    ),
+                  }
+                : {}),
             });
           } finally {
             clearTimeout(terminate);
