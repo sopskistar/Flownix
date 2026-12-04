@@ -271,7 +271,10 @@ export async function POST(request: Request, ctx: Params) {
     "watch-wallet",
   ].includes(resource);
   if (
-    (ownerOnly || resource === "fee-review" || request.headers.has("origin")) &&
+    (ownerOnly ||
+      resource === "fee-review" ||
+      resource === "wallet-discovery" ||
+      request.headers.has("origin")) &&
     !sameIntelligenceOrigin(request)
   )
     return fail("ORIGIN_REJECTED", 403);

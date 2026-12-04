@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 import {
   alphaWalletContractLimit,
@@ -113,6 +113,9 @@ export async function publicAlphaWallet(wallet: string, request: Request) {
       indexStatus: "alpha_direct",
       indexedPages: 0,
       alphaCoverage: {
+        scopeHash: createHash("sha256")
+          .update(rows.map((row) => row.contract).join("\n"))
+          .digest("hex"),
         catalogSize: catalog.total,
         catalogObservedAt: catalog.observed_at?.toISOString() ?? null,
         attempted: rows.length,

@@ -16,6 +16,7 @@ export type DisplayPortfolio = {
   indexStatus: string;
   indexedPages: number;
   alphaCoverage?: {
+    scopeHash?: string;
     catalogSize: number;
     catalogObservedAt: string | null;
     attempted: number;
@@ -56,7 +57,13 @@ export type DisplayPortfolio = {
     };
   }[];
 };
-export function PortfolioTable({ snapshot }: { snapshot: DisplayPortfolio }) {
+export function PortfolioTable({
+  snapshot,
+  scoutWallet,
+}: {
+  snapshot: DisplayPortfolio;
+  scoutWallet?: string;
+}) {
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState("evidence");
   const network = snapshot.chainId === "56" ? "BNB Chain" : "Ethereum";
@@ -208,6 +215,17 @@ export function PortfolioTable({ snapshot }: { snapshot: DisplayPortfolio }) {
                   {asset.alpha === "current" && (
                     <small>Current Alpha listing</small>
                   )}
+                  {scoutWallet &&
+                    asset.contract &&
+                    asset.alpha === "current" && (
+                      <small>
+                        <a
+                          href={`/intelligence/scout?wallet=${scoutWallet}&token=${asset.contract}`}
+                        >
+                          Preview Scout evidence
+                        </a>
+                      </small>
+                    )}
                 </td>
                 <td>
                   <code>
