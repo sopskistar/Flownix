@@ -1,0 +1,128 @@
+{
+  "deployment": {
+    "productionCommit": "891c2b3071f55ef69774e38268847a5906e9a637",
+    "productionDeployment": "dpl_8qpDh8LbWzeGYcotRyuCtFPqdibW",
+    "state": "READY",
+    "target": "production",
+    "alias": "flownix.xyz",
+    "deploymentUrl": "https://flownix-ebwx6f3s1-sopskistars-projects.vercel.app",
+    "previousProductionDeployment": "dpl_AzMPXjSZiQoZsQNsS8xE3wyzK2aY",
+    "sourcePreviewDeployment": "dpl_BBWrhTgGnp8XCDnCtdiALAjpaBTR",
+    "provenanceChecks": [
+      "Vercel production list filtered by the full githubCommitSha returned the new deployment",
+      "Vercel inspect of flownix.xyz returned the same deployment with the canonical alias and Ready status"
+    ],
+    "githubChecks": "https://github.com/sopskistar/Flownix/actions/runs/47332884132",
+    "operations": {
+      "databaseMigration": false,
+      "renderDeploy": false,
+      "workerConfigurationChange": false,
+      "smartContractRedeployment": false
+    }
+  },
+  "browser": {
+    "url": "https://flownix.xyz",
+    "checkedAt": "2026-12-04T15:17:59.797Z",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "status": 200,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "status": 200,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "status": 200,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "status": 200,
+        "horizontalOverflow": false
+      }
+    ],
+    "journeys": [
+      {
+        "profile": "desktop",
+        "width": 1440,
+        "height": 1000,
+        "researchStages": true,
+        "input": "keyboard and pointer",
+        "motion": "enabled",
+        "proof": "matched_indexed_commitment",
+        "radarResults": {
+          "all": 8,
+          "pieverse": 4
+        },
+        "radarFilterReceiptAndScoutHandoff": true,
+        "walletComparison": true,
+        "followUp": {
+          "status": "insufficient_data",
+          "from": "2026-12-01T02:26:40.138Z",
+          "to": "2026-12-02T02:26:40.138Z",
+          "coverage": "partial"
+        },
+        "unsignedDraftReviewSeparatePromptsAndReloadRecovery": true,
+        "receiptReplay": {
+          "transaction": "0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1",
+          "mandateId": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661"
+        },
+        "ownerRedirect": {
+          "status": 307,
+          "location": "/login"
+        }
+      },
+      {
+        "profile": "mobile",
+        "width": 390,
+        "height": 844,
+        "researchStages": true,
+        "input": "touch",
+        "motion": "disabled by reduced-motion preference",
+        "proof": "matched_indexed_commitment",
+        "radarResults": {
+          "all": 8,
+          "pieverse": 4
+        },
+        "radarFilterReceiptAndScoutHandoff": true,
+        "walletComparison": true,
+        "followUp": {
+          "status": "insufficient_data",
+          "from": "2026-12-01T02:26:40.138Z",
+          "to": "2026-12-02T02:26:40.138Z",
+          "coverage": "partial"
+        },
+        "unsignedDraftReviewSeparatePromptsAndReloadRecovery": true,
+        "ownerRedirect": {
+          "status": 307,
+          "location": "/login"
+        }
+      }
+    ]
+  },
+  "media": {
+    "screenshots": [
+      "artifacts/intelligence/production-891c2b3/home-1440.png",
+      "artifacts/intelligence/production-891c2b3/home-1280.png",
+      "artifacts/intelligence/production-891c2b3/home-768.png",
+      "artifacts/intelligence/production-891c2b3/home-390.png"
+    ],
+    "recordings": [
+      "artifacts/intelligence/production-891c2b3/interaction-desktop.webm",
+      "artifacts/intelligence/production-891c2b3/interaction-mobile.webm"
+    ]
+  },
+  "aiPro": {
+    "appCanPrepareUnsignedDraft": true,
+    "newCanonicalReceiptVerified": false,
+    "phoneOnlySigningVerified": false
+  }
+}

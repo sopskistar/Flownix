@@ -46,7 +46,7 @@ Deferred commercial work includes paid plans, entitlements beyond the current AP
 
 ## Recurring research acceptance gate
 
-The following separates the live approved fb28333 release from the flagship and follow-up candidates. Existing production proofs remain linked above.
+Production serves approved web commit `891c2b3071f55ef69774e38268847a5906e9a637`. The flagship rollout verifies the browser journeys below and does not alter earlier collection measurements. [Production provenance and browser evidence](docs/evidence/INTELLIGENCE_FLAGSHIP_WEB_PRODUCTION_2026_12_04.json)
 
 Phone-only signing has a candidate guide and canonical transaction preparation. Chromium generated the separate wallet-specific preview and authorization prompts and recovered the saved draft after reload. The unsigned owner pilot passed read-only on-chain simulation on two RPCs. The owner reported a successful exact AI Pro preview. Authorization, a genuine AI Pro receipt and mandate activation remain open. The existing CLI signing and production receipt submission are separately verified. [Pilot acceptance evidence](docs/AI_PRO_SCOUT_PILOT.md)
 
@@ -59,24 +59,24 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 | Fresh personalized Scout monitoring | Saved mandate, actual planned worker wake and previous saved sample comparison in the candidate. | The signed sample refreshed at 04:05 UTC and returned zero within partial coverage. A separate public O scope returned fresh canonical evidence. A later comparable positive sample is pending. |
 | Fair scheduling | Existing 50-mandate feed fan-out and isolated chain-rotation tests are preserved. The candidate tests restoration of Solana turns after a capped cycle. | The ordinary and prioritized turns are production verified. The 300-second trial was disarmed before activation. The available WSL user timers cannot guarantee restoration through logout or shutdown. The prior allowance remains in place. |
 | Arbitrary wallet research | Fixed-block bounded balance paths passed isolated reads. | Blocked by provider permission and hosted verification. Arbitrary lookup stays disabled. The current CSP restricts the direct hosted path. |
-| Portfolio comparison | Candidate compares native and matching contract positions across two verified blocks of the curated wallet. | Production promoted. The existing multi-token holdings and exact fixed-block comparison are available on the curated research path. |
+| Portfolio comparison | Compares native and matching contract positions across two verified blocks of the curated wallet. | Production desktop and mobile showed the multi-token holdings and fixed-block comparison. |
 | Accumulation-related evidence | Private Watchlist and wallet research are preserved. Locally verified follow-up shows exact shared-source receipt groups in separate windows and links observed balances and later transfers. The genuine case keeps its insufficient-data result; an isolated synthetic scenario verified grouping and preservation of the original. | Production remains limited to recorded Scout and case evidence. Longitudinal balance and concentration claims still need comparable canonical samples. |
 | Forensics | Published cases and Scout preserve window, rules, results and references. | Original transfer evidence is live. A separate production preview returned no supported repetition in its available sample. The positive repetition example was independently checked in isolation. |
 | Genuine Sentinel finding | Existing publication and receipt verified. | Mainnet log 154 is linked from Sentinel, Proof and the production evidence ledger. |
 | Independent Agent ID review | Candidate displays the exact preview command and saved document next to public receipt submission. | The live form pre-fills the target and author. A distinct researcher must provide evidence and authorize their own contribution. |
 | Proof and tamper detection | Existing public digest verification is preserved. | Independent SHA-256 matched. An altered document was rejected in production against the genuine receipt. |
-| Subsequent evaluation | Existing follow-up is linked directly from the public journey. | The historical PIEVERSE follow-up remains insufficient_data. The newer follow-up candidate preserves the original document and exposes only available later evidence. |
+| Subsequent evaluation | Published cases link to a separate follow-up and preserve the original document. | Both production browsers verified that the frozen PIEVERSE 24-hour interval shows insufficient evidence. The API returned `insufficient_data` and partial coverage. |
 | Repeat research visits | Local-only saved mandates show comparison when a newer sample arrives. | The device-local production interface is promoted. Repeat visits by independent users are pending. |
 | Independent feedback | The reviewer instructions and verified links are ready to share. | Feedback is pending genuine voluntary participants. |
-| Responsive public presentation | Scoped landing, evidence ledger, comparison and Scout layouts reuse the original brand and tokens. | The approved premium web revision is live and verified in desktop and mobile Chromium. The newer flagship requires separate Vercel approval. |
+| Responsive public presentation | Scoped landing, evidence ledger, comparison and Scout layouts reuse the original brand and tokens. | The flagship is live and passed Chromium at 1440, 1280, 768 and 390 pixels without horizontal overflow. Desktop and mobile interaction recordings are available. |
 | Qualifying participants | Registry and deduplication evidence preserved. | One provisional unique address, with three canonical interactions. Organizer determination remains authoritative. |
 
 ## Flagship interaction acceptance
 
-| Experience | Candidate evidence | Remaining limitation |
+| Experience | Production evidence | Remaining limitation |
 | --- | --- | --- |
 | Historical case discovery | Six linked stages reuse the previously verified PIEVERSE case, wallet, finding and commitment. The map represents research order. | Evidence freshness and coverage keep their dated scope. |
-| Public Radar | Filter the bounded sample by token, contract, recipient or transaction. Expand a receipt to inspect the exact amount, collection time and Scout scope. | Arbitrary wallet lookup remains disabled. |
+| Public Radar | Both browsers filtered eight live sample receipts to four PIEVERSE matches, exercised the filtered-empty state, expanded a receipt and opened the prefilled Scout scope. | The sample represents bounded coverage. |
 | Proof and follow-up | Inspect the genuine indexed publication and its matching hash. The case offers a separately dated follow-up and independent review form. | Independent review still awaits a genuine second Agent ID. |
-| Mobile interaction | Stage selection, receipt details and the Scout handoff support touch and keyboard. Reduced motion preserves the selected state without the pulse. | Production smoke is required after promotion. |
-| Agent ID onboarding | Existing public draft and receipt workflow stay available in the candidate. | The owner preview succeeded. The new locally verified review shows the derived registry arguments beside the prompt. Full AI Pro signing and the resulting receipt still await owner authorization. |
+| Input and motion | Desktop stage tabs responded to Arrow Right, Home and End. Mobile tap activated the stages. The computed node animation was enabled on desktop and absent in the mobile reduced-motion context. | Verified in Chromium with mobile viewport and touch emulation. |
+| Agent ID onboarding | Both browsers prepared an unsigned Scout draft, inspected the registry arguments, opened separate prompts and recovered the saved draft after reload. Desktop replayed the already indexed CLI receipt and recovered the same mandate. | A genuine AI Pro receipt and activation are still pending. |
