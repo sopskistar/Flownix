@@ -40,6 +40,7 @@ import {
   indexPublication,
   publicationInput,
   publicationPreview,
+  publicationFeeReview,
   pilotAvailable,
   prepareAgenticPilot,
   publicMandates,
@@ -252,6 +253,7 @@ export async function POST(request: Request, ctx: Params) {
     ![
       "draft",
       "pilot",
+      "fee-review",
       "submit",
       "scout",
       "case-publish",
@@ -269,7 +271,7 @@ export async function POST(request: Request, ctx: Params) {
     "watch-wallet",
   ].includes(resource);
   if (
-    (ownerOnly || request.headers.has("origin")) &&
+    (ownerOnly || resource === "fee-review" || request.headers.has("origin")) &&
     !sameIntelligenceOrigin(request)
   )
     return fail("ORIGIN_REJECTED", 403);
@@ -333,6 +335,16 @@ export async function POST(request: Request, ctx: Params) {
     }
     if (resource === "submit" && !verifiedRegistryConfiguration())
       return fail("REGISTRY_UNAVAILABLE", 503);
+    if (resource === "fee-review") {
+      const input = publicationInput.safeParse(body);
+      if (!input.success) return fail("INVALID_DOCUMENT", 400);
+      if (!(await reserveIntelligence("fee-review")))
+        return fail("RATE_LIMITED", 429);
+      const result = await publicationFeeReview(input.data);
+      return result
+        ? ok(result)
+        : fail("DOCUMENT_SCOPE_OR_REFERENCE_UNAVAILABLE", 422);
+    }
     if (resource === "pilot") {
       if (!pilotAvailable()) return fail("PILOT_DISABLED", 503);
       const input = z

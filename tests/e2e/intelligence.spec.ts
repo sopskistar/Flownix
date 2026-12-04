@@ -164,3 +164,139 @@ test("the public beginner guide keeps receipt recovery separate from wallet auth
     ),
   ).toBe(false);
 });
+
+test("mobile Scout review keeps estimates, Binance previews and authorization separate", async ({
+  page,
+}) => {
+  const wallet = "0x" + "1".repeat(40);
+  const token = "0x" + "2".repeat(40);
+  const sender = "0x" + "3".repeat(40);
+  const registry = "0x" + "4".repeat(40);
+  const hash = "0x" + "5".repeat(64);
+  const data = "0x8d04af57" + "6".repeat(128);
+  let lastDraft: { reference: string } | undefined;
+  let feeStatus = "unavailable";
+  await page.clock.install();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/v1/intelligence/scout", (route) =>
+    route.fulfill({
+      json: {
+        data: {
+          hash,
+          preview: {
+            source: "Browser fixture",
+            coverage: "partial",
+            generatedAt: new Date().toISOString(),
+            lastSuccessfulUpdate: null,
+            transfers: [],
+            forensics: [],
+          },
+        },
+      },
+    }),
+  );
+  await page.route("**/api/v1/intelligence/draft", (route) => {
+    const draft = route.request().postDataJSON();
+    if (lastDraft) expect(draft).toEqual(lastDraft);
+    lastDraft = draft;
+    return route.fulfill({
+      json: {
+        data: {
+          hash,
+          transaction: { chainId: 56, to: registry, value: "0x0", data },
+          mandateReview: {
+            sender,
+            recipient: registry,
+            researchChainId: "56",
+            token,
+            wallet,
+            windowHours: 24,
+            minimumRaw: "0",
+            selector: "0x8d04af57",
+            reference: draft.reference,
+            commitment: hash,
+            mandateId: hash,
+          },
+        },
+      },
+    });
+  });
+  await page.route("**/api/v1/intelligence/fee-review", (route) => {
+    expect(route.request().postDataJSON()).toEqual(lastDraft);
+    return route.fulfill({
+      json: {
+        data:
+          feeStatus === "estimated"
+            ? {
+                status: feeStatus,
+                gasUnits: "98521",
+                feeLowBnb: "0.00000492605",
+                feeHighBnb: "0.00000492605",
+                gasPricesGwei: ["0.05", "0.05"],
+                balanceBnb: "0.001",
+                block: 650,
+                estimatedAt: new Date().toISOString(),
+                expiresAt: new Date(Date.now() + 90_000).toISOString(),
+                blockHash: hash,
+              }
+            : { status: feeStatus },
+      },
+    });
+  });
+  await page.goto("/start?wallet=" + wallet + "&token=" + token);
+  await page.getByRole("button", { name: "Preview results" }).click();
+  await page
+    .locator("summary")
+    .filter({ hasText: /^Activate with your Agent ID$/ })
+    .click();
+  await page.getByLabel("Agentic Wallet address").fill(sender);
+  await page.getByLabel("I checked Developer Mode on my device").check();
+  await page.getByRole("button", { name: "Prepare wallet preview" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Review your Scout transaction" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Prepare wallet preview" }).click();
+  await page.getByText("Try Binance AI Pro", { exact: true }).click();
+  await expect(page.getByLabel("Preview prompt")).toHaveValue(
+    /wallet gas-price.*--binanceChainId 56/s,
+  );
+  await expect(page.getByLabel("Preview prompt")).toHaveValue(
+    /If the official tool is available.*stop after preview\./s,
+  );
+  await page
+    .getByText("After reviewing a successful preview", { exact: true })
+    .click();
+  const checked = page.getByLabel(/I reviewed the matching/);
+  await expect(checked).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Check estimated network fee" })
+    .click();
+  await expect(
+    page.getByText("The independent fee estimate is unavailable."),
+  ).toBeVisible();
+  await expect(checked).toBeDisabled();
+  feeStatus = "estimated";
+  await page.getByRole("button", { name: "Refresh fee estimate" }).click();
+  await expect(
+    page.getByText("0.00000492605 BNB", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Authorization prompt")).toHaveCount(0);
+  await checked.check();
+  await expect(page.getByLabel("Authorization prompt")).toHaveValue(
+    /Binance did not show a transaction fee.*stop without execution/,
+  );
+  await expect(
+    page.getByText(/reuse the same prepared operation/),
+  ).toBeVisible();
+  await expect(page.getByText(/requireConfirmation=false/)).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.clock.fastForward(91_000);
+  await expect(
+    page.getByText("Fee estimate expired. Refresh the same saved draft."),
+  ).toBeVisible();
+  await expect(page.getByLabel("Authorization prompt")).toHaveCount(0);
+});

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ScoutMandateReview } from "../lib/intelligence-publication";
+import type { AgenticFeeReview } from "../lib/agentic-fee-review";
 
 const base = "/api/v1/intelligence/";
 async function send(path: string, body: unknown) {
@@ -72,17 +73,147 @@ function CopyablePrompt({ label, value }: { label: string; value: string }) {
   );
 }
 
-function WalletPreviewPrompt({ command }: { command: string }) {
+function TransactionFeeReview({
+  publication,
+  onReview,
+}: {
+  publication: unknown;
+  onReview?: (review: AgenticFeeReview | undefined) => void;
+}) {
+  const [review, setReview] = useState<AgenticFeeReview>();
+  const [busy, setBusy] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const [error, setError] = useState("");
+  const expiresAt = review && "expiresAt" in review ? review.expiresAt : null;
+  useEffect(() => {
+    if (!expiresAt) return;
+    const timer = setTimeout(
+      () => setExpired(true),
+      Math.max(0, Date.parse(expiresAt) - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [expiresAt]);
+  async function checkFee() {
+    setBusy(true);
+    setReview(undefined);
+    onReview?.(undefined);
+    setExpired(false);
+    setError("");
+    try {
+      const document =
+        typeof publication === "string" ? JSON.parse(publication) : publication;
+      const result: AgenticFeeReview = await send("fee-review", document);
+      setReview(result);
+      onReview?.(result);
+    } catch (cause) {
+      setError(
+        cause instanceof SyntaxError
+          ? statuses.INVALID_DOCUMENT
+          : feedback(cause),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  const issue =
+    review &&
+    {
+      unavailable: "The independent fee estimate is unavailable.",
+      disagreement:
+        "The BNB Chain sources disagreed. Do not rely on this estimate.",
+      simulation_failed:
+        "The independent transaction simulation failed. Do not authorize this operation.",
+      stale:
+        "The network data is stale. Refresh the estimate before reviewing the operation.",
+      agent_id_required:
+        "The checked address did not hold an Agent ID at the verified block.",
+      insufficient_balance:
+        "The checked balance is below the higher indicative fee.",
+      estimated: "",
+    }[review.status];
+  return (
+    <div className="intel-form">
+      <button
+        className="button"
+        type="button"
+        disabled={busy}
+        onClick={checkFee}
+      >
+        {busy
+          ? "Checking two BNB Chain sources…"
+          : review
+            ? "Refresh fee estimate"
+            : "Check estimated network fee"}
+      </button>
+      <div aria-live="polite">
+        {!!error && <p role="alert">{error}</p>}
+        {!!issue && <p>{issue}</p>}
+        {expired && <p>Fee estimate expired. Refresh the same saved draft.</p>}
+        {review && "gasUnits" in review && (
+          <dl className="intel-kv">
+            <dt>
+              {expired ? "Expired estimated fee" : "Estimated network fee"}
+            </dt>
+            <dd>
+              {review.feeLowBnb === review.feeHighBnb
+                ? review.feeHighBnb
+                : `${review.feeLowBnb}–${review.feeHighBnb}`}{" "}
+              BNB
+            </dd>
+            <dt>Estimated gas consumption</dt>
+            <dd>{review.gasUnits} gas units</dd>
+            <dt>Observed gas prices</dt>
+            <dd>{review.gasPricesGwei.join(" / ")} gwei</dd>
+            <dt>Agent ID and simulation</dt>
+            <dd>Both sources passed at BNB Chain block {review.block}</dd>
+            <dt>Wallet gas balance</dt>
+            <dd>{review.balanceBnb} BNB at the checked block</dd>
+            <dt>Estimate time</dt>
+            <dd>
+              <time dateTime={review.estimatedAt}>{review.estimatedAt}</time>
+            </dd>
+          </dl>
+        )}
+        <p>
+          Flownix calculates the estimate independently. Binance may charge a
+          different network fee. This route has no documented enforceable BNB
+          fee cap.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function WalletPreviewPrompt({
+  command,
+  publication,
+}: {
+  command: string;
+  publication: unknown;
+}) {
+  const [review, setReview] = useState<AgenticFeeReview>();
+  const [checked, setChecked] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const expiresAt = review && "expiresAt" in review ? review.expiresAt : null;
+  useEffect(() => {
+    if (!expiresAt) return;
+    const timer = setTimeout(
+      () => setExpired(true),
+      Math.max(0, Date.parse(expiresAt) - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [expiresAt]);
   const prompt = [
     "Use the official Binance Agentic Wallet tools. Check whether Developer Mode is active for my exact Agentic Wallet, then use external contract-call preview only. Do not execute, broadcast, approve tokens, send funds, change settings, or ask me for credentials.",
     "If you cannot preview this exact operation with the supported Binance Wallet tools, stop and tell me. Do not substitute another transaction.",
+    "If the official tool is available in this chat, use baw wallet gas-price --binanceChainId 56 --json and label the result as network prices per gas unit, separate from any transaction fee returned by Binance. Continue with preview if the gas-price tool is unavailable. Do not invent a gas price or gas limit.",
     command,
-    "Show the chain, sender, recipient, value, exact calldata or operation if available, simulation, risks, permission changes, request expiry, requireConfirmation, and the fee actually returned by Binance. Say explicitly if Binance does not return a fee. Stop after preview.",
+    "Show the chain, sender, recipient, value, exact calldata or operation if available, simulation, risks, permission changes, request expiry, requireConfirmation, and the fee actually returned by Binance. If Binance omits the fee, state that it is unavailable. Keep the request ID in this conversation and stop after preview.",
   ].join("\n\n");
   const authorize = [
     "I have reviewed the decoded operation, zero BNB value, fee, risks and permissions. I authorize only the successful, unexpired preview for the exact operation below. Use only the request ID already returned for that preview in this conversation, once.",
     command,
-    "If you cannot identify the exact preview, it has expired, or Binance did not show a fee for it, stop without execution. If Binance requires App confirmation, tell me to approve in my official Binance App. Return the public BNB Chain transaction hash once available. Do not create or retry another transaction.",
+    "If you cannot identify the exact preview, it has expired, Binance did not show a transaction fee, or a transaction hash has already been reported for this draft, stop without execution. If Binance requires App confirmation, tell me to approve in my official Binance App. Return the public BNB Chain transaction hash once available. Do not create or retry another transaction.",
   ].join("\n\n");
   return (
     <details>
@@ -91,6 +222,14 @@ function WalletPreviewPrompt({ command }: { command: string }) {
         The Binance CLI path is verified. This exact Flownix operation still
         needs an end-to-end check in Binance AI Pro.
       </p>
+      <TransactionFeeReview
+        publication={publication}
+        onReview={(value) => {
+          setReview(value);
+          setChecked(false);
+          setExpired(false);
+        }}
+      />
       <CopyablePrompt label="Preview prompt" value={prompt} />
       <details>
         <summary>After reviewing a successful preview</summary>
@@ -100,7 +239,24 @@ function WalletPreviewPrompt({ command }: { command: string }) {
           <code>requireConfirmation=false</code> can broadcast after your chat
           authorization without an extra app prompt.
         </p>
-        <CopyablePrompt label="Authorization prompt" value={authorize} />
+        <p>
+          If Binance says the preview expired, reuse the same prepared
+          operation. If you already authorized it, look for its public hash
+          before retrying.
+        </p>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={checked}
+            disabled={expired || review?.status !== "estimated"}
+            onChange={(event) => setChecked(event.target.checked)}
+          />
+          I reviewed the matching, unexpired Binance preview, including the
+          transaction fee Binance displayed.
+        </label>
+        {checked && !expired && review?.status === "estimated" && (
+          <CopyablePrompt label="Authorization prompt" value={authorize} />
+        )}
       </details>
     </details>
   );
@@ -126,7 +282,11 @@ function ScoutTransactionReview({ review }: { review: ScoutMandateReview }) {
           <code>{review.recipient}</code>
         </dd>
         <dt>Transferred value</dt>
-        <dd>0 BNB, plus the network fee</dd>
+        <dd>0 BNB to Flownix. BNB Chain charges network gas.</dd>
+        <dt>Token approvals</dt>
+        <dd>
+          None expected. A Scout mandate grants no token-spending permission.
+        </dd>
         <dt>Research chain</dt>
         <dd>{review.researchChainId}</dd>
         <dt>Monitored wallet</dt>
@@ -214,20 +374,47 @@ function AgenticPilot({
     setResult(undefined);
     setError("");
     setSaved("");
+    const document = {
+      ...(publication as object),
+      author: address(fields, "pilotAuthor"),
+    };
+    const remembered = (() => {
+      try {
+        return (
+          envelope ??
+          JSON.parse(localStorage.getItem(pendingScoutDraft) ?? "null")
+        );
+      } catch {
+        return null;
+      }
+    })() as {
+      type?: string;
+      action?: string;
+      reference?: string;
+      document?: Record<string, unknown>;
+    } | null;
+    const sameDraft =
+      remembered?.type === "mandate" &&
+      remembered.action === "mandate_create" &&
+      /^0x[0-9a-f]{64}$/.test(remembered.reference ?? "") &&
+      remembered.document &&
+      Object.keys(remembered.document).length ===
+        Object.keys(document).length &&
+      Object.entries(document).every(
+        ([key, value]) => remembered.document?.[key] === value,
+      );
     const next = mandate
       ? {
           type: "mandate",
           action: "mandate_create",
           version: 1,
-          reference:
-            "0x" +
-            Array.from(crypto.getRandomValues(new Uint8Array(32)), (value) =>
-              value.toString(16).padStart(2, "0"),
-            ).join(""),
-          document: {
-            ...(publication as object),
-            author: address(fields, "pilotAuthor"),
-          },
+          reference: sameDraft
+            ? remembered.reference
+            : "0x" +
+              Array.from(crypto.getRandomValues(new Uint8Array(32)), (value) =>
+                value.toString(16).padStart(2, "0"),
+              ).join(""),
+          document,
         }
       : publication;
     try {
@@ -324,7 +511,10 @@ function AgenticPilot({
             <ScoutTransactionReview review={prepared.mandateReview} />
           )}
           <pre>{prepared.previewCommand}</pre>
-          <WalletPreviewPrompt command={prepared.previewCommand} />
+          <WalletPreviewPrompt
+            command={prepared.previewCommand}
+            publication={envelope}
+          />
           <details>
             <summary>
               Save your original publication JSON for receipt submission
@@ -464,6 +654,9 @@ export function RecoverScoutReceipt() {
           onChange={(event) => setPublication(event.target.value)}
         />
       </label>
+      {publication.trim() && (
+        <TransactionFeeReview key={publication} publication={publication} />
+      )}
       <label>
         Public transaction hash
         <input name="transaction" required pattern="0x[a-fA-F0-9]{64}" />
@@ -862,7 +1055,10 @@ export function DraftFinding({
                 <pre>{JSON.stringify(publication, null, 2)}</pre>
               </details>
               {previewCommand && (
-                <WalletPreviewPrompt command={previewCommand} />
+                <WalletPreviewPrompt
+                  command={previewCommand}
+                  publication={publication}
+                />
               )}
               <label>
                 Confirmed transaction hash

@@ -26,6 +26,7 @@ import {
 } from "@flownix/db";
 import { z } from "zod";
 import { publicCase, scoutResults } from "./intelligence-data";
+import { reviewAgenticFee } from "./agentic-fee-review";
 
 const mandateEnvelope = z
   .object({
@@ -225,6 +226,44 @@ export function pilotAvailable() {
     process.env.INTELLIGENCE_AGENT_ID_PILOT === "true" &&
     !!verifiedRegistryConfiguration()
   );
+}
+
+export async function publicationFeeReview(input: Publication) {
+  const configuration = verifiedRegistryConfiguration();
+  const primary = process.env.INTELLIGENCE_BSC_FEE_PRIMARY_RPC_URL;
+  const secondary = process.env.INTELLIGENCE_BSC_FEE_SECONDARY_RPC_URL;
+  if (
+    !configuration ||
+    !primary ||
+    !secondary ||
+    !/^https:\/\//.test(primary) ||
+    !/^https:\/\//.test(secondary) ||
+    new URL(primary).hostname === new URL(secondary).hostname
+  )
+    return { status: "unavailable" } as const;
+  const prepared = await prepare(input);
+  if (!prepared) return null;
+  const { registry, runtime } = configuration;
+  const feeReview = await withRequestPolicy(workerRequestPolicy(), () =>
+    reviewAgenticFee({
+      providers: [portfolioRpc("56", primary), portfolioRpc("56", secondary)],
+      registry,
+      runtime,
+      author: prepared.expectation.author,
+      transaction: {
+        chainId: 56,
+        to: registry,
+        value: "0x0",
+        data: prepared.data,
+      },
+      expectedData: prepared.data,
+      expectedReturn:
+        input.type === "mandate" && input.action === "mandate_create"
+          ? prepared.id
+          : "0x",
+    }),
+  );
+  return { ...feeReview, commitment: prepared.hash };
 }
 
 export async function prepareAgenticPilot(input: Publication) {

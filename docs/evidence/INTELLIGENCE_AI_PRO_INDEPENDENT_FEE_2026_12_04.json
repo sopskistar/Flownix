@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-04T15:34:35.853Z",
+  "hosts": [
+    "https://bsc-dataseed.bnbchain.org",
+    "https://bsc-rpc.publicnode.com"
+  ],
+  "commitment": "0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3",
+  "mandateId": "0x76c49e1ab618eb8ddf90878929d2788605c81a78f7b51ad7a34c8cb1474030b9",
+  "result": {
+    "status": "estimated",
+    "block": 137403869,
+    "blockHash": "0xe6d4d3941fff0db5ebe3c633b1f8abdbd759d94acecfc14fb9236a258caf246c",
+    "estimatedAt": "2026-12-04T15:34:35.851Z",
+    "expiresAt": "2026-12-04T15:35:52.000Z",
+    "gasUnits": "98521",
+    "gasPricesGwei": [
+      "0.05",
+      "0.05"
+    ],
+    "feeLowBnb": "0.00000492605",
+    "feeHighBnb": "0.00000492605"
+  },
+  "ownerPreview": {
+    "reportedBy": "owner",
+    "simulationCode": "000000000",
+    "feeReturned": false,
+    "gasLimitReturned": false,
+    "gasTokenFromData": 0,
+    "requireConfirmation": false,
+    "broadcast": false
+  },
+  "binanceGasLookup": {
+    "cliResult": "SESSION_EXPIRED",
+    "authenticatedAIProToolAvailabilityVerified": false
+  },
+  "localProductionBuildEndpoint": {
+    "status": 200,
+    "crossOriginStatus": 403,
+    "data": {
+      "status": "estimated",
+      "block": 137406785,
+      "blockHash": "0xee4c8acbf8d3f58a6460112c81ad1ae64b636e44c114b01823b6f7f171b284e5",
+      "estimatedAt": "2026-12-04T15:56:27.308Z",
+      "expiresAt": "2026-12-04T15:57:45.000Z",
+      "gasUnits": "98521",
+      "gasPricesGwei": [
+        "0.05",
+        "0.05"
+      ],
+      "feeLowBnb": "0.00000492605",
+      "feeHighBnb": "0.00000492605",
+      "commitment": "0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3"
+    }
+  },
+  "browser": {
+    "passed": 5,
+    "engine": "Chromium",
+    "mobileFeeExpiryAndNoAuthorizationWithoutReview": true
+  }
+}

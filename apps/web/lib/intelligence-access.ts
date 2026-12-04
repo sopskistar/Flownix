@@ -6,6 +6,7 @@ type Lane =
   | "anchor"
   | "portfolio"
   | "pilot"
+  | "fee-review"
   | "wallet-public"
   | "wallet-public-day"
   | "wallet-client";
@@ -15,6 +16,7 @@ const limits: Record<Lane, { seconds: number; hits: number }> = {
   anchor: { seconds: 86400, hits: 25 },
   portfolio: { seconds: 86400, hits: 12 },
   pilot: { seconds: 3600, hits: 20 },
+  "fee-review": { seconds: 86400, hits: 40 },
   "wallet-public": { seconds: 3600, hits: 40 },
   "wallet-public-day": { seconds: 86400, hits: 200 },
   "wallet-client": { seconds: 3600, hits: 3 },

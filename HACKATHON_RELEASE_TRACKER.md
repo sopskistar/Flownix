@@ -116,3 +116,13 @@ GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Lo
 
 - The exact owner-approved web revision `891c2b3071f55ef69774e38268847a5906e9a637` is live on `flownix.xyz` through Vercel deployment `dpl_8qpDh8LbWzeGYcotRyuCtFPqdibW`. Production checks confirmed the flagship interaction, Radar receipt and Scout link, curated portfolio comparison, unsigned Scout review and separate prompts, draft reload recovery, genuine matched Proof, fixed-window follow-up, and Owner Workspace redirect. The CLI receipt replay reopened the existing mandate. [Production evidence and captures](docs/evidence/INTELLIGENCE_FLAGSHIP_WEB_PRODUCTION_2026_12_04.json)
 - This was a web-only rollout. AI Pro wallet execution, qualifying independent participation and an independent Sentinel review still need genuine transaction evidence. Share the public guide for preparation and use the verified CLI path where needed. [Start guide](https://flownix.xyz/start) · [Owner AI Pro pilot](docs/AI_PRO_SCOUT_PILOT.md)
+
+## December 4 AI Pro fee-review gate
+
+- The owner’s matching custom preview again returned no fee or gas limit. Two independent BNB Chain RPCs separately estimated the exact unchanged pilot. The expiry-aware Flownix review is a web candidate. Binance’s displayed fee remains required for the existing authorization flow. The alternate owner-only review policy awaits approval. [Evidence](docs/evidence/INTELLIGENCE_AI_PRO_INDEPENDENT_FEE_2026_12_04.json) · [Owner-only policy proposal](docs/AI_PRO_SCOUT_PILOT.md#independent-fee-review-candidate)
+- Phone-only execution awaits an actual receipt. The participant count remains one provisional unique address. An independent participant can inspect the public finding and use the verified CLI route under the applicable fee-review policy. [Beginner guide](https://flownix.xyz/start) · [Independent review](https://flownix.xyz/start#review)
+
+## December 4 collection candidate
+
+- The read-only production coverage audit remains at 19 complete bounded windows out of 287 configured scopes, zero full 24-hour windows and zero indexed verified swaps in seven days. The isolated three-contract transfer benchmark reduced log requests and independently reconciled a current, unattributed Pancake V3 swap. [Collection evidence](docs/evidence/INTELLIGENCE_BSC_BOUNDED_COLLECTION_2026_12_04.json)
+- The Render worker candidate carries the 300-second Solana allowance only in the child of one exact approved duty reservation. It expires through shutdowns or restarts. The production worker trial still awaits separate approval. [Trial procedure](docs/ARCHITECTURE.md#one-cycle-hosted-render-trial-candidate)
