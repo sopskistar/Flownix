@@ -50,6 +50,8 @@ The following separates candidate verification from the live 130afa1 release. Ex
 
 Phone-only signing has a candidate guide and canonical transaction preparation. Chromium generated the separate wallet-specific preview and authorization prompts and recovered the saved draft after reload. The unsigned owner pilot passed read-only on-chain simulation on two RPCs. The exact AI Pro wallet preview, authorizing action, receipt and mandate activation remain open. The existing CLI signing and production receipt submission are separately verified. [Pilot acceptance evidence](docs/AI_PRO_SCOUT_PILOT.md)
 
+The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC contracts. The latest production read still showed the December 3 16:05:30.438 UTC signed Scout sample with zero matching events within partial coverage. The public Proof API matched the original commitment and returned empty review history.
+
 | Requirement | Implementation and local status | Production evidence and remaining action |
 | --- | --- | --- |
 | Fresh general Alpha discovery | Public Alpha Radar uses the existing canonical receipt query. It shows event time, collected time, chain, contract and explorer log reference. | One current contract had canonical transfers in the audited 24 hours. The new entry point requires promotion and broader collection. |
