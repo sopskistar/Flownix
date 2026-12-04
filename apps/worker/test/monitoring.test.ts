@@ -164,3 +164,26 @@ it("preserves intensive participant sampling and passive swap collection", async
     70,
   );
 });
+
+it("samples only the configured near-head pool once per duty process without enabling balance enrichment", async () => {
+  vi.stubEnv("WORKER_EXECUTION_MODE", "duty_cycle");
+  vi.stubEnv("WORKER_RUN_SECONDS", "60");
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
+  fixture.rpc.logs.mockResolvedValue(observation([]));
+  try {
+    await scanToken("case-fixture", undefined, "near_head");
+    await scanToken("case-fixture", undefined, "near_head");
+    expect(fixture.swaps).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ id: "case-fixture" }),
+      fixture.rpc,
+      71,
+      80,
+      address(99),
+    );
+    expect(fixture.rpc.balance).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});

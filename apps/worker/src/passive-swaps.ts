@@ -87,11 +87,25 @@ export async function collectPassiveSwaps(
   rpc: EvmProvider,
   from: number,
   to: number,
+  samplePool?: string,
 ) {
   if (!config().PASSIVE_SWAPS_ENABLED) return;
   const sql = sqlClient();
   try {
-    const pool = await discoverPool(t, rpc, to);
+    let pool: PoolIdentity | null;
+    if (samplePool) {
+      const { responses, ...identity } = await verifyPancakePool(
+        rpc,
+        samplePool,
+        t.contract,
+        to,
+      );
+      for (const response of responses)
+        await saveSource(`rpc:${t.chain_id}`, response);
+      pool = identity;
+    } else {
+      pool = await discoverPool(t, rpc, to);
+    }
     if (!pool) {
       await sql`INSERT INTO data_quality_issues(token_id,provider,kind,detail) SELECT ${t.id},'pancake_v3','swap_pool_unavailable','No factory-verified Pancake V3 pool found. Other DEX protocols remain unsupported.' WHERE NOT EXISTS(SELECT 1 FROM data_quality_issues WHERE token_id=${t.id} AND kind='swap_pool_unavailable' AND created_at>now()-interval '6 hours')`;
       return;
@@ -100,7 +114,7 @@ export async function collectPassiveSwaps(
       PANCAKE_V3_SWAP,
     ]);
     await saveSource(`rpc:${t.chain_id}`, observation);
-    const cap = config().SWAP_RECEIPTS_PER_WINDOW,
+    const cap = samplePool ? 1 : config().SWAP_RECEIPTS_PER_WINDOW,
       selected = observation.data.slice(0, cap);
     let decoded = 0,
       attributed = 0,
@@ -135,7 +149,7 @@ export async function collectPassiveSwaps(
         await sql.begin(async (tx) => {
           await tx`INSERT INTO dex_trades(chain_id,event_id,token_id,pool_address,event_time,available_at,evidence) VALUES(${t.chain_id},${swap.eventId},${t.id},${pool.address},${eventTime},${receipt.observedAt},${jsonParam(evidence)}::jsonb) ON CONFLICT DO NOTHING`;
           await tx`INSERT INTO verified_swaps(chain_id,tx_hash,log_index,token_id,pool_address,block_number,block_hash,event_time,available_at,side,actor,raw_quantity,quote_contract,raw_quote,classification,evidence) VALUES(${t.chain_id},${swap.txHash},${swap.logIndex},${t.id},${pool.address},${swap.blockNumber},${swap.blockHash},${eventTime},${receipt.observedAt},${swap.side},${swap.actor},${swap.rawQuantity},${swap.quote},${swap.rawQuote},${swap.classification},${jsonParam(evidence)}::jsonb) ON CONFLICT(chain_id,tx_hash,log_index,token_id) DO UPDATE SET canonical=true,block_hash=excluded.block_hash`;
-          if (swap.actor) {
+          if (swap.actor && !samplePool) {
             const inserted =
               await tx`INSERT INTO wallet_monitoring(token_id,chain_id,address,reason,added_by) SELECT ${t.id},${t.chain_id},${swap.actor},'Direct target-token settlement in a factory-verified on-chain swap','passive-swap/1' WHERE (SELECT count(*) FROM wallet_monitoring WHERE token_id=${t.id} AND active)<20 ON CONFLICT DO NOTHING RETURNING address`;
             newMonitor = inserted.length > 0;
@@ -164,6 +178,7 @@ export async function collectPassiveSwaps(
     }
     const complete = !failed && observation.data.length <= cap;
     await sql`INSERT INTO swap_scan_windows(token_id,chain_id,pool_address,from_block,to_block,observed_at,event_count,decoded_count,attributed_count,complete,reason) VALUES(${t.id},${t.chain_id},${pool.address},${from},${to},${observation.observedAt},${observation.data.length},${decoded},${attributed},${complete},${complete ? "All swaps in this one pool/window decoded; global market coverage remains partial" : "Partial sample: receipt budget or verification failure; do not extrapolate net buying"}) ON CONFLICT DO NOTHING`;
+    if (samplePool) return;
     try {
       const quote = pool.token0 === t.contract ? pool.token1 : pool.token0;
       const [baseBalance, quoteBalance, liquidityBlock] = await providerReads([

@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T23:02:41.189Z",
+  "store": "disposable PostgreSQL only",
+  "token": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+  "pool": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+  "window": {
+    "from_block": 137463587,
+    "to_block": 137463596,
+    "event_count": 3,
+    "decoded_count": 1,
+    "attributed_count": 0,
+    "complete": false
+  },
+  "trade": {
+    "tx_hash": "0x08ad907cc10ea2dea553151d676f287887e029ac775f5cf717302a845c1224ac",
+    "log_index": 156,
+    "classification": "verified_pool_swap_unattributed",
+    "actor": null,
+    "side": "sell",
+    "block_number": 137463588,
+    "block_hash": "0x48254fd442cc7cdd3f64cc6058c2100d60f223a6f17c065bdb54c01ab4a358ec",
+    "canonical": true
+  },
+  "secondProviderVerified": true
+}

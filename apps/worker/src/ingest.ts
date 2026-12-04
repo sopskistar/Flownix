@@ -391,6 +391,7 @@ function windowFromRow(r: Record<string, unknown>): TransferWindow {
     count: Number(r.count),
   };
 }
+let sampledPublicSwap = false;
 export async function scanToken(
   id: string,
   replay?: { from: number; to: number },
@@ -637,6 +638,30 @@ export async function scanToken(
           to,
         );
     });
+  }
+  const samplePool = process.env.WORKER_BSC_SWAP_SAMPLE_POOL?.toLowerCase();
+  if (
+    !sampledPublicSwap &&
+    !intensive &&
+    recent &&
+    t.chain_id === "56" &&
+    c.PASSIVE_SWAPS_ENABLED &&
+    c.WORKER_EXECUTION_MODE === "duty_cycle" &&
+    c.WORKER_RUN_SECONDS > 0 &&
+    t.contract === process.env.WORKER_BSC_SWAP_SAMPLE_CONTRACT?.toLowerCase() &&
+    samplePool &&
+    /^0x[0-9a-f]{40}$/.test(samplePool)
+  ) {
+    sampledPublicSwap = true;
+    await withRequestWorkload("enrichment", () =>
+      collectPassiveSwaps(
+        t as { id: string; chain_id: string; contract: string },
+        rpc,
+        from,
+        to,
+        samplePool,
+      ),
+    );
   }
   const market = (
     await sql`SELECT * FROM market_snapshots WHERE token_id=${id} AND source_kind='alpha_market' ORDER BY observed_at DESC LIMIT 1`
