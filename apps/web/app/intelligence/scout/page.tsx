@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ScoutPreview } from "../../../components/intelligence-forms";
+import { SavedScoutList } from "../../../components/scout-follow";
 import { evidenceAddress, explorerUrl } from "@flownix/core";
 import {
   publicCase,
@@ -82,6 +83,7 @@ export default async function Scout({
           )}
         </section>
         <aside>
+          <SavedScoutList />
           <h2>Registered mandates</h2>
           {!mandates ? (
             <p className="intel-warn">

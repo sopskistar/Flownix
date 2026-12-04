@@ -19,6 +19,7 @@ export async function claimNextJob(
   retryOnly = false,
   jobKey?: string,
   scoutRegistry?: string,
+  excludeSolana = false,
 ) {
   return client.begin(async (tx) => {
     const rows = await tx`WITH scout_tokens AS MATERIALIZED (
@@ -34,6 +35,7 @@ export async function claimNextJob(
             AND (n.block_number,n.log_index)>(a.block_number,a.log_index)
           )
       ) SELECT * FROM worker_jobs WHERE (${jobKey ?? null}::text IS NULL OR key=${jobKey ?? null})
+      AND (NOT ${excludeSolana} OR kind<>'scan' OR payload->>'chainId'<>'CT_501')
       AND (${scoutRegistry ?? null}::text IS NULL OR (kind='scan' AND payload->>'tokenId' IN (SELECT id FROM scout_tokens)))
       AND (NOT ${retryOnly} OR status='retry') AND run_after<=now() AND kind=ANY(${kinds}) AND NOT(key=ANY(${excluded})) AND NOT EXISTS(SELECT 1 FROM worker_provider_state ps WHERE ps.provider=CASE WHEN worker_jobs.kind IN ('registry','market') THEN 'binance_alpha' WHEN worker_jobs.kind='scan' THEN 'rpc:'||(worker_jobs.payload->>'chainId') WHEN worker_jobs.kind='derivatives' THEN 'binance_futures' ELSE worker_jobs.kind END AND ps.blocked_until>now()) AND (kind<>'scan' OR EXISTS(SELECT 1 FROM alpha_tokens t WHERE t.id=worker_jobs.payload->>'tokenId' AND t.status='current' AND t.chain_id=ANY(${[...SUPPORTED_BASELINE_CHAINS]}))) AND (status IN ('queued','done','retry') OR (status='running' AND lease_until<now())) ORDER BY CASE kind WHEN 'registry' THEN 0 WHEN 'operations' THEN 1 WHEN 'market' THEN 2 ELSE 3 END,CASE WHEN kind='scan' THEN coalesce((SELECT last_claimed_at FROM worker_chain_turns ct WHERE ct.chain_id=worker_jobs.payload->>'chainId'),'-infinity'::timestamptz) ELSE run_after END,run_after,CASE WHEN kind='scan' AND EXISTS(SELECT 1 FROM token_investigation_queue q WHERE q.token_id=worker_jobs.payload->>'tokenId' AND q.active) THEN 0 ELSE 1 END,key FOR UPDATE SKIP LOCKED LIMIT 1`;
     if (!rows.length) return null;

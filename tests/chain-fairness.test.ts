@@ -44,11 +44,24 @@ it.skipIf(!process.env.DATABASE_URL)(
           begin: (fn: (q: typeof tx) => Promise<unknown>) => tx.savepoint(fn),
         } as unknown as typeof sql;
         const seen = new Set<string>();
-        for (let i = 0; i < 7; i++) {
-          const job = await claimNextJob("fixture-owner", ["scan"], [], client);
+        for (let i = 0; i < 6; i++) {
+          const job = await claimNextJob(
+            "fixture-owner",
+            ["scan"],
+            [],
+            client,
+            false,
+            undefined,
+            undefined,
+            true,
+          );
           expect(job).not.toBeNull();
+          expect(job!.payload.chainId).not.toBe("CT_501");
           seen.add(job!.payload.chainId);
         }
+        const restored = await claimNextJob("next-cycle", ["scan"], [], client);
+        expect(restored?.payload.chainId).toBe("CT_501");
+        seen.add(restored!.payload.chainId);
         expect([...seen].sort()).toEqual(
           ["1", "42161", "56", "8453", "CT_501", "146", "4663"].sort(),
         );

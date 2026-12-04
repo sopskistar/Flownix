@@ -21,6 +21,44 @@ export const curatedWallets = [
 ];
 
 type Capture = (typeof firstCapture.results)[number] | typeof secondCapture;
+export function curatedAlphaComparison(address: string) {
+  if (address !== alphaCapture.wallet) return null;
+  const earlier = firstCapture.results.find(
+    (capture) => capture.chainId === "56",
+  );
+  if (!earlier || earlier.block.number >= alphaCapture.block.number)
+    return null;
+  const later = new Map(alphaCapture.assets.map((row) => [row.contract, row]));
+  const positions = earlier.assets.flatMap((row) => {
+    const match = row.contract ? later.get(row.contract) : null;
+    const raw = row.contract === null ? alphaCapture.nativeRaw : match?.raw;
+    if (
+      row.source !== "canonical_rpc" ||
+      raw == null ||
+      (row.contract !== null && row.decimals !== match?.decimals)
+    )
+      return [];
+    const delta = BigInt(raw) - BigInt(row.raw);
+    return [
+      {
+        contract: row.contract,
+        symbol: row.symbol ?? "BNB",
+        before: row.balance,
+        after: tokenUnits(raw, row.decimals),
+        change:
+          delta === 0n
+            ? "Unchanged"
+            : (delta > 0n ? "+" : "−") +
+              tokenUnits(
+                (delta < 0n ? -delta : delta).toString(),
+                row.decimals,
+              ),
+      },
+    ];
+  });
+  return { before: earlier.block, after: alphaCapture.block, positions };
+}
+
 function verifiedAlphaCapture(asOf: Date): DisplayPortfolio {
   const assets = [
     {

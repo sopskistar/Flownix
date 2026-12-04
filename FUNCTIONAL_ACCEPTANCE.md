@@ -43,3 +43,28 @@ The owner authorized one genuine zero-value Scout transaction through the offici
 Open [the PIEVERSE case](https://flownix.xyz/intelligence/cases/0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f), inspect the receipt and Forensics, then view the active [Scout mandate](https://flownix.xyz/intelligence/scout/0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661). The public [onboarding and API guide](https://flownix.xyz/intelligence/developers#agent-id) explains independent contribution preparation. Binance DYOR provides Alpha research metrics including holder and liquidity data. Flownix’s demo centers on source-linked observations, falsifiable findings and Agent ID-attributed research history. [Official Binance DYOR announcement](https://www.binance.com/en/square/post/365145338580576)
 
 Deferred commercial work includes paid plans, entitlements beyond the current API boundaries, all-token valuation and continuous multichain collection. Existing plans, duty windows and provider ceilings remain in force.
+
+## Recurring research acceptance gate
+
+The following separates candidate verification from the live 130afa1 release. Existing production proofs remain linked above.
+
+Phone-only signing has a candidate guide and canonical transaction preparation. Chromium generated the separate wallet-specific preview and authorization prompts and recovered the saved draft after reload. The unsigned owner pilot passed read-only on-chain simulation on two RPCs. The exact AI Pro wallet preview, authorizing action, receipt and mandate activation remain open. The existing CLI signing and production receipt submission are separately verified. [Pilot acceptance evidence](docs/AI_PRO_SCOUT_PILOT.md)
+
+| Requirement | Implementation and local status | Production evidence and remaining action |
+| --- | --- | --- |
+| Fresh general Alpha discovery | Public Alpha Radar uses the existing canonical receipt query. It shows event time, collected time, chain, contract and explorer log reference. | One current contract had canonical transfers in the audited 24 hours. The new entry point requires promotion and broader collection. |
+| Tokens without active mandates | The scheduler still reserves ordinary turns. The new foreground allowance is opt-in. | Nine non-PIEVERSE contracts received BSC turns in the audited cycle. That cycle collected no ordinary transfers for those nine. |
+| Fresh personalized Scout monitoring | Saved mandate, actual planned worker wake and previous saved sample comparison in the candidate. | The signed sample refreshed using the fresh PIEVERSE window. Its wallet had zero matches within partial coverage. |
+| Fair scheduling | Existing 50-mandate feed fan-out and isolated chain-rotation tests are preserved. The candidate tests restoration of Solana turns after a capped cycle. | One cycle confirms both one prioritized scan and ordinary scans. The optional foreground allowance has no production measurement yet. |
+| Arbitrary wallet research | Fixed-block bounded balance paths passed isolated reads. | Disabled. Hosted direct RPC fails CSP and intended public usage permission is unresolved. |
+| Portfolio comparison | Candidate compares native and matching contract positions across two verified blocks of the curated wallet. | Existing multi-token snapshot and source references remain live. The new comparison view requires promotion. |
+| Accumulation-related evidence | Existing private Watchlist and wallet research are preserved. Public transfer scopes lead into Scout and accessible case evidence. | Sustained balance or concentration monitoring needs comparable future observations and wider coverage. No public claim of accumulation is warranted from receipts alone. |
+| Forensics | Published cases and Scout preserve window, rules, results and references. | Original transfer evidence is live. A separate production preview returned no supported repetition in its available sample. The positive repetition example was independently checked in isolation. |
+| Genuine Sentinel finding | Existing publication and receipt verified. | Mainnet log 154 is linked from Sentinel, Proof and the production evidence ledger. |
+| Independent Agent ID review | Candidate displays the exact preview command and saved document next to public receipt submission. | The live form pre-fills the target and author. A distinct researcher must provide evidence and authorize their own contribution. |
+| Proof and tamper detection | Existing public digest verification is preserved. | Independent SHA-256 matched. An altered document was rejected in production against the genuine receipt. |
+| Subsequent evaluation | Existing follow-up is linked directly from the public journey. | Available subsequent evidence is separate from the original cutoff. The case follow-up remains insufficient for a prediction or causal claim. |
+| Repeat research visits | Local-only saved mandates show comparison when a newer sample arrives. | No observed external repeat usage yet. Promotion and actual follow-up visits are needed. |
+| Independent feedback | The reviewer instructions and verified links are ready to share. | Feedback is pending genuine voluntary participants. |
+| Responsive public presentation | Scoped landing, evidence ledger, comparison and Scout layouts reuse the original brand and tokens. | Candidate requires separate Vercel approval. |
+| Qualifying participants | Registry and deduplication evidence preserved. | One provisional unique address, with three canonical interactions. Organizer determination remains authoritative. |

@@ -213,3 +213,220 @@
     font-size: 1.625rem;
   }
 }
+
+.intel-home {
+  --intel-hero-size: clamp(2rem, 4.55vw, 4.7rem);
+  --intel-home-gutter: clamp(1.2rem, 3vw, 3.7rem);
+  --intel-hero-tracking: -0.04em;
+}
+
+.intel-home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--intel-home-gutter);
+  padding-block: clamp(2.2rem, 5vw, 5rem);
+}
+
+.intel .intel-home-lede h1 {
+  font-size: var(--intel-hero-size);
+  letter-spacing: var(--intel-hero-tracking);
+  line-height: 0.99;
+  font-weight: 650;
+}
+
+.intel-home-lede > p {
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.48vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--muted);
+  margin-block: var(--space-6);
+}
+
+.intel-home-actions,
+.intel-home-evidence-links {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.intel-home-actions a {
+  text-decoration: none;
+}
+
+.intel-featured-evidence {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start-color: var(--accent);
+}
+
+.intel-featured-evidence > header,
+.intel-featured-evidence dl > div,
+.intel-home-evidence-links {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.intel-featured-evidence header time,
+.intel-featured-evidence dt,
+.intel-coverage-line time,
+.intel-coverage-line span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.intel-evidence-amount {
+  display: grid;
+  margin-block: var(--space-6);
+  color: var(--accent);
+}
+
+.intel-evidence-amount strong {
+  font: 500 clamp(2.65rem, 4.4vw, 4.5rem)/1 var(--font-mono);
+  letter-spacing: -0.08em;
+}
+
+.intel-evidence-amount span {
+  margin-block-start: var(--space-2);
+}
+
+.intel-featured-evidence dl {
+  margin-block: 0 var(--space-4);
+}
+
+.intel-featured-evidence dl > div {
+  border-block-start: 1px solid var(--line);
+  padding-block: var(--space-2);
+}
+
+.intel-featured-evidence dd {
+  margin: 0;
+  text-align: end;
+}
+
+.intel-home-evidence-links {
+  justify-content: flex-start;
+  row-gap: var(--space-1);
+}
+
+.intel-home-evidence-links a,
+.intel-coverage-line > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.intel-coverage-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: var(--space-4);
+  border-block: 1px solid var(--line);
+  padding-block: var(--space-4);
+}
+
+.intel-coverage-line > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.intel-coverage-line strong {
+  font: 500 1.7rem/1.12 var(--font-mono);
+}
+
+.intel-home-section {
+  margin-block: clamp(2.8rem, 7vw, 6rem);
+}
+
+.intel-home-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2.55rem);
+  letter-spacing: -0.045em;
+}
+
+.intel-home-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.intel-home-section-head p,
+.intel-radar-list p,
+.intel-home-workflow p {
+  color: var(--muted);
+}
+
+.intel-radar-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.intel-radar-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--line);
+}
+
+.intel-radar-list p {
+  margin-block: var(--space-1);
+}
+
+.intel-radar-token {
+  color: var(--text);
+  font-size: 1.16rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.18em;
+}
+
+.intel-home-workflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--intel-home-gutter);
+}
+
+.intel-home-empty {
+  border-block: 1px solid var(--line);
+  padding-block: var(--space-4);
+}
+
+@media (max-width: 56rem) {
+  .intel-coverage-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .intel-coverage-line > div:first-child,
+  .intel-coverage-line > a {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 46rem) {
+  .intel-home-hero,
+  .intel-home-workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intel-home-hero {
+    padding-block-start: var(--space-3);
+  }
+  .intel-home-section-head {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intel-home-actions .button {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+}

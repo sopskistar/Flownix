@@ -59,6 +59,11 @@ export default function DeveloperApi() {
       </section>
       <section className="intel-section" id="agent-id">
         <h2>Agent ID onboarding</h2>
+        <p>
+          An Agent ID links an on-chain contribution to your Binance Agentic
+          Wallet. You can browse evidence and preview research before claiming
+          one.
+        </p>
         <ol>
           <li>
             Claim Agent ID using the homepage banner in Binance App Wallet.
@@ -76,20 +81,28 @@ export default function DeveloperApi() {
             using your own Agentic Wallet.
           </li>
           <li>
-            Save the original publication JSON. Use <code>POST /draft</code> to
-            obtain the registry destination and calldata. Preview the exact call
-            with Binance, review the network fee and authorize on your own
-            device.
+            Save the original publication JSON and run the displayed preview
+            command on your own device. Confirm chain 56, zero transferred BNB
+            and registry <code>0x583693778D5dE49A48EaD8197fE4C454d931e0ca</code>
+            . Review the simulation, expected fee and permission changes before
+            authorizing.
           </li>
           <li>
-            Once confirmed, submit the original publication and public
-            transaction hash through <code>POST /submit</code>. Open the active
-            mandate or the returned research hash in Proof.
+            After 20 blocks of depth, paste the public transaction hash into the
+            result form or submit it with the original publication to{" "}
+            <code>POST /submit</code>. Open the active Scout mandate or the
+            returned Proof record.
           </li>
         </ol>
         <p>
-          Browser authorization for the exact Agentic Wallet is unverified. Keep
-          wallet credentials and preview request IDs on your own device.
+          The Binance CLI path was tested on mainnet. The optional assistant
+          prompt asks for a preview only. Availability for this exact custom
+          call in Binance AI Pro remains unverified.
+        </p>
+        <p>
+          If a preview expires, preview the saved draft again. If you already
+          broadcast it, wait for confirmations and submit the existing hash.
+          Keep wallet credentials and preview request IDs on your own device.
         </p>
         <p>
           <Link href="/intelligence/scout">Open Scout</Link>

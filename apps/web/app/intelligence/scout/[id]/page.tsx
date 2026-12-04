@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { evidenceHash, explorerUrl, scoutMandate } from "@flownix/core";
-import { getScoutFeed } from "@flownix/db";
+import { getScoutFeed, settingsValue } from "@flownix/db";
+import { ScoutFollow } from "../../../../components/scout-follow";
 import { scoutResults } from "../../../../lib/intelligence-data";
 import {
   configuredRegistry,
@@ -25,14 +26,31 @@ export default async function ScoutMandatePage({
   const registry = configuredRegistry();
   if (!registry || !evidenceHash.safeParse(id).success) notFound();
   const [mandate] = await publicMandates(1, 0, id);
-  if (!mandate?.active || mandate.service_status !== "on_demand") notFound();
+  if (!mandate) notFound();
+  if (!mandate.active || mandate.service_status !== "on_demand")
+    return (
+      <section className="intel-section">
+        <h1>Scout mandate status</h1>
+        <p>
+          {mandate.service_status === "deactivated"
+            ? "This mandate was deactivated."
+            : "The latest mandate configuration is pending confirmation."}
+        </p>
+        <Link href="/intelligence/scout">Open Scout</Link>
+      </section>
+    );
   const config = scoutMandate.parse(mandate.configuration);
-  const [current, feed] = await Promise.all([
+  const [current, feed, duty] = await Promise.all([
     scoutResults(config, false),
     getScoutFeed(registry, id, mandate.version),
+    settingsValue<{ nextAt?: string }>("worker_duty_cycle", {}).catch(
+      () => null,
+    ),
   ]);
   if (!current) notFound();
   const events = (feed?.events ?? []) as FeedEvent[];
+  const nextWake =
+    duty?.nextAt && Date.parse(duty.nextAt) > Date.now() ? duty.nextAt : null;
   const collectionMessage = {
     stale: "Collection is stale for this research window.",
     failed:
@@ -62,7 +80,41 @@ export default async function ScoutMandatePage({
           <dd>{current.lastSuccessfulUpdate ?? "Unavailable"}</dd>
           <dt>Collected through</dt>
           <dd>{current.coveredThrough ?? "Unavailable"}</dd>
+          <dt>Monitoring objective</dt>
+          <dd>
+            Transfers at or above {config.minimumRaw} atomic units over{" "}
+            {config.windowHours} hours
+          </dd>
+          <dt>Mandate duration</dt>
+          <dd>Active until deactivated</dd>
+          <dt>Next scheduled worker start</dt>
+          <dd>
+            {nextWake ? (
+              <time dateTime={nextWake}>{nextWake}</time>
+            ) : (
+              "Unavailable"
+            )}
+          </dd>
         </dl>
+        {nextWake && (
+          <p className="intel-muted">
+            Evidence updates depend on collection during that cycle.
+          </p>
+        )}
+        <ScoutFollow
+          id={id}
+          label={`Scout · ${config.wallet.slice(0, 8)} / ${config.token.slice(0, 8)}`}
+          sample={
+            feed
+              ? {
+                  at: feed.refreshedAt.toISOString(),
+                  events: events.map(
+                    (event) => `${event.transaction}:${event.logIndex}`,
+                  ),
+                }
+              : null
+          }
+        />
       </header>
       <section className="intel-section">
         <h2>On-demand evidence</h2>

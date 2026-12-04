@@ -59,6 +59,7 @@ export const envSchema = z.object({
     .default("continuous"),
   WORKER_DUTY_INTERVAL_SECONDS: integer(21600, 3600, 86400),
   WORKER_DUTY_ACTIVE_SECONDS: integer(600, 120, 1800),
+  WORKER_DUTY_SOLANA_FOREGROUND_SECONDS: integer(0, 0, 1800),
   WORKER_DUTY_NEON_MAX_CU: z.coerce.number().min(0.25).max(2).default(2),
   WORKER_DUTY_MONTHLY_CU_LIMIT: z.coerce.number().min(1).max(70).default(70),
   MARKET_HISTORY_BACKFILL_ENABLED: z

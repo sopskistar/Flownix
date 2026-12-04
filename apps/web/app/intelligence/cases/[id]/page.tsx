@@ -82,7 +82,7 @@ export default async function CasePage({
         </div>
       </header>
       <div className="intel-overview">
-        <section className="intel-section">
+        <section className="intel-section" id="forensics">
           <h2>Forensics</h2>
           <ul className="intel-ledger">
             {document.forensics.map((check) => (
@@ -179,7 +179,7 @@ export default async function CasePage({
         </aside>
       </div>
       {followUp && (
-        <section className="intel-section">
+        <section className="intel-section" id="follow-up">
           <h2>24-hour follow-up</h2>
           <p>Observation window ends {followUp.to}.</p>
           <p className="intel-muted">

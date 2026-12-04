@@ -274,10 +274,10 @@ export async function scoutResults(
 }
 
 export async function recentScoutOpportunities() {
-  return sqlClient()`SELECT a.symbol,a.contract,r.to_address AS wallet,r.tx_hash AS transaction,r.event_time,r.log_index AS "logIndex"
+  return sqlClient()`SELECT a.symbol,a.contract,r.to_address AS wallet,r.tx_hash AS transaction,r.event_time,r.available_at,r.raw_quantity::text AS raw,r.decimals,r.log_index AS "logIndex"
     FROM alpha_tokens a CROSS JOIN LATERAL (
-      SELECT to_address,from_address,tx_hash,event_time,kind,log_index FROM token_transfers
-      WHERE token_id=a.id AND canonical ORDER BY block_number DESC,log_index DESC LIMIT 4
+      SELECT to_address,from_address,tx_hash,event_time,available_at,raw_quantity,decimals,kind,log_index FROM token_transfers
+      WHERE token_id=a.id AND canonical AND available_at<=now() ORDER BY block_number DESC,log_index DESC LIMIT 4
     ) r WHERE a.chain_id='56' AND a.status='current' AND r.kind='unknown_transfer'
       AND r.to_address<>r.from_address AND r.event_time>=now()-interval '7 days'
     ORDER BY r.event_time DESC, a.contract LIMIT 8`;

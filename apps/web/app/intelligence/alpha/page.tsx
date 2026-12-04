@@ -1,7 +1,9 @@
 import { explorerUrl } from "@flownix/core";
 import Link from "next/link";
 import { tokenCatalog } from "../../../lib/intelligence-data";
-import bscCoverage from "../../../../../docs/evidence/BSC_ALPHA_COVERAGE_2026_12_02.json";
+import audit from "../../../../../docs/evidence/INTELLIGENCE_PRODUCTION_SCOUT_2026_12_03.json";
+
+const bscCoverage = audit.registryCoverage;
 
 export const metadata = { title: "Public Alpha intelligence" };
 
@@ -46,20 +48,22 @@ export default async function PublicAlpha({
         <section className="intel-section">
           <h2>BNB Chain coverage</h2>
           <p className="intel-muted">
-            Measured {bscCoverage.asOf}. The collection counts use a trailing
-            24-hour window.
+            Measured {bscCoverage.checkedAt}. The collection counts use a
+            trailing 24-hour window.
           </p>
           <dl className="intel-kv">
             <dt>Current official Alpha contracts</dt>
-            <dd>{bscCoverage.currentUniqueContracts}</dd>
+            <dd>{bscCoverage.officialCurrent}</dd>
             <dt>Configured collection scopes</dt>
-            <dd>{bscCoverage.enabledScopes}</dd>
+            <dd>{bscCoverage.configured}</dd>
             <dt>Contracts with a successful collection window</dt>
-            <dd>{bscCoverage.successfulCollection24h}</dd>
+            <dd>{bscCoverage.completeBoundedWindowContracts24h}</dd>
             <dt>Contracts with a canonical transfer observation</dt>
-            <dd>{bscCoverage.canonicalTransfer24h}</dd>
-            <dt>Longest contiguous collected range</dt>
-            <dd>{bscCoverage.longestContiguousBlockCount24h} blocks</dd>
+            <dd>{bscCoverage.canonicalTransfersContracts24h}</dd>
+            <dt>Maximum recorded blocks for one contract</dt>
+            <dd>{bscCoverage.maximumSummedBlocksAcrossOneToken24h} blocks</dd>
+            <dt>Contracts with full 24-hour coverage</dt>
+            <dd>{bscCoverage.complete24HourCoverageProven}</dd>
           </dl>
           <p>
             The collector has partial recent coverage. The official registry

@@ -45,6 +45,63 @@ const text = (fields: FormData, name: string) =>
   String(fields.get(name) ?? "").trim();
 const address = (fields: FormData, name: string) =>
   text(fields, name).toLowerCase();
+const pendingScoutDraft = "flownix.scout.pending-draft.v1";
+
+function CopyablePrompt({ label, value }: { label: string; value: string }) {
+  const [status, setStatus] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setStatus("Copied.");
+    } catch {
+      setStatus("Select the text to copy it manually.");
+    }
+  }
+  return (
+    <div className="intel-form">
+      <label>
+        {label}
+        <textarea className="intel-json" value={value} readOnly />
+      </label>
+      <button type="button" className="button" onClick={copy}>
+        Copy {label.toLowerCase()}
+      </button>
+      {!!status && <p role="status">{status}</p>}
+    </div>
+  );
+}
+
+function WalletPreviewPrompt({ command }: { command: string }) {
+  const prompt = [
+    "Use the official Binance Agentic Wallet tools. Check whether Developer Mode is active for my exact Agentic Wallet, then use external contract-call preview only. Do not execute, broadcast, approve tokens, send funds, change settings, or ask me for credentials.",
+    "If you cannot preview this exact operation with the supported Binance Wallet tools, stop and tell me. Do not substitute another transaction.",
+    command,
+    "Show the decoded operation, chain, sender, recipient, value, simulation, network fee, risks and permission changes. Stop after the preview so I can review it independently.",
+  ].join("\n\n");
+  const authorize = [
+    "I have reviewed the decoded operation, zero BNB value, fee, risks and permissions. I authorize only the successful, unexpired preview for the exact operation below. Use only the request ID already returned for that preview in this conversation, once.",
+    command,
+    "If you cannot identify the exact preview or it has expired, stop. If Binance requires App confirmation, tell me to approve in my official Binance App. Return the public BNB Chain transaction hash once available. Do not create or retry any other transaction.",
+  ].join("\n\n");
+  return (
+    <details>
+      <summary>Try Binance AI Pro</summary>
+      <p>
+        The Binance CLI path is verified. This exact Flownix operation still
+        needs an end-to-end check in Binance AI Pro.
+      </p>
+      <CopyablePrompt label="Preview prompt" value={prompt} />
+      <details>
+        <summary>After reviewing a successful preview</summary>
+        <p>
+          Copy this only if you intend to authorize the exact transaction you
+          just reviewed.
+        </p>
+        <CopyablePrompt label="Authorization prompt" value={authorize} />
+      </details>
+    </details>
+  );
+}
 type Scope = { chainId: string; wallet: string; token: string };
 type Preview = {
   hash: string;
@@ -83,6 +140,7 @@ function AgenticPilot({
   const [result, setResult] = useState<{ id: string; hash: string }>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState("");
   async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -90,6 +148,7 @@ function AgenticPilot({
     setPrepared(undefined);
     setResult(undefined);
     setError("");
+    setSaved("");
     const next = mandate
       ? {
           type: "mandate",
@@ -196,11 +255,36 @@ function AgenticPilot({
             The operation carries zero BNB value. Network gas applies.
           </p>
           <pre>{prepared.previewCommand}</pre>
+          <WalletPreviewPrompt command={prepared.previewCommand} />
           <details>
             <summary>
               Save your original publication JSON for receipt submission
             </summary>
             <pre>{JSON.stringify(envelope, null, 2)}</pre>
+            {mandate && (
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  try {
+                    localStorage.setItem(
+                      pendingScoutDraft,
+                      JSON.stringify(envelope),
+                    );
+                    setSaved(
+                      "Saved in this browser. Open the Start guide after signing to recover it.",
+                    );
+                  } catch {
+                    setSaved(
+                      "Browser storage is unavailable. Copy the publication JSON instead.",
+                    );
+                  }
+                }}
+              >
+                Remember this draft on this device
+              </button>
+            )}
+            {!!saved && <p role="status">{saved}</p>}
           </details>
           <p>
             Run the preview on your device. Review the parsed call, simulation,
@@ -246,6 +330,89 @@ function AgenticPilot({
         </p>
       )}
     </details>
+  );
+}
+
+export function RecoverScoutReceipt() {
+  const [publication, setPublication] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<string | null>(null);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setError("");
+    setBusy(true);
+    try {
+      const doc = JSON.parse(publication);
+      if (!doc || doc.type !== "mandate" || doc.action !== "mandate_create")
+        throw Error("INVALID_DOCUMENT");
+      const data = await send("submit", {
+        publication: doc,
+        transaction: address(fields, "transaction"),
+      });
+      setResult(data.id);
+    } catch (cause) {
+      setError(
+        cause instanceof SyntaxError
+          ? statuses.INVALID_DOCUMENT
+          : feedback(cause),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form className="intel-form" onSubmit={submit}>
+      <button
+        type="button"
+        className="button"
+        onClick={() => {
+          setError("");
+          try {
+            const value = localStorage.getItem(pendingScoutDraft);
+            if (value) setPublication(value);
+            else
+              setError(
+                "No draft is saved in this browser. Paste the publication JSON you saved before signing.",
+              );
+          } catch {
+            setError(
+              "Browser storage is unavailable. Paste your saved publication JSON.",
+            );
+          }
+        }}
+      >
+        Load draft from this device
+      </button>
+      <label>
+        Saved publication JSON
+        <textarea
+          className="intel-json"
+          required
+          maxLength={19000}
+          value={publication}
+          onChange={(event) => setPublication(event.target.value)}
+        />
+      </label>
+      <label>
+        Public transaction hash
+        <input name="transaction" required pattern="0x[a-fA-F0-9]{64}" />
+      </label>
+      <button className="button primary" disabled={busy}>
+        {busy ? "Checking receipt…" : "Verify receipt and open Scout"}
+      </button>
+      {error && (
+        <p role="alert" className="intel-warn">
+          {error}
+        </p>
+      )}
+      {result && (
+        <a href={`/intelligence/scout/${result}`}>
+          Open your Scout research results
+        </a>
+      )}
+    </form>
   );
 }
 
@@ -419,10 +586,20 @@ export function DraftFinding({
   const [mode, setMode] = useState(target ? "review" : "finding");
   const [draft, setDraft] = useState<{
     hash: string;
-    transaction: { to: string } | null;
+    transaction: {
+      to: string;
+      chainId: number;
+      value: string;
+      data: string;
+    } | null;
   }>();
+  const [draftAuthor, setDraftAuthor] = useState("");
   const [publication, setPublication] = useState<unknown>();
   const [published, setPublished] = useState<string>();
+  const previewCommand =
+    draft?.transaction?.chainId === 56 && draft.transaction.value === "0x0"
+      ? `baw contract-call preview --binanceChainId 56 --from ${draftAuthor} --to ${draft.transaction.to} --value 0 --inputData ${draft.transaction.data} --json`
+      : null;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -465,6 +642,7 @@ export function DraftFinding({
       };
       setDraft(await send("draft", payload));
       setPublication(payload);
+      setDraftAuthor(payload.document.author);
     } catch (cause) {
       setError(feedback(cause));
     } finally {
@@ -599,10 +777,24 @@ export function DraftFinding({
           {draft.transaction && !published && !pilot && (
             <form className="intel-form" onSubmit={confirm}>
               <p>
-                Browser signing for the Agentic Wallet address is unavailable.
-                If you already authorized this draft through an approved
-                external flow, verify its confirmed transaction here.
+                Use the Binance CLI on your own device. Check Developer Mode
+                with <code>baw wallet settings --json</code>, then review the
+                operation, destination, simulation and fee in Binance before
+                authorizing.
               </p>
+              <details>
+                <summary>Wallet preview command and publication JSON</summary>
+                {previewCommand && <pre>{previewCommand}</pre>}
+                <p>
+                  Save this exact publication to recover your draft. If the
+                  Binance preview expires, preview the same operation again
+                  before authorizing.
+                </p>
+                <pre>{JSON.stringify(publication, null, 2)}</pre>
+              </details>
+              {previewCommand && (
+                <WalletPreviewPrompt command={previewCommand} />
+              )}
               <label>
                 Confirmed transaction hash
                 <input

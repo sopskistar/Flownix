@@ -1,0 +1,76 @@
+{
+  "publication": {
+    "type": "mandate",
+    "action": "mandate_create",
+    "version": 1,
+    "reference": "0x96c56ba82ca10e8f148d643411f1c5910309849e5d7a16288d96d00d38a95ba9",
+    "document": {
+      "format": "flownix-mandate/1",
+      "visibility": "public",
+      "author": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+      "wallet": "0x238a358808379702088667322f80ac48bad5e6c4",
+      "token": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "chainId": "56",
+      "windowHours": 24,
+      "minimumRaw": "0"
+    }
+  },
+  "commitment": "0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3",
+  "expectedMandateId": "0x76c49e1ab618eb8ddf90878929d2788605c81a78f7b51ad7a34c8cb1474030b9",
+  "transaction": {
+    "chainId": 56,
+    "from": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+    "to": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+    "value": "0x0",
+    "data": "0x8d04af5796c56ba82ca10e8f148d643411f1c5910309849e5d7a16288d96d00d38a95ba9a2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3"
+  },
+  "status": "unsigned_read_only_simulation_ai_pro_preview_pending",
+  "ownershipVerifiedAtBlock": 137287071,
+  "ownershipAndSimulation": [
+    {
+      "host": "https://bsc-dataseed.bnbchain.org",
+      "blockHash": "0xb309dd504e75fc02d2481e7f64e1fb5d220f3687a5072cb1da60ef1128d0cc82",
+      "agentIdBalance": "1",
+      "estimatedGas": "98521",
+      "gasPriceWei": "50000000",
+      "estimatedFeeWei": "4926050000000",
+      "balanceWei": "964997217385572"
+    },
+    {
+      "host": "https://bsc-rpc.publicnode.com",
+      "blockHash": "0xb309dd504e75fc02d2481e7f64e1fb5d220f3687a5072cb1da60ef1128d0cc82",
+      "agentIdBalance": "1",
+      "estimatedGas": "98521",
+      "gasPriceWei": "50000000",
+      "estimatedFeeWei": "4926050000000",
+      "balanceWei": "964997217385572"
+    }
+  ],
+  "previewCommand": "baw contract-call preview --binanceChainId 56 --from 0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036 --to 0x583693778d5de49a48ead8197fe4c454d931e0ca --value 0 --inputData 0x8d04af5796c56ba82ca10e8f148d643411f1c5910309849e5d7a16288d96d00d38a95ba9a2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3 --json",
+  "researchPreview": {
+    "asOf": "2026-12-04T00:39:56.411Z",
+    "coverage": "partial",
+    "matchingTransferLogs": [
+      {
+        "transaction": "0xe8af3d872377fb1a39e5611e7a752eabc7c11104932ab0e5b457855290541729",
+        "logIndex": 556,
+        "block": 137217714
+      },
+      {
+        "transaction": "0xef1da7b5cf44aad863be2411b502c3d62e0a22428b0ae0f8c80462cd19adc0ef",
+        "logIndex": 118,
+        "block": 137217716
+      },
+      {
+        "transaction": "0xd84171d9a84afc49a12de3789e6f3759d2e909704bce2faf9ae68b2d74daff54",
+        "logIndex": 335,
+        "block": 137217717
+      },
+      {
+        "transaction": "0xb89fc5e0323e9474cd0036721753a71afa4436ac15bc3d568a2232c7393a81f4",
+        "logIndex": 344,
+        "block": 137217719
+      }
+    ]
+  }
+}

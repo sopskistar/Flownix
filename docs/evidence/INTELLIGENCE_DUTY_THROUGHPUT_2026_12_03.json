@@ -1,0 +1,171 @@
+{
+  "baseline": {
+    "checked_at": "2026-12-03T20:26:13.971Z",
+    "current": 287,
+    "has_nearhead": 155,
+    "average_nearhead_lag_hours": "96.18",
+    "maximum_nearhead_lag_hours": "254.79",
+    "due": 277,
+    "recorded_failure": 0
+  },
+  "duty": [
+    {
+      "job_kind": "market",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 14,
+      "summed_job_seconds": "582.6",
+      "estimated_bsc_requests": 67,
+      "estimated_alchemy_units": 7196,
+      "first_job": "2026-12-03T16:02:31.464Z",
+      "last_job": "2026-12-03T16:25:52.343Z"
+    },
+    {
+      "job_kind": "notifications",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 13,
+      "summed_job_seconds": "0.1",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:03:36.092Z",
+      "last_job": "2026-12-03T16:25:02.089Z"
+    },
+    {
+      "job_kind": "operations",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 4,
+      "summed_job_seconds": "0.4",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:02:31.247Z",
+      "last_job": "2026-12-03T16:20:50.744Z"
+    },
+    {
+      "job_kind": "outcomes",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 1,
+      "summed_job_seconds": "0.0",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:05:30.432Z",
+      "last_job": "2026-12-03T16:05:30.459Z"
+    },
+    {
+      "job_kind": "persistence",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 1,
+      "summed_job_seconds": "1.3",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:05:30.489Z",
+      "last_job": "2026-12-03T16:05:31.769Z"
+    },
+    {
+      "job_kind": "registry",
+      "chain_id": null,
+      "status": "completed",
+      "jobs": 3,
+      "summed_job_seconds": "7.2",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:02:19.768Z",
+      "last_job": "2026-12-03T16:18:54.973Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "1",
+      "status": "completed",
+      "jobs": 10,
+      "summed_job_seconds": "85.9",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 2120,
+      "first_job": "2026-12-03T16:03:27.987Z",
+      "last_job": "2026-12-03T16:25:17.331Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "146",
+      "status": "completed",
+      "jobs": 4,
+      "summed_job_seconds": "102.7",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:02:39.650Z",
+      "last_job": "2026-12-03T16:11:58.445Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "42161",
+      "status": "completed",
+      "jobs": 2,
+      "summed_job_seconds": "16.2",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 404,
+      "first_job": "2026-12-03T16:02:31.505Z",
+      "last_job": "2026-12-03T16:05:47.016Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "4663",
+      "status": "completed",
+      "jobs": 5,
+      "summed_job_seconds": "123.7",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 0,
+      "first_job": "2026-12-03T16:03:03.855Z",
+      "last_job": "2026-12-03T16:14:58.470Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "56",
+      "status": "completed",
+      "jobs": 10,
+      "summed_job_seconds": "74.1",
+      "estimated_bsc_requests": 83,
+      "estimated_alchemy_units": 1880,
+      "first_job": "2026-12-03T16:02:21.090Z",
+      "last_job": "2026-12-03T16:25:09.231Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "8453",
+      "status": "completed",
+      "jobs": 9,
+      "summed_job_seconds": "75.9",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 1878,
+      "first_job": "2026-12-03T16:05:22.334Z",
+      "last_job": "2026-12-03T16:25:02.056Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "CT_501",
+      "status": "completed",
+      "jobs": 9,
+      "summed_job_seconds": "887.0",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 11870,
+      "first_job": "2026-12-03T16:03:36.134Z",
+      "last_job": "2026-12-03T16:24:53.922Z"
+    },
+    {
+      "job_kind": "scan",
+      "chain_id": "CT_501",
+      "status": "retry",
+      "jobs": 1,
+      "summed_job_seconds": "42.0",
+      "estimated_bsc_requests": 0,
+      "estimated_alchemy_units": 550,
+      "first_job": "2026-12-03T16:25:17.363Z",
+      "last_job": "2026-12-03T16:25:59.412Z"
+    }
+  ],
+  "swap": {
+    "completed_swap_windows": 0,
+    "latest_swap_window": null
+  }
+}

@@ -42,6 +42,8 @@ The genuine owner pilot used [this Scout transaction](https://bscscan.com/tx/0xd
 
 ## Review the published PIEVERSE finding
 
+The public Proof page has a **Prepare an independent review** form below the original publication. Enter your own Agentic Wallet address, select the review type, and explain what the cited evidence supports or leaves open. After signing, submit the confirmed hash on the same page and follow **View published proof**. The detailed CLI sequence follows.
+
 1. Open [the published Proof record](https://flownix.xyz/intelligence/proof?hash=0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a) and inspect its source. The finding hash is `0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a`, the author is `0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036`, and the case commitment is `0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f`.
 2. Verify a distinct Agentic Wallet address using `baw wallet settings --json` on your own device. In the [review publication envelope](INTELLIGENCE.md), put that address in `author` and the fixed finding hash and author in `target` and `targetAuthor`. Type your own claim and methodology and disclose the limits of your evidence. The case’s original transfer reference is transaction `0x2490d558455d4afc59508f9975d70008eb4f80d2a4dfe9ae20e9b74673d627a9`, log `115`, on chain `56`.
 3. Save the exact envelope as `review-publication.json`. Request the unsigned operation using `curl -fsS -H 'Content-Type: application/json' --data-binary @review-publication.json https://flownix.xyz/api/v1/intelligence/draft -o review-draft.json`. Compare `.data.transaction.to` to the verified registry below, and check `.data.transaction.chainId` is `56` and `.data.transaction.value` is `0x0`.
@@ -61,3 +63,13 @@ The genuine owner pilot used [this Scout transaction](https://bscscan.com/tx/0xd
      curl -fsS -H 'Content-Type: application/json' --data-binary @- \
        https://flownix.xyz/api/v1/intelligence/submit
    ```
+
+## Beginner tester message
+
+> I’d appreciate your help testing Flownix, my independent Binance Wallet Hackathon project. Start with [Scout](https://flownix.xyz/intelligence/scout) to explore Binance Alpha evidence, or open [the verified PIEVERSE finding](https://flownix.xyz/intelligence/proof?hash=0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a) to review the original evidence.
+>
+> For an on-chain contribution, follow the [Agent ID guide](https://flownix.xyz/intelligence/developers#agent-id). Claim your Agent ID in the official Binance app and use your own Agentic Wallet. The verified signing route uses the Binance CLI. Preview before approving and confirm the registry is `0x583693778D5dE49A48EaD8197fE4C454d931e0ca` on BNB Smart Chain. A Flownix research call transfers 0 BNB. The network gas fee applies.
+>
+> If you choose to contribute, send me your public transaction hash and what was useful or confusing. Please keep passwords, recovery phrases, keys, pairing information and wallet sessions private.
+
+Binance documents a built-in Agentic Wallet with AI Pro enabled on the account. The candidate `/start` generates separate preview and authorization prompts for the exact unsigned operation. The same prompts are available on the candidate review form. Flownix's custom call in AI Pro still needs a successful in-product test. The CLI remains the demonstrated signing route for recruitment. [Official AI Pro setup](https://web3.binance.com/en/dev-docs/products/agentic-wallet/ai-pro) · [Exact owner pilot](AI_PRO_SCOUT_PILOT.md)

@@ -7,6 +7,19 @@ export const metadata = {
   title: "Proof of Intelligence",
   description:
     "Trace Binance Alpha wallet activity, examine evidence and verify research attribution.",
+  openGraph: {
+    title: "Flownix | Follow the flow. Verify the finding.",
+    description:
+      "Binance Alpha intelligence, wallet investigation and verifiable research.",
+    images: [
+      {
+        url: "/brand/intelligence-social.png",
+        width: 1200,
+        height: 630,
+        alt: "Flownix. Follow the flow. Verify the finding.",
+      },
+    ],
+  },
 };
 export default function IntelligenceLayout({
   children,
@@ -52,6 +65,7 @@ export default function IntelligenceLayout({
             Research is informational and carries financial risk.
           </p>
           <div className="intel-row">
+            <Link href="/start">Get started</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/intelligence/developers">Developer API</Link>
           </div>

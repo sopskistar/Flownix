@@ -79,6 +79,7 @@ let scanAfterMarket = false;
 let maintenanceAfterMarket = false;
 let scansSinceRetry = 0;
 let scansSinceScout = 5;
+let solanaForegroundSeconds = 0;
 let pulseInFlight: Promise<void> | undefined;
 let lastPulseAt = Date.now();
 const platform = ["oracle", "digitalocean", "gcp", "aws", "linux"].includes(
@@ -228,6 +229,13 @@ async function next(
   const kinds = requestedKinds.filter((kind) => !activeJobs.has(kind));
   if (kinds.some((kind) => !Object.hasOwn(intervals, kind)))
     throw Error("INVALID_JOB_KINDS");
+  const solanaBudget = conf.WORKER_DUTY_SOLANA_FOREGROUND_SECONDS;
+  const excludeSolana =
+    !diagnosticJobKey &&
+    conf.WORKER_EXECUTION_MODE === "duty_cycle" &&
+    conf.WORKER_RUN_SECONDS > 0 &&
+    solanaBudget > 0 &&
+    solanaForegroundSeconds >= solanaBudget;
   return claimNextJob(
     owner,
     kinds,
@@ -236,6 +244,7 @@ async function next(
     retryOnly,
     diagnosticJobKey,
     scoutRegistry,
+    excludeSolana,
   );
 }
 async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {
@@ -354,6 +363,8 @@ async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {
   } finally {
     const counters = processMetrics(),
       cpu = process.cpuUsage(startedCpu);
+    if (job.kind === "scan" && job.payload?.chainId === "CT_501")
+      solanaForegroundSeconds += (Date.now() - +startedAt) / 1000;
     try {
       await sql`INSERT INTO worker_job_observations(id,job_kind,token_id,chain_id,started_at,finished_at,status,error_code,measurements) VALUES(${randomUUID()},${job.kind},${job.payload?.tokenId ?? null},${job.payload?.chainId ?? null},${startedAt},now(),${outcome},${outcomeError},${jsonParam({ durationSeconds: (Date.now() - +startedAt) / 1000, rssBytes: process.memoryUsage().rss, cpuMicros: cpu.user + cpu.system, counters: Object.fromEntries(Object.entries(counters).map(([k, v]) => [k, v - (startedCounters[k] ?? 0)])), ...(marketBatch ? { marketBatch } : {}), scope: "Process deltas; overlapping market work is included, not token-exclusive billing" })}::jsonb)`;
     } catch {

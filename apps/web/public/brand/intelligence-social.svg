@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Flownix. Follow the flow. Verify the finding.">
+  <rect width="1200" height="630" fill="#101316"/>
+  <path d="M72 480H1128M72 548H1128" stroke="#303942"/>
+  <g transform="translate(63 50)" fill="none" stroke="#a7cae2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18h22c16 0 16 22 32 22M12 40h54M12 62h22c16 0 16-22 32-22M24 18v44"/>
+  </g>
+  <g fill="#edf0f3" font-family="DejaVu Sans, sans-serif">
+    <text x="153" y="106" font-size="42" letter-spacing="-1">Flownix</text>
+    <text x="72" y="274" font-size="78" font-weight="700" letter-spacing="-3">Follow the flow.</text>
+    <text x="72" y="368" font-size="78" font-weight="700" letter-spacing="-3">Verify the finding.</text>
+    <text x="72" y="521" font-size="24" fill="#b4bec8">Binance Alpha research and on-chain evidence</text>
+  </g>
+  <path d="M956 275h72v72h72M956 347h72v-72h72" fill="none" stroke="#a7cae2" stroke-width="3"/>
+  <path d="M956 275h-20m20 72h-20m164-72h20m-20 72h20" stroke="#303942" stroke-width="3"/>
+</svg>

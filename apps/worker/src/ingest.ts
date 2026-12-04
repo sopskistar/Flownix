@@ -507,12 +507,15 @@ export async function scanToken(
   if (to < from) return;
   // Independent reads share the same provider pacing and request budget.
   // Overlap network latency without increasing the configured RPC rate.
-  const [logs, code, decimals] = await providerReads([
+  const [logs, code] = await providerReads([
     rpc.logs(t.contract, from, to),
     rpc.code(t.contract, to),
-    rpc.decimals(t.contract, to),
   ]);
   if (code.data === "0x") throw Error("NO_CONTRACT_CODE");
+  const decimals =
+    logs.data.length || intensive || t.has_monitors
+      ? await rpc.decimals(t.contract, to)
+      : 0;
   const blocks = new Map<number, Awaited<ReturnType<EvmProvider["block"]>>>();
   for (const n of [
     ...new Set([
