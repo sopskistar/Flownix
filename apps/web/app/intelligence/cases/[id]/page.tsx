@@ -129,7 +129,7 @@ export default async function CasePage({
         <aside className="intel-case-evidence">
           <section className="intel-section">
             <h2>Canonical observations</h2>
-            <ul className="intel-ledger">
+            <ol className="intel-ledger intel-evidence-timeline">
               {document.transfers.slice(0, 12).map((row) => (
                 <li key={`${row.transaction}:${row.logIndex}`}>
                   <a
@@ -155,7 +155,7 @@ export default async function CasePage({
                   </p>
                 </li>
               ))}
-            </ul>
+            </ol>
             {!document.transfers.length && (
               <p>Available evidence consists of balance snapshots.</p>
             )}
@@ -194,7 +194,7 @@ export default async function CasePage({
           </Link>
         </section>
       )}
-      <section className="intel-section">
+      <section className="intel-section" id="findings">
         <h2>Research findings and independent reviews</h2>
         {!findings.length && (
           <p className="intel-muted">

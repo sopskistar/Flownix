@@ -10,6 +10,13 @@
     <text x="72" y="368" font-size="78" font-weight="700" letter-spacing="-3">Verify the finding.</text>
     <text x="72" y="521" font-size="24" fill="#b4bec8">Binance Alpha research and on-chain evidence</text>
   </g>
-  <path d="M956 275h72v72h72M956 347h72v-72h72" fill="none" stroke="#a7cae2" stroke-width="3"/>
-  <path d="M956 275h-20m20 72h-20m164-72h20m-20 72h20" stroke="#303942" stroke-width="3"/>
+  <g transform="translate(755 265)" fill="none">
+    <path d="M0 0h360M0 105h360M25 -20v150M85 -20v150M145 -20v150M205 -20v150M265 -20v150M325 -20v150" stroke="#303942"/>
+    <path d="M25 53c22 0 18 24 30 24s10-24 30-24 19-24 30-24 10 24 30 24 18 24 30 24 10-24 30-24 18-24 30-24 10 24 30 24 18 24 30 24 10-24 30-24" stroke="#a7cae2" stroke-width="2"/>
+    <g fill="#171b20" stroke="#a7cae2" stroke-width="2">
+      <circle cx="25" cy="53" r="7"/><circle cx="85" cy="53" r="7"/><circle cx="145" cy="53" r="7"/>
+      <circle cx="205" cy="53" r="7"/><circle cx="265" cy="53" r="7"/><circle cx="325" cy="53" r="7"/>
+    </g>
+    <circle cx="265" cy="53" r="13" stroke="#a7cae2"/>
+  </g>
 </svg>

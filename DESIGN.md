@@ -265,3 +265,9 @@ Every focus-visible element uses a 2px theme focus outline with a 3px offset. Bu
 The shared token identity displays the official symbol, full project name, chain/contract context and a 36px token portrait with an 18px bottom-right chain badge. Portrait and badge remain visible on phones. Official registry provenance is bound to the exact chain/contract identity; missing, rejected, loading or broken images show neutral UI initials. Brand colors, typography, focus and reduced-motion behavior remain unchanged. No Binance interface or brand mark is copied.
 
 Desktop and tablet retain the table ledger. At 700px and below Radar/Watchlist use flat compact rows with identity, price, quote, 24h change and freshness visible together; expandable statistics retain identity, market data and research evidence. This supersedes the earlier phone monogram/table behavior only for these lists. Other evidence tables retain labelled horizontal scrolling.
+
+## Public research display and motion
+
+The public opening uses a fluid display step from 2rem to 3.5rem within the existing sans family. Section headings use 1.5rem to 2.55rem. The case instrument uses a 1.2rem to 1.45rem title and a 1.25rem to 1.75rem evidence headline. These larger public roles belong to the introductory and reading surfaces. The owner workspace retains the compact type ramp above.
+
+The Intelligence Flow uses the established surface, border, focus and accent tokens. The selected stage gains a contrasting border and a short panel transition. Its research-sequence marker pulses once per selection. Both cues stop moving with reduced motion and preserve the selected state. Radar uses exact values in expanded evidence and marks shortened amounts in the index. Public receipt and Proof states retain visible timestamps, identity and integrity text beside color cues.

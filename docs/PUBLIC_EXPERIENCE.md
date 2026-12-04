@@ -29,3 +29,32 @@ The approved production baseline and remaining gates are recorded in [Functional
 | Return | Open the real Scout mandate and later collection results. Show bounded evidence and the planned next duty cycle. Use the original report separately for the historical cutoff. |
 
 Capture only genuine public production screens for a final submission. Prepare an editable Remotion sequence with two recorded or otherwise separately approved natural voices and matching captions after video authorization.
+
+## Flagship visual pass
+
+### Product brief
+
+An unauthenticated researcher should be able to examine the evidence behind a transfer, see what the evidence leaves open, and reach the attributable publication or monitoring flow in one click. The historical PIEVERSE case supports the first visit. Captured Radar receipts, saved Scout scopes and subsequent evidence support return visits. Public coverage remains dated and visible beside discovery. The owner workspace keeps its existing layout and access model.
+
+The layout considered a full-width evidence timeline, an oversized animated wallet graph, and a split hero with one working case instrument. The split layout leaves room for the research action while showing the original evidence on the first screen. A wallet graph would require verified edges and a separate graph vocabulary. The selected drawing is explicitly a research sequence, and each stage links to the underlying application. It uses the existing flow mark, graphite and ice-blue palette and sans typography. The SVG and PNG social asset use the same six stages. The favicon and established wordmark retain their existing form.
+
+### Research
+
+- Pokter's desktop opening places a task finder beneath the product claim. Its mobile layout preserves that action and puts destinations in a bottom bar. The public demo link reached its editorial in-action page in mobile Chromium. Flownix uses the observed transfer as a starting task and lets the visitor continue to the cited record. [Pokter](https://pokter.xyz/) · [Pokter in action](https://pokter.xyz/in-action)
+- OpenRail separates the opening explanation from a direct app demo. The landing adapts its CTA and navigation on mobile while keeping the same proposition. The demo navigation reached the app and showed its loading state during capture. Flownix puts the evidence handoff inside the interaction and keeps its own line drawing. [OpenRail](https://openrail.incepture.dev/) · [OpenRail demo](https://openrail.incepture.dev/app?demo=1)
+- Linear showed product context immediately below a concise headline. Raycast treated keyboard operation as part of the experience. Vercel grouped a technical product by actionable destinations. Flownix adapts these principles through a keyboard-operated evidence strip and links to stable research routes. [Linear](https://linear.app/) · [Raycast](https://raycast.com/) · [Vercel](https://vercel.com/)
+- The Stripe page showed concise product taxonomy in the fetched document. Nansen's page demonstrated the value of recognizable research vocabulary and domain context. The Framer marketplace and Recent used deliberate type hierarchy and browsable indexes. The 21st catalog exposed keyboard affordances and grouped components by task. These references informed labels, hierarchy and placement. [Stripe](https://stripe.com/) · [Nansen](https://www.nansen.ai/) · [Framer](https://www.framer.com/marketplace/templates/) · [Recent](https://recent.design/) · [21st](https://21st.dev/)
+
+### Interaction and motion
+
+Stage tabs support keyboard arrows, Home and End, with touch-sized controls on small screens. The selected node and its prior path provide position within the workflow. A short panel transition and single node pulse run only when motion is allowed. The interaction uses native SVG and CSS. Radar search filters the already bounded sample by token, contract, recipient, or transaction and announces the result count. Each receipt discloses exact chain identity, collection time, explorer link and prefilled Scout scope. Empty, filtered-empty and unavailable evidence remain individual states.
+
+### Storyboard refinement
+
+Open with one uninterrupted capture of the genuine historical receipt and move through the interactive stages at the researcher's pace. The second voice should explain the first point where the evidence leaves an interpretation unresolved. Show the verifiable hash and publication receipt before inviting a review. Finish with the separately dated Scout sample and its coverage. Hold the shot on each source link long enough to read it. Keep the verified production interaction capture, voices and captions editable as independent tracks. The desktop and mobile QA recordings are test evidence.
+
+The first 1440px, 1280px, 768px and 390px renders exposed a narrow headline column, crowded tablet tabs and long decimals in collapsed mobile receipt rows. The refinement stacks the introduction before the interactive panel on tablet, adjusts the display scale, uses the full Wallet Detective label and shows shortened values with an approximation marker. Exact values remain in the expanded rows. The active genuine Scout mandate has a direct link from the research workstream.
+
+The final build was inspected at 1440, 1280, 768 and 390 pixels. Desktop and phone recordings exercised stage selection, the genuine Proof record, a filtered empty state, exact receipt disclosure and the prefilled Scout route. Four focused Chromium tests passed, including keyboard movement, reduced motion, owner protection, wallet comparison and receipt recovery. The final Hallmark scan found no hard failures. Its disabled-state advisory applies to six available stage controls, and the separate render tier was unavailable without Puppeteer. Playwright supplied the browser evidence. Local QA captures are under `artifacts/intelligence/flagship-2026-12-04/`.
+
+The strongest improvement is that the interaction opens the same receipts, case and mandate used by the application. The weakest remaining surface is the breadth of the evidence shown in Radar. The verified local production capture contains four PIEVERSE receipts and a dated coverage audit, so the filter is useful inside a small sample. The graphic deliberately describes the order of research; wider live collection is an independent release gate.

@@ -1,0 +1,53 @@
+{
+  "stage": "owner_reported_successful_ai_pro_preview_no_broadcast",
+  "ownerReport": {
+    "developerModeActiveUntil": "2026-12-10T19:52:00Z",
+    "chainId": 56,
+    "sender": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+    "destination": "0x583693778d5de49a48ead8197fe4c454d931e0ca",
+    "valueWei": "0",
+    "operation": "ContractInteraction",
+    "selector": "0x8d04af57",
+    "simulationCode": "000000000",
+    "risksReported": false,
+    "balanceChanges": false,
+    "allowanceChanges": false,
+    "permissionChanges": false,
+    "gasLimit": null,
+    "fee": null,
+    "requireConfirmation": false,
+    "binanceDecodedFunction": false
+  },
+  "readOnlyVerification": {
+    "checkedAt": "2026-12-04T07:14:10.841Z",
+    "block": 137337279,
+    "runtimeSha256": "821cbab40b488794a84266305d18ecc62a21b92adcfa55fd5bde501689099c96",
+    "abiSignature": "createMandate(bytes32,bytes32)",
+    "selector": "0x8d04af57",
+    "reference": "0x96c56ba82ca10e8f148d643411f1c5910309849e5d7a16288d96d00d38a95ba9",
+    "commitment": "0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3",
+    "expectedMandateId": "0x76c49e1ab618eb8ddf90878929d2788605c81a78f7b51ad7a34c8cb1474030b9",
+    "observations": [
+      {
+        "host": "https://bsc-dataseed.bnbchain.org",
+        "blockHash": "0xf03131068af6c4f68a36fc6814eb049871849220ac242fec2ff92dfeb4763aef",
+        "agentIdBalance": "1",
+        "estimatedGas": "98521",
+        "gasPriceWei": "50000000",
+        "estimatedFeeWei": "4926050000000",
+        "balanceWei": "964997217385572"
+      },
+      {
+        "host": "https://bsc-rpc.publicnode.com",
+        "blockHash": "0xf03131068af6c4f68a36fc6814eb049871849220ac242fec2ff92dfeb4763aef",
+        "agentIdBalance": "1",
+        "estimatedGas": "98521",
+        "gasPriceWei": "50000000",
+        "estimatedFeeWei": "4926050000000",
+        "balanceWei": "964997217385572"
+      }
+    ]
+  },
+  "proposedReviewThresholdWei": "10000000000000",
+  "participationEffect": "none"
+}

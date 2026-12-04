@@ -20,3 +20,21 @@ Report the decoded createMandate operation, chain ID, sender, destination, zero 
 5. After 20 confirmations, use **Recover a signed Scout draft** on `https://flownix.xyz/start#recover-receipt` once the candidate is deployed. Paste the `publication` object from the evidence JSON and the public transaction hash. Until rollout, share the public hash with the project owner so the live public receipt endpoint can verify it with the same saved JSON. [Live Scout scope](https://flownix.xyz/intelligence/scout?wallet=0x238a358808379702088667322f80ac48bad5e6c4&token=0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9)
 
 Expected mandate ID `0x76c49e1ab618eb8ddf90878929d2788605c81a78f7b51ad7a34c8cb1474030b9`. This pilot is unsigned. It does not add another qualifying unique address.
+
+## Owner preview result and next action
+
+The owner reported a successful Binance AI Pro preview with Developer Mode active until December 10 at 19:52 UTC. Binance reported a zero-value BSC contract interaction from the expected wallet, selector `0x8d04af57`, simulation code `000000000`, no listed risks or balance, allowance or permission changes, and `requireConfirmation=false`. Binance supplied no fee, explicit gas limit or ABI decode. The owner reported no broadcast. The signed Scout service and unique participation count have no change from this preview. [Owner report and independent recheck](evidence/INTELLIGENCE_AI_PRO_OWNER_PREVIEW_2026_12_04.json)
+
+Foundry derived `0x8d04af57` from the registry ABI signature `createMandate(bytes32,bytes32)` and decoded both words. The first is the local reference `0x96c56ba82ca10e8f148d643411f1c5910309849e5d7a16288d96d00d38a95ba9`. The second is the SHA-256 document commitment `0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3`. The contract scopes the first word to the sender and returns mandate ID `0x76c49e1ab618eb8ddf90878929d2788605c81a78f7b51ad7a34c8cb1474030b9`. The publication commits to the PIEVERSE contract, research wallet and 24-hour observation window. The 24 hours describe the evidence window. The registry arguments have no expiry field. Flownix can show this verification beside the prompt even when Binance shows a generic transaction type. [Registry ABI](../contracts/FlownixIntelligenceRegistry.abi.json)
+
+At block `137337279`, two RPCs agreed on the runtime hash, Agent ID balance 1 and the exact simulated mandate ID. Both estimated 98,521 gas at 0.05 gwei, or 0.00000492605 BNB. A proposed maximum acceptable fee for manual review is **0.00001 BNB**. The Binance custom-call API does not document gas price or monetary cap parameters. Its optional EVM gas limit caps units, and execution only accepts the preview request ID. Use a fresh preview even when the previous simulation succeeded. If Binance omits the fee again, the proposed review threshold cannot be checked in Binance. A wallet fee quote, if shown, would still be an estimate. [Official custom-call reference](https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md)
+
+Paste the exact existing preview command above with this instruction as a new message.
+
+> Check Developer Mode for my existing Agentic Wallet. Preview this exact call only. Show the sender, chain, destination, value, calldata, simulation, risks, balance and permission changes, expiry, `requireConfirmation`, and any fee or gas values actually returned by Binance. If the fee is unavailable, say so. Stop after preview. Keep the request ID in this Binance conversation.
+
+If the fresh preview matches and the Binance-displayed fee is acceptable, the owner may send a separate message.
+
+> I reviewed the exact unexpired Flownix preview and the displayed fee. Execute that same successful request ID once. Do not replace, modify or retry it. If Binance requires App approval, tell me. Return the public BNB Chain transaction hash after broadcast.
+
+With `requireConfirmation=false`, this authorization can broadcast immediately. If the preview does not supply the fee, stop under the proposed review threshold. Use a fee-capped supported wallet route if a hard monetary ceiling is required.

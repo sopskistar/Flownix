@@ -1,5 +1,38 @@
 import { expect, test } from "@playwright/test";
 
+test("the public Intelligence Flow works by keyboard and keeps the real Proof destination", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const flow = page.getByRole("region", { name: "The Intelligence Flow" });
+  const scout = flow.getByRole("tab", { name: "Scout", exact: true });
+  await expect(scout).toHaveAttribute("aria-selected", "true");
+  await scout.focus();
+  await scout.press("ArrowRight");
+  const wallet = flow.getByRole("tab", {
+    name: "Wallet Detective",
+    exact: true,
+  });
+  await expect(wallet).toBeFocused();
+  await expect(flow.getByRole("tabpanel")).toContainText(
+    "10,684,856 PIEVERSE held",
+  );
+  await wallet.press("End");
+  await expect(flow.getByRole("tabpanel")).toContainText(
+    "Evaluate later evidence",
+  );
+  await flow.getByRole("tab", { name: "Proof", exact: true }).press("Enter");
+  const panel = flow.getByRole("tabpanel");
+  await expect(
+    panel.getByRole("link", { name: "Verify the finding" }),
+  ).toHaveAttribute(
+    "href",
+    "/intelligence/proof?hash=0x2a6c7e60c403337f5c8b60c37af54989263b993ce13ea83bc1f80c0f7227239a",
+  );
+  await expect(panel).toHaveCSS("animation-name", "none");
+});
+
 test("public discovery is available while forwarded requests cannot enter the owner workspace", async ({
   request,
   page,

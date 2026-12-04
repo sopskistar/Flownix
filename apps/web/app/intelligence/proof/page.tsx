@@ -55,8 +55,8 @@ export default async function Proof({
         </p>
       )}
       {proof && (
-        <section className="intel-section">
-          <h2>
+        <section className="intel-section intel-proof-record">
+          <h2 className="intel-proof-result" data-integrity={proof.integrity}>
             {proof.integrity === "matched_indexed_commitment"
               ? "Document matches indexed commitment"
               : proof.integrity === "content_unavailable"
@@ -69,7 +69,7 @@ export default async function Proof({
             Integrity verification covers attribution and the published bytes.
             Treat research claims as claims.
           </p>
-          <dl className="intel-kv">
+          <dl className="intel-kv intel-proof-ledger">
             <dt>Author</dt>
             <dd>
               <code>{proof.record.author}</code>
@@ -84,7 +84,11 @@ export default async function Proof({
             </dd>
             <dt>Published</dt>
             <dd>{proof.record.block_time.toISOString()}</dd>
-            <dt>Transaction</dt>
+            <dt>Block and log</dt>
+            <dd>
+              {String(proof.record.block_number)} / {proof.record.log_index}
+            </dd>
+            <dt>Publication receipt</dt>
             <dd>
               <a href={`https://bscscan.com/tx/${proof.record.tx_hash}`}>
                 <code>{proof.record.tx_hash}</code>

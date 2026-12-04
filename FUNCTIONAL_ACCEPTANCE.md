@@ -70,3 +70,13 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 | Independent feedback | The reviewer instructions and verified links are ready to share. | Feedback is pending genuine voluntary participants. |
 | Responsive public presentation | Scoped landing, evidence ledger, comparison and Scout layouts reuse the original brand and tokens. | Candidate requires separate Vercel approval. |
 | Qualifying participants | Registry and deduplication evidence preserved. | One provisional unique address, with three canonical interactions. Organizer determination remains authoritative. |
+
+## Flagship interaction acceptance
+
+| Experience | Candidate evidence | Remaining limitation |
+| --- | --- | --- |
+| Historical case discovery | Six linked stages reuse the previously verified PIEVERSE case, wallet, finding and commitment. The map represents research order. | Evidence freshness and coverage keep their dated scope. |
+| Public Radar | Filter the bounded sample by token, contract, recipient or transaction. Expand a receipt to inspect the exact amount, collection time and Scout scope. | Arbitrary wallet lookup remains disabled. |
+| Proof and follow-up | Inspect the genuine indexed publication and its matching hash. The case offers a separately dated follow-up and independent review form. | Independent review still awaits a genuine second Agent ID. |
+| Mobile interaction | Stage selection, receipt details and the Scout handoff support touch and keyboard. Reduced motion preserves the selected state without the pulse. | Production smoke is required after promotion. |
+| Agent ID onboarding | Existing public draft and receipt workflow stay available in the candidate. | Exact Flownix signing in AI Pro still awaits the owner pilot. |

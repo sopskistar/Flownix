@@ -2,6 +2,12 @@ import Link from "next/link";
 import { explorerUrl, tokenUnits } from "@flownix/core";
 import rollout from "../../../../docs/evidence/INTELLIGENCE_PRODUCTION_SCOUT_2026_12_03.json";
 import finding from "../../../../docs/evidence/INTELLIGENCE_GENUINE_PIEVERSE_FINDING_2026_12_03.json";
+import snapshot from "../../../../docs/evidence/INTELLIGENCE_PIEVERSE_BNB_2026_12_01.json";
+import {
+  IntelligenceFlow,
+  type IntelligenceStage,
+} from "../../components/intelligence-flow";
+import { PublicRadar } from "../../components/public-radar";
 import { initialWallet } from "../../lib/intelligence-demo";
 import { recentScoutOpportunities } from "../../lib/intelligence-data";
 import { CaseList } from "./case-list";
@@ -23,6 +29,71 @@ const utc = (value: string | Date) =>
     timeZoneName: "short",
   }).format(new Date(value));
 
+const count = new Intl.NumberFormat("en-US");
+const transfer = snapshot.events[0];
+const stages: IntelligenceStage[] = [
+  {
+    id: "scout",
+    label: "Scout",
+    title: `${count.format(BigInt(tokenUnits(transfer.rawQuantity, snapshot.snapshot.decimals)))} PIEVERSE sent`,
+    detail:
+      "Follow the wallet behind the published outgoing transfer. Scout reports what the available BNB Chain window supports.",
+    evidence: `${utc(transfer.eventTime)} · BNB Chain`,
+    action: "Preview monitoring",
+    href: `/intelligence/scout?case=${published.subject}`,
+  },
+  {
+    id: "wallet",
+    label: "Wallet Detective",
+    title: `${count.format(BigInt(tokenUnits(snapshot.snapshot.raw, snapshot.snapshot.decimals)))} PIEVERSE held`,
+    detail:
+      "A later fixed-block balance read anchors the portfolio view alongside other verified Alpha holdings.",
+    evidence: `Block ${count.format(snapshot.snapshot.block)}`,
+    action: "Investigate this wallet",
+    href: walletHref,
+  },
+  {
+    id: "forensics",
+    label: "Forensics",
+    title: "Transfer confirmed. Purpose unknown.",
+    detail:
+      "The receipt establishes direction and amount. The checked evidence leaves the economic purpose unresolved.",
+    evidence: `Canonical receipt · Log ${receipt.logIndex}`,
+    action: "Inspect forensic checks",
+    href: `${caseHref}#forensics`,
+  },
+  {
+    id: "sentinel",
+    label: "Sentinel",
+    title: "Published by sopski.ai",
+    detail:
+      "Read the Agent ID-attributed finding, supporting evidence and methods. An independent researcher can add a review.",
+    evidence: `Finding published ${utc(published.blockTime)}`,
+    action: "Read the investigation",
+    href: `${caseHref}#findings`,
+  },
+  {
+    id: "proof",
+    label: "Proof",
+    title: "The document matches its commitment",
+    detail:
+      "Recalculate the SHA-256 hash and inspect the canonical publication receipt and the attributed author.",
+    evidence: `BNB Chain block ${count.format(published.blockNumber)}`,
+    action: "Verify the finding",
+    href: proofHref,
+  },
+  {
+    id: "follow-up",
+    label: "Follow-up",
+    title: "Evaluate later evidence",
+    detail:
+      "Review the case’s fixed 24-hour follow-up and its coverage beside the original publication.",
+    evidence: "Separate observation window",
+    action: "Read the follow-up",
+    href: `${caseHref}#follow-up`,
+  },
+];
+
 export default async function IntelligenceOverview() {
   const opportunities = await recentScoutOpportunities().catch(() => null);
   return (
@@ -42,44 +113,15 @@ export default async function IntelligenceOverview() {
             <Link className="button primary" href="#alpha-radar">
               Browse Alpha intelligence
             </Link>
-            <Link className="button" href={walletHref}>
+            <Link className="intel-start-link" href={walletHref}>
               Investigate a wallet
+            </Link>
+            <Link className="intel-start-link" href="/start">
+              Start Scout with Agent ID <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
-        <section
-          className="intel-featured-evidence"
-          aria-labelledby="featured-evidence"
-        >
-          <header>
-            <h2 id="featured-evidence">PIEVERSE investigation</h2>
-            <time dateTime={published.blockTime}>
-              Published {utc(published.blockTime)}
-            </time>
-          </header>
-          <div className="intel-evidence-amount">
-            <strong>50,000</strong>
-            <span>PIEVERSE sent</span>
-          </div>
-          <dl>
-            <div>
-              <dt>Observation</dt>
-              <dd>Outgoing BNB Chain transfer</dd>
-            </div>
-            <div>
-              <dt>Interpretation</dt>
-              <dd>Economic purpose unverified</dd>
-            </div>
-            <div>
-              <dt>Finding author</dt>
-              <dd>sopski.ai</dd>
-            </div>
-          </dl>
-          <div className="intel-home-evidence-links">
-            <Link href={caseHref}>Inspect the evidence</Link>
-            <Link href={proofHref}>Verify the finding</Link>
-          </div>
-        </section>
+        <IntelligenceFlow stages={stages} />
       </header>
 
       <section
@@ -123,31 +165,21 @@ export default async function IntelligenceOverview() {
           <Link href="/intelligence/scout">Set a Scout research scope</Link>
         </div>
         {opportunities?.length ? (
-          <ul className="intel-radar-list">
-            {opportunities.map((row) => (
-              <li key={`${row.transaction}:${row.logIndex}`}>
-                <div>
-                  <Link
-                    className="intel-radar-token"
-                    href={`/intelligence/scout?wallet=${row.wallet}&token=${row.contract}`}
-                  >
-                    {tokenUnits(row.raw, row.decimals)} {row.symbol}
-                  </Link>
-                  <p>Received on BNB Chain</p>
-                  <code>{row.contract}</code>
-                </div>
-                <div>
-                  <time dateTime={row.event_time.toISOString()}>
-                    {utc(row.event_time)}
-                  </time>
-                  <p>Collected {utc(row.available_at)}</p>
-                  <a href={explorerUrl("56", "tx", row.transaction) ?? "#"}>
-                    Transaction, log {row.logIndex}
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <PublicRadar
+            rows={opportunities.map((row) => ({
+              contract: row.contract,
+              symbol: row.symbol,
+              wallet: row.wallet,
+              amount: tokenUnits(row.raw, row.decimals),
+              observed: row.event_time.toISOString(),
+              observedLabel: utc(row.event_time),
+              collected: row.available_at.toISOString(),
+              collectedLabel: utc(row.available_at),
+              transaction: row.transaction,
+              explorer: explorerUrl("56", "tx", row.transaction) ?? "#",
+              logIndex: row.logIndex,
+            }))}
+          />
         ) : (
           <p className="intel-home-empty">
             {opportunities
@@ -164,6 +196,17 @@ export default async function IntelligenceOverview() {
         <div>
           <h2 id="research-workflow-title">Build a research trail</h2>
           <ul className="intel-ledger">
+            <li>
+              <Link
+                href={`/intelligence/scout/${rollout.scout.ownerMandate.id}`}
+              >
+                Inspect an active Scout mandate
+              </Link>
+              <p>
+                See the latest stored sample and the evidence coverage for the
+                monitored scope.
+              </p>
+            </li>
             <li>
               <Link href={walletHref}>Compare verified wallet balances</Link>
               <p>
@@ -205,9 +248,7 @@ export default async function IntelligenceOverview() {
           <CaseList limit={3} />
           <div className="intel-home-evidence-links">
             <Link href="/intelligence/cases">Explore investigations</Link>
-            <Link href="/start">
-              Agent ID onboarding
-            </Link>
+            <Link href="/start">Agent ID onboarding</Link>
             <a href={explorerUrl("56", "tx", receipt.transaction) ?? "#"}>
               Original PIEVERSE receipt
             </a>
