@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-12-04T07:44:39.704Z",
+  "scope": {
+    "format": "flownix-mandate/1",
+    "visibility": "public",
+    "author": "0x0000000000000000000000000000000000000000",
+    "wallet": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+    "token": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+    "chainId": "56",
+    "windowHours": 24,
+    "minimumRaw": "0"
+  },
+  "sourceCycle": "2026-12-04T04:02:13.163Z",
+  "independentRpcHosts": [
+    "https://bsc-dataseed.bnbchain.org",
+    "https://bsc-rpc.publicnode.com"
+  ],
+  "confirmedLogs": [
+    {
+      "transaction": "0x07c4c387ccbed414f27e30785acf9278e23334adb75179883e760dad9a2cbb38",
+      "logIndex": 297,
+      "block": 137315079,
+      "blockHash": "0xc0a6f9c0237a0b98afac146c0913fb87634e88a5da553e18d6f93da5d4ce2d86",
+      "observedAt": "2026-12-04T04:13:53.000Z",
+      "from": "0x7283d21c1e0ecb84031cc3552d7dff47cbce12a2",
+      "to": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+      "raw": "418365890905861645"
+    },
+    {
+      "transaction": "0xbf0a6b644b5ca668e99f2c8b851529639f56e68fd0524e3f5a1554670e879a56",
+      "logIndex": 261,
+      "block": 137315071,
+      "blockHash": "0xff7a55987828dcfaf4bfe51e81347a66c8c53b0c299a74029ea8a6ee792ea302",
+      "observedAt": "2026-12-04T04:13:49.000Z",
+      "from": "0x82808603a452dbbf01216bc36f9f072ef429c530",
+      "to": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+      "raw": "85259188572475942879"
+    },
+    {
+      "transaction": "0xf735663699a865da2f700205f99cd7a0b14649df53731413ee14b2f3c677cc16",
+      "logIndex": 59,
+      "block": 137315072,
+      "blockHash": "0xf38a43d7e97b7c61d18ba5fdfd4b24c22992178b42932d741b02627d91549c6d",
+      "observedAt": "2026-12-04T04:13:49.000Z",
+      "from": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+      "to": "0x8955a9dd4a496a775ea662bdb0a43266ce1231de",
+      "raw": "86120474661872986767"
+    }
+  ],
+  "publicScout": {
+    "coverage": "partial",
+    "collectionStatus": "recent",
+    "generatedAt": "2026-12-04T07:44:40.274Z",
+    "matchingLogs": [
+      {
+        "transaction": "0xbf0a6b644b5ca668e99f2c8b851529639f56e68fd0524e3f5a1554670e879a56",
+        "logIndex": 261,
+        "eventTime": "2026-12-04T04:13:49.000Z"
+      },
+      {
+        "transaction": "0xf735663699a865da2f700205f99cd7a0b14649df53731413ee14b2f3c677cc16",
+        "logIndex": 59,
+        "eventTime": "2026-12-04T04:13:49.000Z"
+      },
+      {
+        "transaction": "0x07c4c387ccbed414f27e30785acf9278e23334adb75179883e760dad9a2cbb38",
+        "logIndex": 297,
+        "eventTime": "2026-12-04T04:13:53.000Z"
+      }
+    ],
+    "sharedReceiptObservations": []
+  }
+}

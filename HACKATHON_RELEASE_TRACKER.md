@@ -104,3 +104,10 @@ GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Lo
 
 - The web candidate adds the Intelligence Flow and captured-evidence Radar filter. It builds on the existing `/start`, wallet comparison, signed Scout, Sentinel and Proof surfaces. The release approval covers the web revision only.
 - Recheck the anonymous stage-to-evidence links, live Proof record, raw Radar receipt and Scout prefill after promotion. Use the already documented owner AI Pro pilot and genuine reviewer guide for their separate acceptance gates. The production participation baseline remains one provisional genuine address.
+
+## December 4 production and participant status
+
+- Vercel promoted the exact approved fb28333 revision. Share the live `/start` guide. Production Chromium checked desktop and mobile navigation and the original Proof record. The desktop receipt form replayed the existing genuine Scout transaction and opened the established mandate. [Start guide](https://flownix.xyz/start) · [Rollout evidence](docs/evidence/INTELLIGENCE_APPROVED_WEB_ROLLOUT_2026_12_04.json)
+- The owner preview succeeded with no broadcast. Two independent RPCs verified the ABI arguments, Agent ID, runtime and simulation. A fresh preview and separate on-device authorization are needed. The recommended review threshold is 0.00001 BNB and the Binance flow has no documented hard monetary cap. [Pilot and official fee limitations](docs/AI_PRO_SCOUT_PILOT.md)
+- Render remains on `130afa1` with the prior effective allowance of zero. All three local trial timers were disarmed before activation. The user manager had `Linger=no`, and WSL shutdown stops both activation and restoration jobs. The trial requires an independent durable restoration path. The existing duty cycle proceeds on its approved settings.
+- The signed owner mandate, case and finding still represent one provisional unique address. A preview has no participation effect. Independent contributions and repeat use await actual participants. [Public review entry](https://flownix.xyz/start#review)

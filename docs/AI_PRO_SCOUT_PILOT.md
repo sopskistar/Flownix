@@ -38,3 +38,7 @@ If the fresh preview matches and the Binance-displayed fee is acceptable, the ow
 > I reviewed the exact unexpired Flownix preview and the displayed fee. Execute that same successful request ID once. Do not replace, modify or retry it. If Binance requires App approval, tell me. Return the public BNB Chain transaction hash after broadcast.
 
 With `requireConfirmation=false`, this authorization can broadcast immediately. If the preview does not supply the fee, stop under the proposed review threshold. Use a fee-capped supported wallet route if a hard monetary ceiling is required.
+
+### Fee discovery follow-up
+
+Binance's external signing reference continues to document only an optional gas-unit limit for EVM custom calls. Its AI Pro guide describes fee details for standard wallet workflows. The available documentation identifies no separate pre-authorization fee display or enforceable monetary cap for this custom call. A read-only RPC estimate can inform review, while Binance's preview remains the source of any fee shown by that wallet. The preserved owner preview had no returned fee. Keep the stop-before-authorization condition if a fresh preview also omits it. [Custom-call parameters](https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md#contract-call-preview) · [AI Pro wallet guide](https://web3.binance.com/en/dev-docs/products/agentic-wallet/ai-pro)

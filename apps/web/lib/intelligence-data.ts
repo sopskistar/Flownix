@@ -4,6 +4,7 @@ import {
   intelligenceChains,
   researchHash,
   runForensics,
+  sharedReceiptEvidence,
   type PortfolioSnapshot,
   type ForensicBalance,
   type ForensicSwap,
@@ -217,26 +218,10 @@ export async function scoutResults(
       (row.to === scope.wallet || row.from === scope.wallet) &&
       BigInt(row.raw) >= BigInt(configuration.minimumRaw),
   );
-  const receipts = new Map<string, Set<string>>();
-  for (const row of evidence.transfers) {
-    if (
-      row.classification !== "transfer" ||
-      row.from === row.to ||
-      /^0x0{40}$/.test(row.from)
-    )
-      continue;
-    const key = `${row.transaction}:${row.from}`;
-    const recipients = receipts.get(key) ?? new Set<string>();
-    recipients.add(row.to);
-    receipts.set(key, recipients);
-  }
-  const sharedReceiptObservations = Array.from(receipts.entries())
-    .flatMap(([key, recipients]) => {
-      if (recipients.size < 2 || !recipients.has(scope.wallet)) return [];
-      const [transaction, source] = key.split(":");
-      return [{ transaction, source, observedRecipientCount: recipients.size }];
-    })
-    .slice(0, 8);
+  const sharedReceiptObservations = sharedReceiptEvidence(
+    evidence.transfers,
+    scope.wallet,
+  );
   const [collection] = await sqlClient()`SELECT
     max(w.available_at) AS collected_at, max(w.end_time) AS covered_through,
     coalesce(bool_or(w.start_time<=${from} AND w.end_time>=${to}), false) AS covers_window,
@@ -364,6 +349,8 @@ export async function caseFollowUp(
       generatedAt,
       status: "awaiting_window" as const,
       transfers: [],
+      balances: [],
+      receiptComparison: null,
       forensicResults: [],
     };
   const sql = sqlClient();
@@ -379,10 +366,23 @@ export async function caseFollowUp(
     to,
     generatedAt,
   );
-  const transfers = evidence.transfers.filter(
-    (row) =>
-      row.time > from && (row.from === scope.wallet || row.to === scope.wallet),
+  const later = evidence.transfers.filter((row) => row.time > from);
+  const transfers = later.filter(
+    (row) => row.from === scope.wallet || row.to === scope.wallet,
   );
+  const originalFrom = new Date(
+    Math.max(Date.parse(window.from), Date.parse(from) - 24 * 3_600_000),
+  ).toISOString();
+  const earlier = sharedReceiptEvidence(
+    investigation.document.transfers.filter(
+      (row) => row.time >= originalFrom && row.time <= from,
+    ),
+    scope.wallet,
+  );
+  const laterReceipts = sharedReceiptEvidence(later, scope.wallet);
+  const repeatedSources = [
+    ...new Set(earlier.map((item) => item.source)),
+  ].filter((source) => laterReceipts.some((item) => item.source === source));
   return {
     from,
     to,
@@ -392,11 +392,22 @@ export async function caseFollowUp(
         ? ("observed_in_partial_coverage" as const)
         : ("insufficient_data" as const),
     transfers,
+    balances: evidence.balances,
+    receiptComparison: {
+      originalFrom,
+      originalThrough: from,
+      comparableDuration:
+        Date.parse(from) - Date.parse(originalFrom) === 24 * 3_600_000,
+      coverage: "partial" as const,
+      earlier,
+      later: laterReceipts,
+      repeatedSources,
+    },
     forensicResults: runForensics(
       {
         ...scope,
         ...evidence,
-        transfers: evidence.transfers.filter((row) => row.time > from),
+        transfers: later,
         from,
         to,
       },

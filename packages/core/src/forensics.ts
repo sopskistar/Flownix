@@ -24,6 +24,44 @@ export type ForensicBalance = {
 type Result =
   "observed" | "not_observed" | "inconclusive" | "insufficient_data";
 
+export function sharedReceiptEvidence(
+  transfers: ResearchTransfer[],
+  wallet: string,
+) {
+  const receipts = new Map<string, ResearchTransfer[]>();
+  for (const transfer of transfers) {
+    if (
+      transfer.classification !== "transfer" ||
+      transfer.from === transfer.to ||
+      transfer.from === "0x" + "0".repeat(40)
+    )
+      continue;
+    const key = `${transfer.transaction}:${transfer.from}`;
+    const logs = receipts.get(key) ?? [];
+    logs.push(transfer);
+    receipts.set(key, logs);
+  }
+  return Array.from(receipts.values())
+    .flatMap((logs) => {
+      const recipients = new Set(logs.map((log) => log.to));
+      if (recipients.size < 2 || !recipients.has(wallet)) return [];
+      const [first] = logs;
+      return [
+        {
+          transaction: first.transaction,
+          source: first.from,
+          observedAt: first.time,
+          observedRecipientCount: recipients.size,
+          evidence: logs.map(({ transaction, logIndex }) => ({
+            transaction,
+            logIndex,
+          })),
+        },
+      ];
+    })
+    .slice(0, 8);
+}
+
 export function runForensics(
   input: {
     chainId: Chain;

@@ -189,6 +189,104 @@ export default async function CasePage({
                 ? "The collection has insufficient evidence for this window."
                 : `${followUp.transfers.length} wallet transfers observed in partial coverage.`}
           </p>
+          {followUp.receiptComparison &&
+            (followUp.receiptComparison.earlier.length > 0 ||
+              followUp.receiptComparison.later.length > 0) && (
+              <details>
+                <summary>Compare observed shared-source receipts</summary>
+                <p>
+                  The frozen original sample starts at{" "}
+                  {followUp.receiptComparison.originalFrom}. The later sample
+                  starts at {followUp.from}. Coverage is partial. These receipts
+                  leave common control and purchase intent unresolved.
+                </p>
+                <p>
+                  {followUp.receiptComparison.repeatedSources.length > 0
+                    ? `${followUp.receiptComparison.repeatedSources.length} sources appear in both samples.`
+                    : "The available samples leave recurrence unresolved."}
+                </p>
+                {(
+                  [
+                    ["Original", followUp.receiptComparison.earlier],
+                    ["Later", followUp.receiptComparison.later],
+                  ] as const
+                ).map(([label, receipts]) => (
+                  <div key={label}>
+                    <h3>{label} sample</h3>
+                    {receipts.length ? (
+                      <ul className="intel-ledger">
+                        {receipts.map((receipt) => (
+                          <li key={`${receipt.transaction}:${receipt.source}`}>
+                            <a
+                              href={
+                                explorerUrl(
+                                  document.scope.chainId,
+                                  "tx",
+                                  receipt.transaction,
+                                ) ?? "#"
+                              }
+                            >
+                              {receipt.observedRecipientCount} recipients
+                              observed at {receipt.observedAt}
+                            </a>
+                            <p>
+                              <code>{receipt.source}</code>
+                            </p>
+                            <p>
+                              Evidence logs{" "}
+                              {receipt.evidence
+                                .map((item) => item.logIndex)
+                                .join(", ")}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>
+                        No qualifying receipt group is available in this sample.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </details>
+            )}
+          {(followUp.transfers.length > 0 || followUp.balances.length > 0) && (
+            <details>
+              <summary>Inspect evidence after the original cutoff</summary>
+              <ul className="intel-ledger">
+                {followUp.transfers.slice(0, 12).map((transfer) => (
+                  <li key={`${transfer.transaction}:${transfer.logIndex}`}>
+                    <a
+                      href={
+                        explorerUrl(
+                          transfer.chainId,
+                          "tx",
+                          transfer.transaction,
+                        ) ?? "#"
+                      }
+                    >
+                      {transfer.from === document.scope.wallet
+                        ? "Outgoing"
+                        : "Incoming"}{" "}
+                      transfer · log {transfer.logIndex}
+                    </a>
+                    <p>
+                      {transfer.time} · block {transfer.block}
+                    </p>
+                  </li>
+                ))}
+                {followUp.balances.slice(0, 8).map((balance) => (
+                  <li key={balance.blockHash}>
+                    <strong>Balance observed at block {balance.block}</strong>
+                    <p>
+                      <code>{balance.raw}</code> atomic units · {balance.time}
+                    </p>
+                    <code>{balance.blockHash}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           <Link href={`/api/v1/intelligence/follow-up/${id}`}>
             Follow-up evidence JSON
           </Link>

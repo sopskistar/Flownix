@@ -124,8 +124,9 @@ export default async function Start({
         <p>
           Save the publication JSON. The generated AI Pro prompts split the
           wallet preview from your separate authorization. Binance documents
-          Agentic Wallet support. The exact Flownix call in AI Pro still needs
-          an end-to-end check.
+          Agentic Wallet support. An owner preview succeeded in AI Pro.
+          Authorization and receipt retrieval in AI Pro still need a genuine
+          test.
         </p>
         <ol>
           <li>
@@ -137,10 +138,12 @@ export default async function Start({
             is available.
           </li>
           <li>
-            Check <code>createMandate</code>, chain ID <code>56</code>, your
-            Agentic Wallet as sender, verified registry{" "}
+            Compare the exact calldata with Flownix’s transaction details.
+            Binance may show a generic contract interaction. Check chain ID
+            <code> 56</code>, your Agentic Wallet as sender, verified registry{" "}
             <code>0x583693778D5dE49A48EaD8197fE4C454d931e0ca</code>, value 0
-            BNB, simulation, network fee, risks and permissions.
+            BNB, simulation, network fee, risks and permissions. Stop if the fee
+            is unavailable or the preview differs from the prepared call.
           </li>
           <li>
             If it matches, separately authorize the exact preview in Binance.

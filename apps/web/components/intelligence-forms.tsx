@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { ScoutMandateReview } from "../lib/intelligence-publication";
 
 const base = "/api/v1/intelligence/";
 async function send(path: string, body: unknown) {
@@ -76,12 +77,12 @@ function WalletPreviewPrompt({ command }: { command: string }) {
     "Use the official Binance Agentic Wallet tools. Check whether Developer Mode is active for my exact Agentic Wallet, then use external contract-call preview only. Do not execute, broadcast, approve tokens, send funds, change settings, or ask me for credentials.",
     "If you cannot preview this exact operation with the supported Binance Wallet tools, stop and tell me. Do not substitute another transaction.",
     command,
-    "Show the decoded operation, chain, sender, recipient, value, simulation, network fee, risks and permission changes. Stop after the preview so I can review it independently.",
+    "Show the chain, sender, recipient, value, exact calldata or operation if available, simulation, risks, permission changes, request expiry, requireConfirmation, and the fee actually returned by Binance. Say explicitly if Binance does not return a fee. Stop after preview.",
   ].join("\n\n");
   const authorize = [
     "I have reviewed the decoded operation, zero BNB value, fee, risks and permissions. I authorize only the successful, unexpired preview for the exact operation below. Use only the request ID already returned for that preview in this conversation, once.",
     command,
-    "If you cannot identify the exact preview or it has expired, stop. If Binance requires App confirmation, tell me to approve in my official Binance App. Return the public BNB Chain transaction hash once available. Do not create or retry any other transaction.",
+    "If you cannot identify the exact preview, it has expired, or Binance did not show a fee for it, stop without execution. If Binance requires App confirmation, tell me to approve in my official Binance App. Return the public BNB Chain transaction hash once available. Do not create or retry another transaction.",
   ].join("\n\n");
   return (
     <details>
@@ -94,12 +95,75 @@ function WalletPreviewPrompt({ command }: { command: string }) {
       <details>
         <summary>After reviewing a successful preview</summary>
         <p>
-          Copy this only if you intend to authorize the exact transaction you
-          just reviewed.
+          Review the fee shown by Binance before using this prompt. If Binance
+          omits the fee, stop. A preview with{" "}
+          <code>requireConfirmation=false</code> can broadcast after your chat
+          authorization without an extra app prompt.
         </p>
         <CopyablePrompt label="Authorization prompt" value={authorize} />
       </details>
     </details>
+  );
+}
+
+function ScoutTransactionReview({ review }: { review: ScoutMandateReview }) {
+  return (
+    <section className="intel-section" aria-label="Flownix transaction details">
+      <h3>Review your Scout transaction</h3>
+      <p>
+        Flownix derives these details from your saved publication and registry
+        call. Check the exact call, simulation and fee in Binance.
+      </p>
+      <dl className="intel-kv">
+        <dt>Operation</dt>
+        <dd>Create a Scout mandate on BNB Chain (56)</dd>
+        <dt>Signing wallet</dt>
+        <dd>
+          <code>{review.sender}</code>
+        </dd>
+        <dt>Flownix registry</dt>
+        <dd>
+          <code>{review.recipient}</code>
+        </dd>
+        <dt>Transferred value</dt>
+        <dd>0 BNB, plus the network fee</dd>
+        <dt>Research chain</dt>
+        <dd>{review.researchChainId}</dd>
+        <dt>Monitored wallet</dt>
+        <dd>
+          <code>{review.wallet}</code>
+        </dd>
+        <dt>Monitored token</dt>
+        <dd>
+          <code>{review.token}</code>
+        </dd>
+        <dt>Observation window</dt>
+        <dd>{review.windowHours} hours</dd>
+        <dt>Minimum transfer</dt>
+        <dd>{review.minimumRaw} atomic units</dd>
+      </dl>
+      <details>
+        <summary>Check the encoded registry arguments</summary>
+        <dl className="intel-kv">
+          <dt>Selector</dt>
+          <dd>
+            <code>{review.selector}</code>
+          </dd>
+          <dt>Reference</dt>
+          <dd>
+            <code>{review.reference}</code>
+          </dd>
+          <dt>Document commitment</dt>
+          <dd>
+            <code>{review.commitment}</code>
+          </dd>
+          <dt>Resulting mandate ID</dt>
+          <dd>
+            <code>{review.mandateId}</code>
+          </dd>
+        </dl>
+      </details>
+    </section>
   );
 }
 type Scope = { chainId: string; wallet: string; token: string };
@@ -135,6 +199,7 @@ function AgenticPilot({
     block?: number;
     hash: string;
     previewCommand: string;
+    mandateReview?: ScoutMandateReview | null;
   }>();
   const [envelope, setEnvelope] = useState<unknown>();
   const [result, setResult] = useState<{ id: string; hash: string }>();
@@ -187,6 +252,7 @@ function AgenticPilot({
           throw Error("REGISTRY_UNAVAILABLE");
         setPrepared({
           hash: draft.hash,
+          mandateReview: draft.mandateReview,
           previewCommand: `baw contract-call preview --binanceChainId 56 --from ${author} --to ${tx.to} --value 0 --inputData ${tx.data} --json`,
         });
       }
@@ -254,6 +320,9 @@ function AgenticPilot({
               : "Confirm Agent ID ownership and simulation in the Binance preview. "}
             The operation carries zero BNB value. Network gas applies.
           </p>
+          {prepared.mandateReview && (
+            <ScoutTransactionReview review={prepared.mandateReview} />
+          )}
           <pre>{prepared.previewCommand}</pre>
           <WalletPreviewPrompt command={prepared.previewCommand} />
           <details>

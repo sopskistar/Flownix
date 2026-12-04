@@ -12,7 +12,11 @@ import {
   findingData,
   mandateTransaction,
 } from "../src/intelligence-registry";
-import { runForensics, type ResearchTransfer } from "../src/forensics";
+import {
+  runForensics,
+  sharedReceiptEvidence,
+  type ResearchTransfer,
+} from "../src/forensics";
 import { EvmProvider } from "../src/evm";
 import { HttpClient } from "../src/providers";
 import { discoverPortfolio } from "../src/wallet-portfolio";
@@ -194,6 +198,34 @@ const scope = {
 };
 
 describe("Bounded forensic checks", () => {
+  it("links shared receipts to exact logs and requires the focal wallet in the transaction", () => {
+    const focal = transfer(1, bob, alice);
+    const other = { ...focal, logIndex: 2, to: carol };
+    const self = { ...focal, logIndex: 3, to: bob };
+    const zeroSource = address("0");
+    const mint = { ...focal, logIndex: 4, from: zeroSource };
+    const otherMint = { ...mint, logIndex: 5, to: carol };
+    const unrelated = transfer(6, bob, carol);
+    expect(
+      sharedReceiptEvidence(
+        [focal, other, self, mint, otherMint, unrelated],
+        alice,
+      ),
+    ).toEqual([
+      {
+        transaction: focal.transaction,
+        source: bob,
+        observedAt: focal.time,
+        observedRecipientCount: 2,
+        evidence: [
+          { transaction: focal.transaction, logIndex: 1 },
+          { transaction: focal.transaction, logIndex: 2 },
+        ],
+      },
+    ]);
+    expect(sharedReceiptEvidence([focal, unrelated], alice)).toEqual([]);
+  });
+
   it("shows circular and repeated evidence and leaves unsupported purchases unresolved", () => {
     const transfers = [
       transfer(1, alice, bob),

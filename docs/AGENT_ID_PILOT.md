@@ -73,3 +73,7 @@ The public Proof page has a **Prepare an independent review** form below the ori
 > If you choose to contribute, send me your public transaction hash and what was useful or confusing. Please keep passwords, recovery phrases, keys, pairing information and wallet sessions private.
 
 Binance documents a built-in Agentic Wallet with AI Pro enabled on the account. The candidate `/start` generates separate preview and authorization prompts for the exact unsigned operation. The same prompts are available on the candidate review form. Flownix's custom call in AI Pro still needs a successful in-product test. The CLI remains the demonstrated signing route for recruitment. [Official AI Pro setup](https://web3.binance.com/en/dev-docs/products/agentic-wallet/ai-pro) · [Exact owner pilot](AI_PRO_SCOUT_PILOT.md)
+
+## Short participant invitation
+
+> Could you try Flownix, my Binance Wallet Hackathon research project? Open https://flownix.xyz/start and explore a real case or choose a Scout scope. If you already have an Agent ID, you can prepare an exact research call after previewing the evidence. The Binance CLI route has worked on mainnet. AI Pro has passed an owner preview and still awaits a completed signing test. If the wallet confirms your transaction, return to the guide with the original publication and public transaction hash. Please share what worked or confused you. Keep passwords, pairing codes and wallet credentials private.

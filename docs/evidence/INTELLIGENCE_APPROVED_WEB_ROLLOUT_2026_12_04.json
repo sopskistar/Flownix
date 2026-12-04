@@ -1,0 +1,313 @@
+{
+  "production": {
+    "revision": "fb28333b5a7b643c19f8c8f5c17309a136e9ff1c",
+    "deployment": "dpl_AzMPXjSZiQoZsQNsS8xE3wyzK2aY",
+    "target": "production",
+    "alias": "https://flownix.xyz",
+    "checkedAt": "2026-12-04T07:39:41.861Z",
+    "results": [
+      {
+        "label": "desktop",
+        "width": 1440,
+        "height": 1000,
+        "start": 200,
+        "proof": "matched_indexed_commitment",
+        "owner": 307,
+        "ownerRedirect": "/login",
+        "previousReceiptReplay": "0xdc1f2e37e77a6cb5f253ad850ba7ae9c4d6aa5247d11644e7e3453f7ba335fd1"
+      },
+      {
+        "label": "mobile",
+        "width": 390,
+        "height": 844,
+        "start": 200,
+        "proof": "matched_indexed_commitment",
+        "owner": 307,
+        "ownerRedirect": "/login",
+        "previousReceiptReplay": null
+      }
+    ],
+    "retention": {
+      "checkedAt": "2026-12-04T07:54:12.031Z",
+      "id": "0xae27798dc9613829c3b28ad15642d79d1ba5d5ae8f970152f59746480f6f9661",
+      "previousRealSample": "2026-12-03T16:05:30.438Z",
+      "laterRealSample": "2026-12-04T04:05:27.641Z",
+      "coverage": "partial",
+      "laterMatchingCount": 0,
+      "verifiedWalletComparison": true,
+      "browserSavedMandate": true,
+      "deviceComparisonUsingTwoArchivedProductionSamples": true
+    }
+  },
+  "worker": {
+    "status": "trial_disarmed_before_activation",
+    "plannedWake": "2026-12-04T16:02:13.163Z",
+    "activationScheduled": "2026-12-04T15:43:00Z",
+    "restorationScheduled": "2026-12-04T16:34:00Z",
+    "backupRestorationScheduled": "2026-12-04T17:10:00Z",
+    "priorAllowance": 0,
+    "trialAllowance": 300,
+    "revision": "fb28333b5a7b643c19f8c8f5c17309a136e9ff1c",
+    "previousCycle": {
+      "start": "2026-12-04T04:02:13.163Z",
+      "end": "2026-12-04T04:25:59.840Z",
+      "measured": {
+        "totals": [
+          {
+            "chain_id": "1",
+            "status": "completed",
+            "jobs": 9,
+            "distinct_tokens": 9,
+            "summed_seconds": "76.8",
+            "estimated_chain_rpc_calls": 85,
+            "estimated_alchemy_units": 1898
+          },
+          {
+            "chain_id": "146",
+            "status": "completed",
+            "jobs": 4,
+            "distinct_tokens": 4,
+            "summed_seconds": "99.7",
+            "estimated_chain_rpc_calls": 37,
+            "estimated_alchemy_units": 0
+          },
+          {
+            "chain_id": "42161",
+            "status": "completed",
+            "jobs": 2,
+            "distinct_tokens": 2,
+            "summed_seconds": "16.2",
+            "estimated_chain_rpc_calls": 18,
+            "estimated_alchemy_units": 404
+          },
+          {
+            "chain_id": "4663",
+            "status": "completed",
+            "jobs": 5,
+            "distinct_tokens": 5,
+            "summed_seconds": "120.4",
+            "estimated_chain_rpc_calls": 45,
+            "estimated_alchemy_units": 0
+          },
+          {
+            "chain_id": "56",
+            "status": "completed",
+            "jobs": 10,
+            "distinct_tokens": 10,
+            "summed_seconds": "73.9",
+            "estimated_chain_rpc_calls": 83,
+            "estimated_alchemy_units": 1880
+          },
+          {
+            "chain_id": "8453",
+            "status": "completed",
+            "jobs": 10,
+            "distinct_tokens": 10,
+            "summed_seconds": "81.8",
+            "estimated_chain_rpc_calls": 91,
+            "estimated_alchemy_units": 2040
+          },
+          {
+            "chain_id": "CT_501",
+            "status": "completed",
+            "jobs": 9,
+            "distinct_tokens": 9,
+            "summed_seconds": "909.0",
+            "estimated_chain_rpc_calls": 463,
+            "estimated_alchemy_units": 12310
+          },
+          {
+            "chain_id": "CT_501",
+            "status": "retry",
+            "jobs": 1,
+            "distinct_tokens": 1,
+            "summed_seconds": "32.0",
+            "estimated_chain_rpc_calls": 17,
+            "estimated_alchemy_units": 440
+          }
+        ],
+        "coverage": {
+          "current": 287,
+          "checkpointed": 164,
+          "scopes_due": 277,
+          "checkpoint_average_lag_hours": "101.45",
+          "checkpoint_maximum_lag_hours": "265.84"
+        },
+        "canon": {
+          "transfers": 3,
+          "distinct_tokens": 1
+        },
+        "swaps": {
+          "indexed_swaps": 0,
+          "distinct_tokens": 0
+        },
+        "samples": {
+          "refreshed_mandates": 1,
+          "latest_at": "2026-12-04T04:05:27.641Z"
+        }
+      },
+      "completeBoundedWindows": {
+        "complete_window_contracts": 10,
+        "complete_windows": 10,
+        "observed_ordinary_transfers": 3,
+        "swaps_contracts": 0
+      },
+      "scoutSampleAt": "2026-12-04T04:05:27.641Z",
+      "priorityWindows": [
+        {
+          "symbol": "PIEVERSE",
+          "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+          "from_block": "137313514",
+          "to_block": "137313523",
+          "start_time": "2026-12-04T04:02:08.000Z",
+          "end_time": "2026-12-04T04:02:12.000Z",
+          "available_at": "2026-12-04T04:02:28.243Z",
+          "complete": true,
+          "count": 0
+        }
+      ]
+    },
+    "rollingCoverage": {
+      "asOf": "2026-12-04T07:55:02.750Z",
+      "coverage": {
+        "current_bsc": 287,
+        "configured": 287,
+        "with_complete_bounded_window_24h": 19,
+        "without_complete_bounded_window_24h": 268,
+        "full_24h_with_5min_lag": 0,
+        "recorded_partial_rows_24h": 0,
+        "latest_job_retry_or_failed": 0,
+        "due": 277,
+        "contracts_with_canonical_transfers_24h": 2,
+        "canonical_transfers_24h": 9,
+        "intensive": 0
+      },
+      "swaps": {
+        "swaps_7d": 0,
+        "swap_contracts_7d": 0
+      },
+      "targets": [
+        {
+          "symbol": "EVAA",
+          "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+          "worker_status": "done",
+          "run_after": "2026-11-21T16:44:37.979Z",
+          "source_time": null,
+          "latest_bounded_window": "2026-11-21T15:44:31.979Z"
+        },
+        {
+          "symbol": "O",
+          "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+          "worker_status": "done",
+          "run_after": "2026-12-04T10:14:10.922Z",
+          "source_time": "2026-12-04T04:13:53.000Z",
+          "latest_bounded_window": "2026-12-04T04:14:09.928Z"
+        },
+        {
+          "symbol": "PIEVERSE",
+          "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+          "worker_status": "done",
+          "run_after": "2026-12-04T10:02:29.279Z",
+          "source_time": "2026-12-04T04:02:12.000Z",
+          "latest_bounded_window": "2026-12-04T04:02:28.243Z"
+        }
+      ]
+    },
+    "resumedCheck": {
+      "checkedAt": "2026-12-04T12:13:49.331Z",
+      "liveRevision": "130afa172fb2f5c31d18e6ac49724035d435295a",
+      "liveDeployId": "dep-dc8p07tg1s2s73algo5g",
+      "allowanceConfigured": null,
+      "effectiveAllowance": 0,
+      "duty": {
+        "phase": "idle",
+        "next_at": "2026-12-04T16:02:13.163Z",
+        "finished": "2026-12-04T04:25:59.840253+00:00",
+        "exit_code": "0"
+      },
+      "latestScoutSample": "2026-12-04T04:05:27.641Z",
+      "localTrialTimersActive": 0,
+      "reason": "local user manager had Linger=no and cannot survive a WSL shutdown"
+    },
+    "rollingCoverageRecheck": {
+      "asOf": "2026-12-04T12:08:59.444Z",
+      "coverage": {
+        "current_bsc": 287,
+        "configured": 287,
+        "with_complete_bounded_window_24h": 19,
+        "without_complete_bounded_window_24h": 268,
+        "full_24h_with_5min_lag": 0,
+        "recorded_partial_rows_24h": 0,
+        "latest_job_retry_or_failed": 0,
+        "due": 287,
+        "contracts_with_canonical_transfers_24h": 2,
+        "canonical_transfers_24h": 9,
+        "intensive": 0
+      },
+      "swaps": {
+        "swaps_7d": 0,
+        "swap_contracts_7d": 0
+      },
+      "targets": [
+        {
+          "symbol": "EVAA",
+          "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+          "worker_status": "done",
+          "run_after": "2026-11-21T16:44:37.979Z",
+          "source_time": null,
+          "latest_bounded_window": "2026-11-21T15:44:31.979Z"
+        },
+        {
+          "symbol": "O",
+          "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+          "worker_status": "done",
+          "run_after": "2026-12-04T10:14:10.922Z",
+          "source_time": "2026-12-04T04:13:53.000Z",
+          "latest_bounded_window": "2026-12-04T04:14:09.928Z"
+        },
+        {
+          "symbol": "PIEVERSE",
+          "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+          "worker_status": "done",
+          "run_after": "2026-12-04T10:02:29.279Z",
+          "source_time": "2026-12-04T04:02:12.000Z",
+          "latest_bounded_window": "2026-12-04T04:02:28.243Z"
+        }
+      ]
+    },
+    "officialRegistryRecheck": {
+      "checkedAt": "2026-12-04T12:12:11.446Z",
+      "source": "Binance public Alpha registry",
+      "sha256": "57cb565d46e3bf6fa7823e83a3203aa38c94e290c9d8c394a82f645d2a8f7e97",
+      "current": 288,
+      "offline": 215,
+      "unknown": 0,
+      "changes": [
+        {
+          "symbol": "NES",
+          "alphaId": "ALPHA_1156",
+          "contract": "0x097acf27503753e77bca940277806156c5925b81",
+          "before": "offline",
+          "after": "current"
+        }
+      ]
+    }
+  },
+  "candidateFollowUpVerification": {
+    "genuine": {
+      "caseId": "0x353b2d39fce85786dd347711b11f9119890ec016fb85485bd60dd1a19b396e1f",
+      "status": "insufficient_data",
+      "frozenCutoff": "2026-12-01T02:26:40.138Z",
+      "followThrough": "2026-12-02T02:26:40.138Z",
+      "coverage": "partial"
+    },
+    "syntheticLocalOnly": {
+      "status": "observed_in_partial_coverage",
+      "exactLogs": [
+        701,
+        702
+      ],
+      "publishedCaseUnchanged": true
+    }
+  }
+}

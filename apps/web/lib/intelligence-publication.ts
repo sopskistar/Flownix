@@ -50,6 +50,43 @@ export const publicationInput = z.discriminatedUnion("type", [
     .strict(),
 ]);
 type Publication = z.infer<typeof publicationInput>;
+export type ScoutMandateReview = {
+  sender: string;
+  recipient: string;
+  researchChainId: string;
+  token: string;
+  wallet: string;
+  windowHours: number;
+  minimumRaw: string;
+  selector: string;
+  reference: string;
+  commitment: string;
+  mandateId: string;
+};
+
+function scoutMandateReview(
+  input: Publication,
+  prepared: { hash: string; id: string; data: string },
+  registry: string,
+): ScoutMandateReview | null {
+  if (input.type !== "mandate" || input.action !== "mandate_create")
+    return null;
+  const { author, chainId, token, wallet, windowHours, minimumRaw } =
+    input.document;
+  return {
+    sender: author,
+    recipient: registry,
+    researchChainId: chainId,
+    token,
+    wallet,
+    windowHours,
+    minimumRaw,
+    selector: prepared.data.slice(0, 10),
+    reference: input.reference,
+    commitment: prepared.hash,
+    mandateId: prepared.id,
+  };
+}
 
 export function configuredRegistry() {
   const parsed = evidenceAddress.safeParse(
@@ -155,15 +192,19 @@ export async function publicationPreview(input: Publication) {
   const prepared = await prepare(input);
   if (!prepared) return null;
   const { hash, registry, id, data, preview } = prepared;
+  const transaction =
+    verifiedRegistryConfiguration() && registry
+      ? { chainId: 56, to: registry, value: "0x0", data }
+      : null;
   return {
     hash,
     id,
     agentId: officialAgentId,
     preview,
-    transaction:
-      verifiedRegistryConfiguration() && registry
-        ? { chainId: 56, to: registry, value: "0x0", data }
-        : null,
+    transaction,
+    mandateReview: transaction
+      ? scoutMandateReview(input, prepared, transaction.to)
+      : null,
     authorization: "external_explicit_confirmation_required",
   };
 }
@@ -221,6 +262,7 @@ async function preparePilotWithPolicy(input: Publication) {
     block,
     registry: configuration.registry,
     action: prepared.expectation.action,
+    mandateReview: scoutMandateReview(input, prepared, configuration.registry),
     previewCommand: `baw contract-call preview --binanceChainId 56 --from ${author} --to ${configuration.registry} --value 0 --inputData ${prepared.data} --json`,
   };
 }
