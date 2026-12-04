@@ -8,7 +8,7 @@ jobs:
         image: postgres:17-alpine
         env: { POSTGRES_USER: flownix, POSTGRES_PASSWORD: flownix, POSTGRES_DB: flownix }
         ports: ["5432:5432"]
-        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+        options: --health-cmd "pg_isready -U flownix -d flownix" --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://flownix:flownix@127.0.0.1:5432/flownix
       ACCESS_MODE: local
@@ -50,6 +50,14 @@ jobs:
             -c "DELETE FROM worker_provider_state WHERE provider='telegram' AND reason='CI_TEST'"
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: Retain failed Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure-${{ github.sha }}
+          path: test-results/
+          retention-days: 3
+          if-no-files-found: ignore
       - name: Retain synthetic integration screenshots for visual acceptance
         uses: actions/upload-artifact@v7
         with:

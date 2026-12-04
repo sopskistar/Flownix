@@ -134,7 +134,23 @@ test("the public beginner guide keeps receipt recovery separate from wallet auth
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/start");
+  let releaseScripts!: () => void;
+  const scriptsReady = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route("**/_next/**/*.js*", async (route) => {
+    await scriptsReady;
+    await route.continue();
+  });
+  const loadDraft = page.getByRole("button", {
+    name: "Load draft from this device",
+  });
+  try {
+    await page.goto("/start", { waitUntil: "commit" });
+    await expect(loadDraft).toBeDisabled({ timeout: 5000 });
+  } finally {
+    releaseScripts();
+  }
   await expect(
     page.getByRole("heading", { name: "Start researching with Scout" }),
   ).toBeVisible();
@@ -142,13 +158,24 @@ test("the public beginner guide keeps receipt recovery separate from wallet auth
     .getByRole("link", { name: "I already have a transaction hash" })
     .click();
   await expect(page).toHaveURL(/#recover-receipt$/);
-  await page
-    .getByRole("button", { name: "Load draft from this device" })
-    .click();
+  await loadDraft.click();
   const recovery = page.getByRole("region", {
     name: "Recover a signed Scout draft",
   });
   await expect(recovery.getByRole("alert")).toContainText("No draft is saved");
+  const savedDraft = JSON.stringify({
+    type: "mandate",
+    action: "mandate_create",
+  });
+  await page.evaluate(
+    (draft) => localStorage.setItem("flownix.scout.pending-draft.v1", draft),
+    savedDraft,
+  );
+  await loadDraft.click();
+  await expect(recovery.getByLabel("Saved publication JSON")).toHaveValue(
+    savedDraft,
+  );
+  await expect(recovery.getByRole("alert")).toHaveCount(0);
   await page.getByLabel("Saved publication JSON").fill("invalid JSON");
   await page.getByLabel("Public transaction hash").fill("0x" + "1".repeat(64));
   await page

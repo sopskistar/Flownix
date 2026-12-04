@@ -593,10 +593,12 @@ function AgenticPilot({
 }
 
 export function RecoverScoutReceipt() {
+  const [hydrated, setHydrated] = useState(false);
   const [publication, setPublication] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<string | null>(null);
+  useEffect(() => setHydrated(true), []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -622,10 +624,15 @@ export function RecoverScoutReceipt() {
     }
   }
   return (
-    <form className="intel-form" onSubmit={submit}>
+    <form
+      className="intel-form"
+      onSubmit={submit}
+      aria-busy={!hydrated || busy}
+    >
       <button
         type="button"
         className="button"
+        disabled={!hydrated || busy}
         onClick={() => {
           setError("");
           try {
@@ -648,6 +655,7 @@ export function RecoverScoutReceipt() {
         Saved publication JSON
         <textarea
           className="intel-json"
+          disabled={!hydrated || busy}
           required
           maxLength={19000}
           value={publication}
@@ -659,9 +667,14 @@ export function RecoverScoutReceipt() {
       )}
       <label>
         Public transaction hash
-        <input name="transaction" required pattern="0x[a-fA-F0-9]{64}" />
+        <input
+          name="transaction"
+          required
+          pattern="0x[a-fA-F0-9]{64}"
+          disabled={!hydrated || busy}
+        />
       </label>
-      <button className="button primary" disabled={busy}>
+      <button className="button primary" disabled={!hydrated || busy}>
         {busy ? "Checking receipt…" : "Verify receipt and open Scout"}
       </button>
       {error && (
