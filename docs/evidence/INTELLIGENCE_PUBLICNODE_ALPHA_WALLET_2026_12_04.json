@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-04T16:00:49.235Z",
+  "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+  "catalog": 288,
+  "method": "PublicNode server-side fixed-block Multicall and three independent balanceOf reads",
+  "block": {
+    "number": 137407361,
+    "hash": "0x63a4a9445564d2271aaedc3cc0be62eee8f19fa255b8a2aa9a11c26427efc43d",
+    "time": "2026-12-04T16:00:34.000Z"
+  },
+  "elapsedMs": 5246,
+  "positiveBalances": 164,
+  "zeroBalances": 124,
+  "failedBalances": 0,
+  "peerChecks": [
+    {
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "raw": "10684856000000000000000000",
+      "match": true
+    },
+    {
+      "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "raw": "613119000000000000000000",
+      "match": true
+    },
+    {
+      "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "raw": "7902075702000000000000000",
+      "match": true
+    }
+  ],
+  "comparison": {
+    "earlierBlock": {
+      "number": 137085057,
+      "hash": "0x946c9061b98090139d0ae3eeed3d4d54ee389c2519b6fe8bcfeac57f2c3d0fa9",
+      "time": "2026-12-02T23:21:22.000Z"
+    },
+    "selectedVerifiedMatches": [
+      {
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "symbol": "PIEVERSE",
+        "raw": "10684856000000000000000000",
+        "unchangedAtBothPinnedBlocks": true
+      },
+      {
+        "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+        "symbol": "EVAA",
+        "raw": "613119000000000000000000",
+        "unchangedAtBothPinnedBlocks": true
+      },
+      {
+        "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+        "symbol": "O",
+        "raw": "7902075702000000000000000",
+        "unchangedAtBothPinnedBlocks": true
+      }
+    ],
+    "continuousBetweenBlocksVerified": false
+  },
+  "permissionReview": {
+    "source": "https://www.publicnode.com/terms",
+    "ownApplicationDisplayPermitted": true,
+    "standaloneResaleRequiresWrittenConsent": true,
+    "publishedClientAllowance": false
+  },
+  "hostedFeatureEnabled": false
+}
