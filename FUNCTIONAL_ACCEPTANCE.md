@@ -112,3 +112,63 @@ dated December 5 rollup reports 82 of 288 with completed bounded windows and 0
 with full 24-hour coverage. Price observations use the existing market snapshot
 pipeline with public distribution off by default. Live streaming, public
 derivatives and a verified outcome study remain pending.
+
+## Thirty-requirement completion audit
+
+| # | Requirement | Verified state or next gate |
+| --- | --- | --- |
+| 1 | Preserve repo history and release identity | Exact approved web and worker revisions recovered. Candidate changes use the existing branch. |
+| 2 | Production rollback | Owner-only rollback Vercel deployment recorded in the resume checkpoint. |
+| 3 | Owner mobile request | Live canonical PIEVERSE request returns; unrelated wallet returns 404. |
+| 4 | Independent fee review | Two RPCs verify ownership, registry and simulation. Desktop retest returned estimated. Fee quote expires. |
+| 5 | Exact transaction preview | Chain 56, zero value and canonical calldata match. Owner on-device preview is pending. |
+| 6 | Explicit authorization | App prepares requests. The wallet owner confirms the exact successful preview separately. |
+| 7 | Receipt recovery | Public hash recovery and existing signed Scout replay verified. New owner pilot hash pending. |
+| 8 | Phone-first onboarding | Candidate includes a wallet-bound prompt and guided recovery. Public mode awaits separate approval. |
+| 9 | Participation integrity | One indexed distinct canonical author across three transactions. |
+| 10 | Recruitment and independent review | Invitation drafts, troubleshooting and independent research review link prepared. |
+| 11 | Wallet data rights and balanced quotas | PublicNode first-party application terms verified. Durable quota lanes remain required. |
+| 12 | Hosted Wallet Detective isolation | QA uses a blank Neon database and an unprivileged role with zero production table access. Hosted checks tracked separately. |
+| 13 | Fixed-block holdings and comparisons | Local pinned evidence and equivalent-snapshot comparisons verified. Public arbitrary lookup remains gated. |
+| 14 | Exact Alpha market identity | PIEVERSE BSC contract maps to Binance Alpha ID ALPHA_469 and its active USDT pair. |
+| 15 | Shared cached prices | Candidate ticker reads stored source observations with a one-minute shared cache. Public quote gate remains off. |
+| 16 | Historical chart | Candidate review uses actual observation timestamps, quote units and keyboard selection against genuine fixture evidence. |
+| 17 | Responsive research | Desktop table and stacked phone rows preserve contract details, collection, transfers, swaps and conditional market cells. |
+| 18 | Market cap, FDV and volume expansion | Quote volume present where available. Cap/FDV and comparable completed-volume baselines remain pending for the public grid. |
+| 19 | Futures positioning | Existing research paths remain. Broader verified instrument matching and public display rights remain pending. |
+| 20 | BSC collection coverage | Observed 82 completed bounded windows of 288 current contracts; full 24-hour coverage is unverified. |
+| 21 | Sustainable multichain collection | The one-cycle trial measured 73 distinct BSC windows and three Solana scans. The next normal cycle is the reversion check. |
+| 22 | Verified swaps | The one-shot O/USDT worker is live and idle before the authorized wake. Actual canonical outcome is pending. |
+| 23 | Accumulation Watchlist | Existing persistent evidence remains. Full volume, ownership and downstream transfer attribution requires supporting observations. |
+| 24 | Runner Lab | Existing research remains available. The Terminal Nox-style combined prospective profile remains partial. |
+| 25 | Forensics | Public research distinguishes transfers from purchases and uncertain attribution from proof. |
+| 26 | Scout | Public deterministic research and signed draft recovery remain. Genuine AI Pro completion is pending. |
+| 27 | Sentinel and Proof | Existing Agent ID attribution, published evidence and commitment verification remain live. |
+| 28 | Performance Lab | Existing prospective evaluation remains. Comprehensive fresh benchmark outcomes are pending. |
+| 29 | Alerts, Journal and Data Health | Existing capabilities and evidence controls remain. Telegram is disabled and the audited collection gaps are disclosed. |
+| 30 | Submission and demo readiness | Storyboard and candidate evidence prepared. Final demo and organizer-confirmed participation threshold are pending. |
+
+### December 5 afternoon verification
+
+The normal Render cycle finished at 16:26 UTC using the default foreground
+allocation. It completed ten BSC scopes using an estimated 77 RPC calls,
+indexed eight transfers across one token, and refreshed one Scout mandate.
+The O/USDT reservation expired without a claim, swap window or verified
+receipt. The authorized attempt was tied to an eligible recent token scan.
+A separate approval would be required for a new attempt.
+[Production cycle](docs/evidence/INTELLIGENCE_NORMAL_DUTY_SWAP_EXPIRY_2026_12_05.json)
+
+The terminal candidate passed Chromium checks at 1440, 1280, 768 and 390
+pixels for search, sorting, evidence details and keyboard chart navigation.
+A shared server cache served two genuine Alpha observations and Chromium
+rendered the subsequent price change. Public prices remain gated while
+redistribution rights and production freshness are verified. Production
+inventory included 226 active Alpha pairs, 223 with a recent quote and no
+recent derivatives observations for the single verified futures association.
+[Market verification](docs/evidence/INTELLIGENCE_MARKET_TERMINAL_QA_2026_12_05.json)
+
+In the protected Wallet Detective preview, concurrent lookups returned one
+complete response and one pending response. The cache returned the identical
+snapshot. A forged forwarding header hit the same client quota and a
+different origin was rejected. Global quota, independent balances and hosted
+browser checks are tracked separately. The public feature remains disabled.

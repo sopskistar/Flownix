@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-05T11:47:12.583Z",
+  "origin": "https://flownix-ak3ye1c5x-sopskistars-projects.vercel.app",
+  "crossOrigin": 403,
+  "deduplicated": [
+    200,
+    202
+  ],
+  "exactCache": true,
+  "realHoldings": 165,
+  "block": {
+    "number": 137565422,
+    "hash": "0xff2403b4527b372561791af0560a36818a33fa3aa9ac18f03483705df793be5a",
+    "time": "2026-12-05T11:46:34.000Z"
+  },
+  "alphaCoverage": {
+    "scopeHash": "c71a802b72cffdcec81b1ec11b9d8ed674fb06a54607fa643f4468fc6b12986c",
+    "catalogSize": 288,
+    "catalogObservedAt": "2026-12-05T11:30:42.750Z",
+    "attempted": 288,
+    "verified": 288,
+    "unavailable": 0
+  },
+  "spoof429": true,
+  "durableClientQuota": {
+    "clients": 1,
+    "peak": 3
+  }
+}

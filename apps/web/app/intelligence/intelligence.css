@@ -970,3 +970,126 @@
 .intel-alpha-table th button:active {
   color: var(--accent);
 }
+
+.intel-alpha-mobile-sort,
+.intel-alpha-cell-label {
+  display: none;
+}
+@media (max-width: 48rem) {
+  .intel-alpha-mobile-sort {
+    display: grid;
+    gap: var(--space-1);
+    margin-block: var(--space-3);
+    color: var(--muted);
+  }
+  .intel-alpha-mobile-sort select {
+    min-height: var(--control-height);
+  }
+  .intel-alpha-scroll {
+    overflow: visible;
+  }
+  .intel-alpha-table,
+  .intel-alpha-table tbody {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+  }
+  .intel-alpha-table caption {
+    display: block;
+  }
+  .intel-alpha-table thead {
+    display: none;
+  }
+  .intel-alpha-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-block-start: 1px solid var(--line);
+  }
+  .intel-alpha-table tbody th:first-child {
+    grid-column: 1 / -1;
+    position: static;
+    min-width: 0;
+    height: auto;
+    border: 0;
+  }
+  .intel-alpha-table tbody td {
+    display: block;
+    min-width: 0;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+  .intel-alpha-table tbody td[data-column="Market"] {
+    grid-column: 1 / -1;
+  }
+  .intel-alpha-cell-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--space-1);
+  }
+}
+
+.intel-market-ticker {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+.intel-market-ticker ul {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.intel-market-ticker li {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 10rem;
+  font-variant-numeric: tabular-nums;
+}
+.intel-market-ticker :is(small, time) {
+  color: var(--muted);
+}
+.intel-market-ticker [data-movement="up"] {
+  animation: intel-quote-up 800ms ease-out;
+}
+.intel-market-ticker [data-movement="down"] {
+  animation: intel-quote-down 800ms ease-out;
+}
+@keyframes intel-quote-up {
+  from {
+    color: var(--positive);
+  }
+  to {
+    color: var(--text);
+  }
+}
+@keyframes intel-quote-down {
+  from {
+    color: var(--negative);
+  }
+  to {
+    color: var(--text);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intel-market-ticker [data-movement] {
+    animation: none;
+  }
+}
+.intel-market-history svg {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  color: var(--accent);
+}
+.intel-market-history input {
+  width: 100%;
+}
+.intel-market-history time {
+  display: block;
+}
+.intel-alpha-table td[data-column="Market"] {
+  max-width: 24rem;
+  white-space: normal;
+}

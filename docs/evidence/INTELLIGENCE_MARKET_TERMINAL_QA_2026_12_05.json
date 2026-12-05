@@ -1,0 +1,70 @@
+{
+  "browser": {
+    "checkedAt": "2026-12-05T16:54:47.611Z",
+    "rows": [
+      {
+        "width": 1440,
+        "search": true,
+        "evidence": true,
+        "sort": true,
+        "genuinePrice": true,
+        "chartKeyboard": true,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1280,
+        "search": true,
+        "evidence": true,
+        "sort": true,
+        "genuinePrice": true,
+        "chartKeyboard": true,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "search": true,
+        "evidence": true,
+        "sort": true,
+        "genuinePrice": true,
+        "chartKeyboard": true,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "search": true,
+        "evidence": true,
+        "sort": true,
+        "genuinePrice": true,
+        "chartKeyboard": true,
+        "horizontalOverflow": false
+      }
+    ],
+    "phoneOnboarding": true,
+    "signed": false
+  },
+  "refresh": {
+    "genuineSource": true,
+    "sharedCache": true,
+    "priorTime": "2026-12-05T11:27:03.415Z",
+    "newTime": "2026-12-05T11:34:30.046Z",
+    "priceChanged": true,
+    "domRefreshed": true
+  },
+  "productionDataInventory": {
+    "at": "2026-12-05T13:31:17.956Z",
+    "spot": {
+      "active_pairs": 226,
+      "recent_quotes": 223
+    },
+    "derivatives": {
+      "verified_pairs": 1,
+      "recent_observations": 0
+    },
+    "holders": [
+      {
+        "coverage": "observed_sample",
+        "contracts": 197
+      }
+    ]
+  }
+}

@@ -286,3 +286,28 @@ zero production application table access. Preview migrations and the genuine
 288-contract registry seed are in place. Only the intended Git branch's
 Preview environment is connected. Hosted testing is in progress.
 [Current handoff](docs/RESUME_CHECKPOINT.md)
+
+### December 5 afternoon verification
+
+The normal Render cycle finished at 16:26 UTC using the default foreground
+allocation. It completed ten BSC scopes using an estimated 77 RPC calls,
+indexed eight transfers across one token, and refreshed one Scout mandate.
+The O/USDT reservation expired without a claim, swap window or verified
+receipt. The authorized attempt was tied to an eligible recent token scan.
+A separate approval would be required for a new attempt.
+[Production cycle](docs/evidence/INTELLIGENCE_NORMAL_DUTY_SWAP_EXPIRY_2026_12_05.json)
+
+The terminal candidate passed Chromium checks at 1440, 1280, 768 and 390
+pixels for search, sorting, evidence details and keyboard chart navigation.
+A shared server cache served two genuine Alpha observations and Chromium
+rendered the subsequent price change. Public prices remain gated while
+redistribution rights and production freshness are verified. Production
+inventory included 226 active Alpha pairs, 223 with a recent quote and no
+recent derivatives observations for the single verified futures association.
+[Market verification](docs/evidence/INTELLIGENCE_MARKET_TERMINAL_QA_2026_12_05.json)
+
+In the protected Wallet Detective preview, concurrent lookups returned one
+complete response and one pending response. The cache returned the identical
+snapshot. A forged forwarding header hit the same client quota and a
+different origin was rejected. Global quota, independent balances and hosted
+browser checks are tracked separately. The public feature remains disabled.

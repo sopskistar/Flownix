@@ -1,0 +1,115 @@
+{
+  "cycle": {
+    "state": "finished",
+    "wake": "2026-12-05T16:02:14.060Z",
+    "expiry": "2026-12-05T16:30:00Z",
+    "duty": {
+      "phase": "idle",
+      "next_at": "2026-12-06T04:02:14.826Z",
+      "finished": "2026-12-05T16:26:00.166499+00:00",
+      "exit_code": "0"
+    },
+    "claim": null,
+    "job": {
+      "run_after": "2026-12-04T10:14:10.922Z",
+      "status": "done"
+    },
+    "scans": [
+      {
+        "chain_id": "1",
+        "status": "completed",
+        "jobs": 9,
+        "distinct_tokens": 9,
+        "estimated_rpc_calls": 80
+      },
+      {
+        "chain_id": "146",
+        "status": "completed",
+        "jobs": 4,
+        "distinct_tokens": 4,
+        "estimated_rpc_calls": 37
+      },
+      {
+        "chain_id": "42161",
+        "status": "completed",
+        "jobs": 2,
+        "distinct_tokens": 2,
+        "estimated_rpc_calls": 16
+      },
+      {
+        "chain_id": "4663",
+        "status": "completed",
+        "jobs": 5,
+        "distinct_tokens": 5,
+        "estimated_rpc_calls": 43
+      },
+      {
+        "chain_id": "56",
+        "status": "completed",
+        "jobs": 10,
+        "distinct_tokens": 10,
+        "estimated_rpc_calls": 77
+      },
+      {
+        "chain_id": "8453",
+        "status": "completed",
+        "jobs": 9,
+        "distinct_tokens": 9,
+        "estimated_rpc_calls": 79
+      },
+      {
+        "chain_id": "CT_501",
+        "status": "completed",
+        "jobs": 9,
+        "distinct_tokens": 9,
+        "estimated_rpc_calls": 459
+      },
+      {
+        "chain_id": "CT_501",
+        "status": "retry",
+        "jobs": 1,
+        "distinct_tokens": 1,
+        "estimated_rpc_calls": 36
+      }
+    ],
+    "freshness": {
+      "contracts": 288,
+      "updated_checkpoints": 10,
+      "latest_checkpoint": "2026-12-05T16:24:35.000Z",
+      "avg_lag_hours": "91.35"
+    },
+    "scout": {
+      "refreshed": 1,
+      "latest_at": "2026-12-05T16:05:14.768Z"
+    },
+    "transfers": {
+      "transfers": 8,
+      "contracts": 1
+    },
+    "windows": [],
+    "swaps": []
+  },
+  "deployment": {
+    "at": "2026-12-05T16:51:32.978Z",
+    "duty": {
+      "phase": "idle",
+      "nextAt": "2026-12-06T04:02:14.826Z",
+      "lastFinishedAt": "2026-12-05T16:26:00.166499+00:00",
+      "lastExitCode": 0
+    },
+    "live": {
+      "id": "dep-dc9t54t9el5s73fhfsv0",
+      "status": "live",
+      "commit": "e8284c5f0f2bb134663a12fd1f73041675d2652c",
+      "createdAt": "2026-12-05T09:00:03.215369Z",
+      "finishedAt": "2026-12-05T09:00:47.933411Z"
+    },
+    "reservation": null,
+    "settings": {
+      "WORKER_BSC_SWAP_SAMPLE_CONTRACT": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "WORKER_BSC_SWAP_SAMPLE_POOL": "0x1a9b68ca1dcacb106c4b853e2d9c915f0cfe2e56",
+      "WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC": "2026-12-05T16:30:00Z"
+    },
+    "foreground": null
+  }
+}

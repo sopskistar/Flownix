@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AlphaMarketTicker } from "../../../components/alpha-market-ticker";
+import { alphaMarketTicker } from "../../../lib/alpha-market-ticker";
 import { AlphaResearchTable } from "../../../components/alpha-research-table";
 import { alphaResearchLedger } from "../../../lib/alpha-research-ledger";
 import audit from "../../../../../docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json";
@@ -25,9 +27,10 @@ export default async function PublicAlpha({
       : 0;
   const search = typeof input.q === "string" ? input.q.trim().slice(0, 80) : "";
   const offline = input.offline === "1";
-  const data = await alphaResearchLedger(chain, search, offline, page).catch(
-    () => null,
-  );
+  const [data, ticker] = await Promise.all([
+    alphaResearchLedger(chain, search, offline, page).catch(() => null),
+    alphaMarketTicker(chain).catch(() => []),
+  ]);
   const href = (nextPage: number, nextChain = chain) => {
     const params = new URLSearchParams({
       chain: nextChain,
@@ -63,6 +66,15 @@ export default async function PublicAlpha({
           <Link href="/intelligence/cases">Published investigations</Link>
         </div>
       </header>
+
+      {data?.quotes && (
+        <AlphaMarketTicker
+          key={chain}
+          chain={chain}
+          initial={ticker}
+          asOf={Date.now()}
+        />
+      )}
 
       {chain === "56" && (
         <section
