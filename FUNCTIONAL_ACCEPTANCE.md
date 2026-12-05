@@ -197,3 +197,11 @@ verified swap count remained zero. PIEVERSE and EVAA had completed bounded
 collection through 16:02:16 and 04:21:45 UTC respectively. The index showed
 one unique provisional participant across three canonical transactions.
 [Coverage and participation](docs/evidence/INTELLIGENCE_CURRENT_PRODUCTION_COVERAGE_2026_12_05.json)
+
+
+Production terminal smoke verified responsive evidence at all four widths,
+the existing owner-only mobile handoff and public Proof. GitHub Playwright
+reported 17 passing tests for the production code. The next worker candidate
+addresses selection of an eligible sample on the authorized wake. A production
+swap remains an open acceptance requirement.
+[Production web evidence](docs/evidence/INTELLIGENCE_TERMINAL_WEB_RELEASE_2026_12_05.json)

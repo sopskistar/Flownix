@@ -336,3 +336,12 @@ verified swap count remained zero. PIEVERSE and EVAA had completed bounded
 collection through 16:02:16 and 04:21:45 UTC respectively. The index showed
 one unique provisional participant across three canonical transactions.
 [Coverage and participation](docs/evidence/INTELLIGENCE_CURRENT_PRODUCTION_COVERAGE_2026_12_05.json)
+
+
+The production audit confirmed that the O token received zero of the ten
+BSC turns during the approved window. The replacement worker candidate
+prioritizes the due sample on a normal BSC turn only for the exact wake
+allocated by the duty supervisor. The expired or consumed state restores
+the ordinary schedule. Production worker deployment and settings remain
+unchanged pending separate authorization.
+[Candidate scope](docs/ARCHITECTURE.md#replacement-bounded-swap-sample-candidate)

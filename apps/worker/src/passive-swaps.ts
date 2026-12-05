@@ -41,7 +41,7 @@ export function boundedSwapSample(
     ReturnType<typeof config>,
     "PASSIVE_SWAPS_ENABLED" | "WORKER_EXECUTION_MODE" | "WORKER_RUN_SECONDS"
   >,
-  env = process.env,
+  env: Readonly<Record<string, string | undefined>> = process.env,
   now = Date.now(),
 ): BoundedSwapSample | null {
   const contract = env.WORKER_BSC_SWAP_SAMPLE_CONTRACT?.toLowerCase();
