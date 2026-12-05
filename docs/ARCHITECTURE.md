@@ -93,3 +93,15 @@ The default-off worker path accepts one explicitly scoped BSC token and Pancake 
 In the disposable database, a ten-block O/USDT window contained three swap events. The new collector persisted one O-side sell with no wallet attribution. An independent RPC matched the pool registry, receipt, header and classification for that exact log. A wider 60-block attempt returned RPC -32602, which is another reason to keep the proposed production pool probe within existing ten-block windows. [Persisted sample evidence](evidence/INTELLIGENCE_BSC_SWAP_PERSISTENCE_2026_12_04.json) · [Canonical receipt](https://bscscan.com/tx/0x08ad907cc10ea2dea553151d676f287887e029ac775f5cf717302a845c1224ac)
 
 The authorized one-cycle Render deployment is a separate revision. It finished at 22:16:42 UTC with the prior normal Solana allowance still unset and the precise trial wake persisted. The bounded swap collector needs separate deployment approval and does not alter that measurement.
+
+The December 5 trial completed 73 BSC scan turns in one duty cycle versus 10
+in the earlier normal cycle, with estimated BSC RPC use rising from 83 to 562.
+It retained three Solana scans. One capped and one normal cycle per day would
+yield roughly 83 BSC turns and 645 BSC requests per day if the measured mix
+repeats. Two capped cycles would imply roughly 146 turns and 1,124 requests.
+Turns can repeat contracts, and the 10-block observations leave intervals
+unobserved even if every contract eventually gets a turn. Establish a repeatable
+request and lag distribution without displacing Solana before retaining a cap.
+The existing cap reservation has been consumed and the next regular worker
+wake has no foreground override.
+[Measured trial](evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)

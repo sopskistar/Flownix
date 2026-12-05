@@ -125,3 +125,8 @@ Pokter paths reviewed were `src/app/(site)/board/try.txt/route.ts`,
 The read-only request for the owner's wallet returned an existing public result
 for that request. No Pokter code or assets were reused.
 [Pokter reference result](https://pokter.xyz/requests/23fed892-ca9d-415e-a80f-aeaaed10cd05)
+
+The inspected `src/lib/board/ai-pro-message.ts` template confirms
+Pokter asks for a preview and waits for the participant to confirm. It does not
+supply a native-card override.
+[Pokter prompt source](https://github.com/pokter-xyz/pokter/blob/main/src/lib/board/ai-pro-message.ts)

@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-05T06:55:20.793Z",
+  "revision": "7ca8489c00bef58cbd62a8b59ce2b6cc77d1a191",
+  "deployment": "dpl_DD7mU3TnDS6JiXQyCaCLvyNULdg8",
+  "screens": [
+    {
+      "width": 1440,
+      "feeReview": "checked separately through exact canonical fee endpoint",
+      "emptyRecovery": true,
+      "savedRecovery": true,
+      "proof": true,
+      "ownerStatus": 307,
+      "existingReceiptReplay": true
+    }
+  ]
+}

@@ -20,6 +20,7 @@ vi.mock("@flownix/core", async (original) => ({
   },
 }));
 import { refreshMarketQuote } from "../lib/market-refresh";
+import { alphaResearchLedger } from "../lib/alpha-research-ledger";
 it.skipIf(!process.env.DATABASE_URL)(
   "refreshes one exact quote, caches it, preserves history, rejects mismatches and enforces durable owner budgets",
   async () => {
@@ -45,6 +46,23 @@ it.skipIf(!process.env.DATABASE_URL)(
         await tx`INSERT INTO alpha_tokens(id,chain_id,contract,symbol,name,token_id,alpha_id,status,first_seen,last_seen,source,response_hash,metadata) VALUES(${id},'56',${"0x" + "e".repeat(40)},'EVAA','Synthetic quote regression','evaa','ALPHA_409','current',now(),now(),'synthetic-test-only','fixture','{}')`;
         await tx`INSERT INTO market_symbols(symbol,alpha_id,quote_asset,status,observed_at,raw) VALUES('ALPHA_409USDT','ALPHA_409','USDT','TRADING',now(),'{}')`;
         await tx`INSERT INTO market_snapshots(token_id,symbol,source,source_kind,quote_asset,observed_at,provider_time,price,response_hash,raw) VALUES(${id},'ALPHA_409USDT','synthetic-test-only','alpha_market','USDT',now()-interval '12 hours',now()-interval '12 hours',2.77172380,'old','{}')`;
+        vi.stubEnv("INTELLIGENCE_PUBLIC_QUOTES", "false");
+        const gated = await alphaResearchLedger("56", "evaa", false, 0);
+        expect(gated.rows).toHaveLength(1);
+        expect(gated.rows[0].price).toBeNull();
+        vi.stubEnv("INTELLIGENCE_PUBLIC_QUOTES", "true");
+        expect(
+          (await alphaResearchLedger("56", "evaa", false, 0)).rows[0],
+        ).toMatchObject({
+          contract: "0x" + "e".repeat(40),
+          price: "2.77172380",
+          quote: "USDT",
+          receipt: null,
+          coveredThrough: null,
+        });
+        expect((await alphaResearchLedger("1", "evaa", false, 0)).rows).toEqual(
+          [],
+        );
         fixture.ticker.mockImplementation(async (symbol: string) => {
           const raw = JSON.stringify({
             symbol,
@@ -94,6 +112,16 @@ it.skipIf(!process.env.DATABASE_URL)(
         await expect(refreshMarketQuote(id)).rejects.toThrow(
           "No recently verified",
         );
+        expect(
+          (await alphaResearchLedger("56", "evaa", false, 0)).rows[0].price,
+        ).toBeNull();
+        await tx`UPDATE alpha_tokens SET status='offline' WHERE id=${id}`;
+        expect(
+          (await alphaResearchLedger("56", "evaa", false, 0)).rows,
+        ).toEqual([]);
+        expect(
+          (await alphaResearchLedger("56", "evaa", true, 0)).rows[0].status,
+        ).toBe("offline");
         checked = true;
         throw Error("ROLLBACK_QUOTE_FIXTURE");
       });
@@ -102,6 +130,7 @@ it.skipIf(!process.env.DATABASE_URL)(
         throw e;
     } finally {
       fixture.client = undefined;
+      vi.unstubAllEnvs();
       await db.closeDb();
     }
     expect(checked).toBe(true);

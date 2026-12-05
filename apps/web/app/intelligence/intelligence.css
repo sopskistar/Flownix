@@ -822,3 +822,151 @@
   border-radius: 50%;
   content: "";
 }
+
+.intel-alpha-coverage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  margin-block: var(--space-6);
+}
+.intel-alpha-coverage div {
+  display: grid;
+  align-content: start;
+  padding: var(--space-4);
+  gap: var(--space-1);
+}
+.intel-alpha-coverage div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.intel-alpha-coverage strong {
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.intel-alpha-coverage span,
+.intel-alpha-coverage p {
+  color: var(--muted);
+}
+.intel-alpha-coverage p {
+  grid-column: 1 / -1;
+  max-width: none;
+  border-block-start: 1px solid var(--line);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+}
+.intel-alpha-search {
+  display: flex;
+  align-items: end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.intel-alpha-search label:first-of-type {
+  flex: 1 0 14rem;
+}
+.intel-alpha-search label.check {
+  display: flex;
+  align-items: center;
+  align-self: end;
+  min-height: var(--control-height);
+  gap: var(--space-2);
+}
+.intel-alpha-search .check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 0;
+  margin: 0;
+}
+.intel-alpha-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+.intel-alpha-table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.intel-alpha-table caption {
+  text-align: start;
+  padding: var(--space-3);
+  background: var(--surface);
+  color: var(--muted);
+}
+.intel-alpha-table :is(th, td) {
+  text-align: start;
+  padding: var(--space-3);
+  border-block-start: 1px solid var(--line);
+  vertical-align: top;
+}
+.intel-alpha-table thead th {
+  background: var(--raised);
+}
+.intel-alpha-table th button {
+  min-height: var(--control-height);
+  background: none;
+  border: 0;
+  text-align: start;
+  padding: 0;
+  color: var(--text);
+}
+.intel-alpha-table th button span {
+  margin-inline-start: var(--space-2);
+}
+.intel-alpha-table tbody th {
+  min-width: 12rem;
+}
+.intel-alpha-table td {
+  min-width: 10rem;
+  color: var(--muted);
+}
+.intel-alpha-table details > summary {
+  cursor: pointer;
+  padding: 0;
+}
+.intel-alpha-table summary span,
+.intel-alpha-table small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.intel-alpha-table small,
+.intel-alpha-table small span {
+  display: block;
+  margin-block-start: var(--space-1);
+}
+.intel-alpha-table details p {
+  margin-block: var(--space-1);
+  font-weight: 400;
+}
+.intel-alpha-table code {
+  overflow-wrap: anywhere;
+}
+.intel-alpha-table :is(thead, tbody) th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+}
+.intel-alpha-table tr:focus-within {
+  background: var(--surface);
+}
+@media (max-width: 42rem) {
+  .intel-alpha-coverage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intel-alpha-coverage div:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .intel-alpha-coverage div:nth-child(n + 3) {
+    border-block-start: 1px solid var(--line);
+  }
+}
+.intel-alpha-scroll:focus-visible,
+.intel-alpha-table :is(button, summary, a):focus-visible,
+.intel-alpha-search :is(input, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.intel-alpha-table th button:active {
+  color: var(--accent);
+}

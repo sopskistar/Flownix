@@ -227,3 +227,39 @@ in Chromium at 390 px. A retry reused the response. The owner gate rejected an
 unrelated address, and receipt recovery rejected invalid hashes and foreign
 origins. The browser run stopped at preparation.
 [Mobile browser evidence](docs/evidence/INTELLIGENCE_MOBILE_OWNER_BROWSER_2026_12_05.json)
+
+The owner mobile and one-shot swap candidate is
+`e8284c5f0f2bb134663a12fd1f73041675d2652c`. The isolated full application suite
+passed all 225 tests. GitHub passed TypeScript, lint, the production build,
+application tests and its complete browser suite for that exact commit. Both
+candidate rollout scopes await approval.
+[Exact GitHub Actions run](https://github.com/sopskistar/Flownix/actions/runs/47491549416)
+
+The live corrected web release passed desktop saved-draft recovery, replay of
+the original signed Scout receipt, Proof integrity and anonymous owner-login
+redirection. Mobile Chromium checked fee review, empty and saved recovery and
+Proof on that release.
+[Desktop browser evidence](docs/evidence/INTELLIGENCE_APPROVED_FEE_WEB_BROWSER_2026_12_05.json)
+
+The December 5 07:07 UTC read-only production audit found 288 configured
+current BSC contracts, 82 with a completed bounded window and 150 canonical
+transfers across 18 contracts in the trailing 24 hours. It found zero verified
+swaps in seven days. The last completed EVAA window ended at 04:21:45 UTC
+and PIEVERSE at 04:02:15 UTC. Three indexed canonical transactions still
+represent one distinct Agent ID author. Render remains on `5fc4450`, with the
+foreground override unset and the next regular wake at 16:02:14 UTC.
+[Saved production audit](docs/evidence/INTELLIGENCE_PRODUCTION_SCOPE_2026_12_05.json)
+
+The Alpha Research Radar extends the public Universe Ledger with chain-aware
+contract search, current and historical scopes, keyboard sorting and links to
+canonical transaction evidence. The browser checked desktop, laptop, tablet
+and phone widths using the saved 288-contract official catalog and public
+PIEVERSE evidence. Existing market snapshots are available to the presentation
+behind the redistribution gate. The isolated regression proves that the gate
+hides prices by default and excludes mismatched chains and inactive listings.
+A fresh Binance list check confirms 288 unique current BSC contracts and 215
+offline identities. The public participation total is derived from the
+canonical registry index. The candidate awaits a separate web promotion.
+[Official registry evidence](docs/evidence/INTELLIGENCE_OFFICIAL_ALPHA_COUNT_2026_12_05.json)
+· [Desktop capture](artifacts/intelligence/alpha-radar-2026-12-05-desktop.png)
+· [Mobile capture](artifacts/intelligence/alpha-radar-2026-12-05-mobile.png)

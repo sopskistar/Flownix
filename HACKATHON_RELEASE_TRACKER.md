@@ -155,3 +155,17 @@ GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Lo
   reservation and deadline. The previous approved revision could reapply the
   setting in each duty process. Request approval for the corrected exact worker
   revision before enabling the pool. Production swap evidence remains pending.
+
+- The separate Alpha Radar candidate extends the public Universe Ledger using
+  stored source observations. It needs independent web promotion approval.
+  Market quote publication remains gated. Latest measured trial coverage is 82
+  of 288 with bounded windows and zero with a verified full day.
+
+- The new owner-only mobile/one-shot swap candidate `e8284c5` passed the
+  [exact GitHub workflow](https://github.com/sopskistar/Flownix/actions/runs/47491549416).
+  Await separate Vercel and Render promotion approvals.
+- Production audit at 07:07 UTC found one observed participant across three
+  canonical interactions. EVAA and PIEVERSE both have verified fresh bounded
+  windows from the completed trial. Render's next regular cycle remains
+  scheduled for 16:02:14 UTC.
+  [Production scope and participation evidence](docs/evidence/INTELLIGENCE_PRODUCTION_SCOPE_2026_12_05.json)

@@ -86,3 +86,36 @@ reuses the original PIEVERSE mandate. A public EVAA monitoring scope requires a
 separately approved rollout after genuine owner activation. A public hash
 suffices for receipt recovery because the server reconstructs the same document.
 See [the owner pilot protocol](AI_PRO_SCOUT_PILOT.md).
+
+### Alpha research radar candidate
+
+The existing Alpha Universe Ledger now has contract, name and symbol search,
+current and historical listing filters, sortable rows, linked canonical
+transfers and swaps, and direct Scout handoff for eligible recent BSC receipts.
+The report strip uses the audited 24-hour window ending after the approved
+December 5 worker trial. Row timestamps come from the latest indexed chain
+records. A completed bounded sample does not imply coverage across the full day.
+
+The market column uses observations already in the worker's shared database.
+It requires the existing public-market redistribution flag and an active
+Binance Alpha market symbol matched to the exact Alpha identity. With the flag
+off it exposes no quotes. A market price has its own observation timestamp
+independent of chain collection. The candidate makes no visitor-triggered
+provider requests and keeps legal clearance for public quotations separate
+from the existence of public API endpoints.
+[Binance Alpha endpoints](https://github.com/binance/binance-connector-php/blob/master/src/alpha/docs/Api/MarketDataApi.md)
+· [Binance terms](https://www.binance.com/en/terms)
+
+Terminal Nox's public Small-Cap Radar motivated a compact table with visible
+units, evidence availability and a dated coverage measurement. Its EVAA
+six-condition setup is a historical research profile. This candidate uses
+Flownix's verified chain scope and attributes no predictive meaning to matching
+conditions. Drawdown, volume expansion, derivatives positioning, holder
+concentration, and futures-versus-spot listing are pending verified inputs for
+the public grid.
+[Terminal Nox methodology](https://terminalnox.com/small-caps)
+
+The swap column currently covers only the approved O/USDT pool. The candidate
+also shows the number of distinct indexed registry authors on `/start`. This
+count uses canonical on-chain records in the submission window, counts each
+address once, and leaves final eligibility to Binance.

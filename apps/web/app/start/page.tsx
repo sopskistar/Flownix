@@ -11,6 +11,11 @@ import {
   recentScoutOpportunities,
 } from "../../lib/intelligence-data";
 
+import {
+  configuredRegistry,
+  participantSummary,
+} from "../../lib/intelligence-publication";
+
 export const metadata = {
   title: "Get started with Scout",
   description:
@@ -26,9 +31,15 @@ export default async function Start({
   searchParams: Promise<{ wallet?: string; token?: string }>;
 }) {
   const query = await searchParams;
-  const [initial, receipts] = await Promise.all([
+  const registry = configuredRegistry();
+  const [initial, receipts, participation] = await Promise.all([
     publicCase(finding.subject).catch(() => null),
     recentScoutOpportunities().catch(() => null),
+    registry
+      ? participantSummary(registry)
+          .then((rows) => rows.length)
+          .catch(() => null)
+      : null,
   ]);
   const wallet = evidenceAddress.safeParse(query.wallet);
   const token = evidenceAddress.safeParse(query.token);
@@ -55,6 +66,13 @@ export default async function Start({
           </a>
           <a href="#recover-receipt">I already have a transaction hash</a>
         </div>
+        {participation !== null && (
+          <p className="intel-muted">
+            Hackathon progress: {participation === 500 ? "500+" : participation}{" "}
+            of 30 distinct Agent ID wallets observed by Flownix. Binance
+            determines eligibility.
+          </p>
+        )}
       </header>
       <section className="intel-section" aria-labelledby="get-wallet">
         <h2 id="get-wallet">Prepare your Agentic Wallet</h2>

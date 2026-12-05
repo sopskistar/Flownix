@@ -1,16 +1,21 @@
-import { explorerUrl } from "@flownix/core";
 import Link from "next/link";
-import { tokenCatalog } from "../../../lib/intelligence-data";
-import audit from "../../../../../docs/evidence/INTELLIGENCE_PRODUCTION_SCOUT_2026_12_03.json";
+import { AlphaResearchTable } from "../../../components/alpha-research-table";
+import { alphaResearchLedger } from "../../../lib/alpha-research-ledger";
+import audit from "../../../../../docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json";
 
-const bscCoverage = audit.registryCoverage;
+const measured = audit.coverageAfterTrial;
 
-export const metadata = { title: "Public Alpha intelligence" };
+export const metadata = { title: "Alpha research radar" };
 
 export default async function PublicAlpha({
   searchParams,
 }: {
-  searchParams: Promise<{ chain?: string; page?: string }>;
+  searchParams: Promise<{
+    chain?: string;
+    page?: string;
+    q?: string;
+    offline?: string;
+  }>;
 }) {
   const input = await searchParams;
   const chain = input.chain === "1" ? "1" : "56";
@@ -18,25 +23,39 @@ export default async function PublicAlpha({
     typeof input.page === "string" && /^\d{1,2}$/.test(input.page)
       ? Number(input.page)
       : 0;
-  const rows = await tokenCatalog(chain, 26, page * 25).catch(() => null);
+  const search = typeof input.q === "string" ? input.q.trim().slice(0, 80) : "";
+  const offline = input.offline === "1";
+  const data = await alphaResearchLedger(chain, search, offline, page).catch(
+    () => null,
+  );
+  const href = (nextPage: number, nextChain = chain) => {
+    const params = new URLSearchParams({
+      chain: nextChain,
+      page: String(nextPage),
+    });
+    if (search) params.set("q", search);
+    if (offline) params.set("offline", "1");
+    return `?${params}`;
+  };
+
   return (
     <>
       <header className="intel-intro">
-        <h1>Alpha intelligence</h1>
+        <h1>Alpha research radar</h1>
         <p>
-          Explore Binance Alpha identities by network and exact token contract.
+          Search Alpha contracts and open the latest indexed chain evidence.
         </p>
         <div className="intel-row">
           <Link
             className="button"
-            href="/intelligence/alpha?chain=56"
+            href={href(0, "56")}
             aria-current={chain === "56" ? "page" : undefined}
           >
             BNB Chain
           </Link>
           <Link
             className="button"
-            href="/intelligence/alpha?chain=1"
+            href={href(0, "1")}
             aria-current={chain === "1" ? "page" : undefined}
           >
             Ethereum
@@ -44,71 +63,114 @@ export default async function PublicAlpha({
           <Link href="/intelligence/cases">Published investigations</Link>
         </div>
       </header>
+
       {chain === "56" && (
-        <section className="intel-section">
-          <h2>BNB Chain coverage</h2>
-          <p className="intel-muted">
-            Measured {bscCoverage.checkedAt}. The collection counts use a
-            trailing 24-hour window.
-          </p>
-          <dl className="intel-kv">
-            <dt>Current official Alpha contracts</dt>
-            <dd>{bscCoverage.officialCurrent}</dd>
-            <dt>Configured collection scopes</dt>
-            <dd>{bscCoverage.configured}</dd>
-            <dt>Contracts with a successful collection window</dt>
-            <dd>{bscCoverage.completeBoundedWindowContracts24h}</dd>
-            <dt>Contracts with a canonical transfer observation</dt>
-            <dd>{bscCoverage.canonicalTransfersContracts24h}</dd>
-            <dt>Maximum recorded blocks for one contract</dt>
-            <dd>{bscCoverage.maximumSummedBlocksAcrossOneToken24h} blocks</dd>
-            <dt>Contracts with full 24-hour coverage</dt>
-            <dd>{bscCoverage.complete24HourCoverageProven}</dd>
-          </dl>
+        <section
+          className="intel-alpha-coverage"
+          aria-label="Audited BNB Chain coverage"
+        >
+          <div>
+            <strong>{measured.coverage.current_bsc}</strong>
+            <span>Current BSC Alpha contracts</span>
+          </div>
+          <div>
+            <strong>
+              {measured.coverage.with_complete_bounded_window_24h}
+            </strong>
+            <span>With a completed bounded sample</span>
+          </div>
+          <div>
+            <strong>
+              {measured.coverage.contracts_with_canonical_transfers_24h}
+            </strong>
+            <span>With canonical transfers</span>
+          </div>
+          <div>
+            <strong>{measured.coverage.full_24h_with_5min_lag}</strong>
+            <span>With full 24h coverage</span>
+          </div>
           <p>
-            The collector has partial recent coverage. The official registry
-            reports listing status separately.
+            Audit window ended{" "}
+            <time dateTime={measured.asOf}>
+              {measured.asOf.slice(0, 16).replace("T", " ")} UTC
+            </time>
+            . Row timestamps show the latest indexed observations.
           </p>
         </section>
       )}
-      {!rows?.length ? (
-        <p>
-          {rows
-            ? "No indexed identities in this view."
-            : "Alpha registry is temporarily unavailable."}
-        </p>
-      ) : (
-        <ul className="intel-ledger">
-          {rows.slice(0, 25).map((row) => (
-            <li key={row.contract}>
-              <strong>
-                {row.name} ({row.symbol})
-              </strong>
-              <p>
-                <a href={explorerUrl(chain, "token", row.contract) ?? "#"}>
-                  <code>{row.contract}</code>
-                </a>
-              </p>
-              <p>
-                {row.status} · Last seen {row.lastSeen.toISOString()} · Binance
-                Alpha registry
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="intel-row">
-        {page > 0 && (
-          <Link className="button" href={`?chain=${chain}&page=${page - 1}`}>
-            Previous identities
-          </Link>
+
+      <section
+        className="intel-section intel-alpha-research"
+        aria-label="Alpha contract research"
+      >
+        <form
+          className="intel-form intel-alpha-search"
+          action="/intelligence/alpha"
+          method="get"
+        >
+          <input type="hidden" name="chain" value={chain} />
+          <label>
+            Find a token
+            <input
+              type="search"
+              name="q"
+              maxLength={80}
+              defaultValue={search}
+              placeholder="Symbol, name or contract"
+            />
+          </label>
+          <button type="submit" className="button">
+            Search
+          </button>
+          <label className="check">
+            <input
+              type="checkbox"
+              name="offline"
+              value="1"
+              defaultChecked={offline}
+            />{" "}
+            Include historical listings
+          </label>
+        </form>
+        {data?.quotes ? (
+          <p className="intel-muted">
+            Binance Alpha market observations follow the collector schedule.
+            Chain observations have separate timestamps.
+          </p>
+        ) : (
+          <p className="intel-muted">
+            Public market quotes are unavailable. Chain timestamps reflect
+            indexed evidence.
+          </p>
         )}
-        {rows && rows.length > 25 && page < 99 && (
-          <Link className="button" href={`?chain=${chain}&page=${page + 1}`}>
-            More identities
-          </Link>
+        {data?.rows.length ? (
+          <AlphaResearchTable
+            key={href(page)}
+            chain={chain}
+            rows={data.rows}
+            quotes={data.quotes}
+            asOf={Date.now()}
+          />
+        ) : (
+          <p>
+            {data
+              ? "No contracts match these filters."
+              : "Alpha evidence is temporarily unavailable."}
+          </p>
         )}
-      </div>
+        <div className="intel-row">
+          {page > 0 && (
+            <Link className="button" href={href(page - 1)}>
+              Previous contracts
+            </Link>
+          )}
+          {data?.more && page < 99 && (
+            <Link className="button" href={href(page + 1)}>
+              More contracts
+            </Link>
+          )}
+        </div>
+      </section>
     </>
   );
 }

@@ -102,3 +102,13 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 | Receipt recovery and protected owner access | Exact corrected Vercel release `7ca8489` is Ready. Fee review returned an agreed production estimate. |
 | Mobile onboarding and recurring Scout research | Wallet-specific mobile handoff and canonical hash recovery implemented behind an off-by-default setting. Owner rollout and a genuine mobile Scout receipt are pending. |
 | Genuine participation and independent review | Provisional count remains 1 of 30. Pokter activity is on a different registry. Independent Flownix review is pending. |
+
+### Alpha Research Radar candidate
+
+The existing public ledger now supports searches by chain and contract, a
+current/historical listing filter, sortable visible rows, timestamped indexed
+chain evidence, and Scout navigation for a supported BSC public receipt. The
+dated December 5 rollup reports 82 of 288 with completed bounded windows and 0
+with full 24-hour coverage. Price observations use the existing market snapshot
+pipeline with public distribution off by default. Live streaming, public
+derivatives and a verified outcome study remain pending.
