@@ -83,6 +83,16 @@ const stages: IntelligenceStage[] = [
     href: proofHref,
   },
   {
+    id: "monitor",
+    label: "Monitor",
+    title: "Return to the active Scout mandate",
+    detail:
+      "Inspect the latest stored observation and see which part of the selected window Flownix could cover.",
+    evidence: "Confirmed on-chain mandate",
+    action: "Open monitoring results",
+    href: `/intelligence/scout/${rollout.scout.ownerMandate.id}`,
+  },
+  {
     id: "follow-up",
     label: "Follow-up",
     title: "Evaluate later evidence",
@@ -103,11 +113,11 @@ export default async function IntelligenceOverview() {
           <h1>
             Follow the flow.
             <br />
-            Verify the finding.
+            <span>Verify the finding.</span>
           </h1>
           <p>
-            Investigate Binance Alpha transfers, follow wallets with Scout and
-            trace published research back to its evidence and Agent ID.
+            Trace Binance Alpha activity from the first receipt to independently
+            verifiable research.
           </p>
           <div className="intel-row intel-home-actions">
             <Link className="button primary" href="#alpha-radar">
@@ -123,6 +133,42 @@ export default async function IntelligenceOverview() {
         </div>
         <IntelligenceFlow stages={stages} />
       </header>
+
+      <section
+        className="intel-evidence-band"
+        aria-labelledby="case-evidence-heading"
+      >
+        <div>
+          <h2 id="case-evidence-heading">PIEVERSE investigation</h2>
+          <p>
+            One recorded transfer. A complete path to the published finding.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Observed transfer</dt>
+            <dd>
+              {count.format(
+                BigInt(
+                  tokenUnits(transfer.rawQuantity, snapshot.snapshot.decimals),
+                ),
+              )}{" "}
+              PIEVERSE
+            </dd>
+          </div>
+          <div>
+            <dt>Published by</dt>
+            <dd>sopski.ai</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>Receipt + SHA-256 commitment</dd>
+          </div>
+        </dl>
+        <Link href={caseHref}>
+          Open case <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
 
       <section
         className="intel-coverage-line"

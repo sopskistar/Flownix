@@ -1,0 +1,46 @@
+{
+  "asOf": "2026-12-04T23:15:34.220Z",
+  "coverage": {
+    "current_bsc": 288,
+    "configured": 288,
+    "with_complete_bounded_window_24h": 19,
+    "without_complete_bounded_window_24h": 269,
+    "full_24h_with_5min_lag": 0,
+    "recorded_partial_rows_24h": 0,
+    "latest_job_retry_or_failed": 0,
+    "due": 288,
+    "contracts_with_canonical_transfers_24h": 6,
+    "canonical_transfers_24h": 42,
+    "intensive": 0
+  },
+  "swaps": {
+    "swaps_7d": 0,
+    "swap_contracts_7d": 0
+  },
+  "targets": [
+    {
+      "symbol": "EVAA",
+      "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "worker_status": "done",
+      "run_after": "2026-11-21T16:44:37.979Z",
+      "source_time": null,
+      "latest_bounded_window": "2026-11-21T15:44:31.979Z"
+    },
+    {
+      "symbol": "O",
+      "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "worker_status": "done",
+      "run_after": "2026-12-04T10:14:10.922Z",
+      "source_time": "2026-12-04T04:13:53.000Z",
+      "latest_bounded_window": "2026-12-04T04:14:09.928Z"
+    },
+    {
+      "symbol": "PIEVERSE",
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "worker_status": "done",
+      "run_after": "2026-12-04T22:02:35.172Z",
+      "source_time": "2026-12-04T16:02:12.000Z",
+      "latest_bounded_window": "2026-12-04T16:02:34.110Z"
+    }
+  ]
+}

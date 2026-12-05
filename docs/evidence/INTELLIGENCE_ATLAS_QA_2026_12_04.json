@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-04T23:07:01.741Z",
+  "deployment": "local production build with genuine public fixtures",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "journeys": [
+    {
+      "name": "desktop",
+      "verifiedStages": 7,
+      "proofLink": true,
+      "pointerGraph": true,
+      "keyboardGraph": true,
+      "touchTabs": false,
+      "scrollMotion": "intel-scroll-enter",
+      "radar": true,
+      "curatedWallet": true
+    },
+    {
+      "name": "mobile",
+      "verifiedStages": 7,
+      "proofLink": true,
+      "pointerGraph": false,
+      "keyboardGraph": false,
+      "touchTabs": true,
+      "scrollMotion": "none",
+      "radar": true,
+      "curatedWallet": true
+    }
+  ],
+  "captures": {
+    "screenshots": [
+      "artifacts/intelligence/atlas-2026-12-04/home-1440.png",
+      "artifacts/intelligence/atlas-2026-12-04/home-1280.png",
+      "artifacts/intelligence/atlas-2026-12-04/home-768.png",
+      "artifacts/intelligence/atlas-2026-12-04/home-390.png"
+    ],
+    "interactionRecordings": [
+      "artifacts/intelligence/atlas-2026-12-04/interaction-desktop.webm",
+      "artifacts/intelligence/atlas-2026-12-04/interaction-mobile.webm"
+    ]
+  }
+}

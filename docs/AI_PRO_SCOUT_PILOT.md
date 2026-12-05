@@ -60,3 +60,5 @@ Binance documents the custom external signer used by the existing verified CLI w
 ### Shareable invitation while the AI Pro pilot is open
 
 > I’m testing Flownix, a Binance Alpha research tool. Start at https://flownix.xyz/start and explore a Scout research scope or the published PIEVERSE finding. If you already have a Binance Agent ID, you can prepare and preview your own Scout action. Please stop if your wallet omits the fee or asks for an unexpected permission. I’d value feedback on the research and onboarding. If you independently authorize through the verified CLI route, share only the public transaction hash. Please keep wallet credentials in Binance.
+
+The December 4 23:06 UTC recheck used the same original calldata and expected mandate ID. Two RPCs agreed at block 137464059 and returned 98,521 gas at 0.05 gwei again. The estimate expired at 23:07:25 UTC. No additional Binance preview or broadcast was made. The hydration-corrected web candidate passed GitHub Actions. Its rollout and the owner-only fee decision are separate approvals. [Corrected web CI](https://github.com/sopskistar/Flownix/actions/runs/47439670019)

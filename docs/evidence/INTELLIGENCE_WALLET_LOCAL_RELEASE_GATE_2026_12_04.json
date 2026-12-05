@@ -1,0 +1,39 @@
+{
+  "environment": "local production build, emulated Vercel client header, real RPC",
+  "states": [
+    {
+      "wallet": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "block": 137465147,
+      "coverage": {
+        "scopeHash": "c71a802b72cffdcec81b1ec11b9d8ed674fb06a54607fa643f4468fc6b12986c",
+        "catalogSize": 288,
+        "catalogObservedAt": "2026-12-04T23:14:01.933Z",
+        "attempted": 288,
+        "verified": 288,
+        "unavailable": 0
+      },
+      "cacheHitExactlySameSnapshot": true
+    },
+    {
+      "wallet": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "block": 137465171,
+      "coverage": {
+        "scopeHash": "c71a802b72cffdcec81b1ec11b9d8ed674fb06a54607fa643f4468fc6b12986c",
+        "catalogSize": 288,
+        "catalogObservedAt": "2026-12-04T23:14:01.933Z",
+        "attempted": 288,
+        "verified": 288,
+        "unavailable": 0
+      },
+      "cacheHitExactlySameSnapshot": true
+    }
+  ]
+}

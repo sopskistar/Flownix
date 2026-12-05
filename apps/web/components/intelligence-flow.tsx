@@ -13,6 +13,18 @@ export type IntelligenceStage = {
   href: string;
 };
 
+const coordinates = [
+  [60, 238],
+  [133, 140],
+  [230, 224],
+  [330, 96],
+  [416, 170],
+  [500, 69],
+  [574, 124],
+] as const;
+const grid =
+  "M0 58h632M0 121h632M0 184h632M0 247h632M0 310h632M60 0v324M144 0v324M228 0v324M312 0v324M396 0v324M480 0v324M564 0v324";
+
 export function IntelligenceFlow({ stages }: { stages: IntelligenceStage[] }) {
   const [selected, setSelected] = useState(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -43,14 +55,42 @@ export function IntelligenceFlow({ stages }: { stages: IntelligenceStage[] }) {
         <span>PIEVERSE · Historical case</span>
       </header>
       <div className="intel-flow-map">
-        <svg viewBox="0 0 600 94" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 632 324" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id={`${base}-field`} cx="56%" cy="48%" r="62%">
+              <stop offset="0" stopColor="currentColor" stopOpacity=".1" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+            </radialGradient>
+            <pattern
+              id={`${base}-dots`}
+              width="14"
+              height="14"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle
+                cx="1"
+                cy="1"
+                r=".7"
+                fill="currentColor"
+                fillOpacity=".19"
+              />
+            </pattern>
+          </defs>
+          <path d="M0 0h632v324H0z" fill={`url(#${base}-field)`} />
+          <path d="M0 0h632v324H0z" fill={`url(#${base}-dots)`} />
+          <path className="intel-flow-guides" d={grid} />
+          <path
+            className="intel-flow-context"
+            d="M17 282Q71 285 103 216T228 196T374 112T563 87L617 53 M17 216Q118 264 182 135T339 133T485 119T617 142 M28 186Q155 74 223 121T353 200T492 179T614 99"
+          />
           <path
             className="intel-flow-guides"
-            d="M0 20h600M0 74h600M50 0v94M150 0v94M250 0v94M350 0v94M450 0v94M550 0v94"
+            d="M16 26h18m-18 0v18M616 26h-18m18 0v18M16 298h18m-18 0v-18M616 298h-18m18 0v-18"
           />
           {stages.slice(1).map((stage, index) => {
-            const x = 50 + index * 100;
-            const bend = index % 2 === 0 ? 78 : 16;
+            const [x, y] = coordinates[index];
+            const [nextX, nextY] = coordinates[index + 1];
+            const center = (x + nextX) / 2;
             return (
               <path
                 key={stage.id}
@@ -59,7 +99,7 @@ export function IntelligenceFlow({ stages }: { stages: IntelligenceStage[] }) {
                     ? "intel-flow-route is-traced"
                     : "intel-flow-route"
                 }
-                d={`M${x} 47c36 0 31 ${bend - 47} 50 ${bend - 47}s14 ${47 - bend} 50 ${47 - bend}`}
+                d={`M${x} ${y}C${center} ${y} ${center} ${nextY} ${nextX} ${nextY}`}
               />
             );
           })}
@@ -74,17 +114,21 @@ export function IntelligenceFlow({ stages }: { stages: IntelligenceStage[] }) {
                     ? "traced"
                     : "ahead"
               }
-              transform={`translate(${50 + index * 100} 47)`}
+              transform={`translate(${coordinates[index].join(" ")})`}
+              onClick={() => setSelected(index)}
             >
               {index === selected && (
-                <circle className="intel-flow-signal" key={stage.id} r="15" />
+                <circle className="intel-flow-signal" key={stage.id} r="24" />
               )}
-              <circle className="intel-flow-node-ring" r="10" />
-              <path d="M-3 0h6M0-3v6" />
+              <circle className="intel-flow-node-hit" r="28" />
+              <circle className="intel-flow-node-ring" r="13" />
+              <path
+                d={stage.id === "proof" ? "M-5 0l3 3 7-7" : "M-3 0h6M0-3v6"}
+              />
             </g>
           ))}
         </svg>
-        <p>Research sequence</p>
+        <p>Illustrated research path · selected evidence below</p>
       </div>
       <div
         className="intel-flow-tabs"

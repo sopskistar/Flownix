@@ -22,6 +22,13 @@ test("the public Intelligence Flow works by keyboard and keeps the real Proof de
   await expect(flow.getByRole("tabpanel")).toContainText(
     "Evaluate later evidence",
   );
+  await expect(flow.getByRole("tab")).toHaveCount(7);
+  await flow.locator(".intel-flow-node-hit").nth(2).click();
+  await expect(flow.getByRole("tabpanel")).toContainText("Purpose unknown");
+  await flow.getByRole("tab", { name: "Monitor", exact: true }).press("Enter");
+  await expect(
+    flow.getByRole("link", { name: "Open monitoring results" }),
+  ).toHaveAttribute("href", /\/intelligence\/scout\/0x/);
   await flow.getByRole("tab", { name: "Proof", exact: true }).press("Enter");
   const panel = flow.getByRole("tabpanel");
   await expect(

@@ -183,3 +183,11 @@ GitHub run 47371587653 passed the build and application suite, then failed one o
 The authorized Render candidate `5fc44500a0a9da3d10038b5c26c676296d625cab` is live as `dep-dc9jmu8u01pc73ab9ojg`. Read-only verification after deploy showed the exact December 5 04:02:13.277 UTC wake still pending, the normal Solana allowance unset, and Telegram disabled. The server-side trial expires after its reserved cycle. Its measured results are pending the actual wake.
 
 A separate default-off collector candidate persisted one genuine Pancake V3 O-side swap in a disposable database and reconciled the block, receipt and classification with an independent RPC. This is a partial pool window with no wallet attribution. [Swap evidence](docs/evidence/INTELLIGENCE_BSC_SWAP_PERSISTENCE_2026_12_04.json)
+
+### Local wallet activation checks and frontage candidate
+
+The same-origin wallet endpoint passed isolated cache and durable budget checks. Desktop and mobile each investigated a different address against all 288 catalog contracts through the local production build. Each scan verified all 288 balances, and repeat requests returned the identical cached observation. Client headers were emulated locally. Vercel reported no isolated preview environment variables, so the production flag stays off pending trusted-host isolation and quota validation with an isolated hosted database. [Local browser wallet evidence](docs/evidence/INTELLIGENCE_WALLET_LOCAL_RELEASE_GATE_2026_12_04.json)
+
+The homepage candidate adopts an expanded seven-stage evidence visualization, keyboard/pointer/touch interaction, a separate monitoring stage and scroll motion with a reduced-motion fallback. Four viewport captures and two QA recordings use the candidate production build and disposable public fixtures. [Visual acceptance evidence](docs/evidence/INTELLIGENCE_ATLAS_QA_2026_12_04.json)
+
+The 23:15 UTC read-only production audit found all 288 official current BSC scopes configured. Nineteen had complete bounded windows, 269 did not, and none had full 24-hour coverage. Six contracts had 42 canonical transfers in the rolling day. There were zero intensive scopes and zero indexed verified swaps during the rolling week. This audit predates the reserved Render trial. [Coverage evidence](docs/evidence/INTELLIGENCE_BSC_COVERAGE_2026_12_04_2315.json)
