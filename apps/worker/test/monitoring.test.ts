@@ -43,12 +43,20 @@ vi.mock("@flownix/db", () => ({
   setSetting: vi.fn(),
   settingsValue: (_key: string, fallback: unknown) => fallback,
 }));
-vi.mock("../src/passive-swaps", () => ({ collectPassiveSwaps: fixture.swaps }));
+vi.mock("../src/passive-swaps", async (original) => ({
+  ...(await original<typeof import("../src/passive-swaps")>()),
+  collectPassiveSwaps: fixture.swaps,
+}));
 import { scanToken } from "../src/ingest";
 import { TRANSFER_TOPIC } from "@flownix/core";
 
 const address = (n: number) => "0x" + n.toString(16).padStart(40, "0");
 const hash = (n: number) => "0x" + n.toString(16).padStart(64, "0");
+function stubSwapSampleWake() {
+  const wake = new Date().toISOString();
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_WAKE_UTC", wake);
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_ALLOCATED_WAKE_UTC", wake);
+}
 const owner = address(2),
   sender = address(3),
   recipient = address(4);
@@ -180,6 +188,7 @@ it("skips swap sampling without an active reservation expiry", async () => {
   vi.stubEnv("WORKER_RUN_SECONDS", "60");
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  stubSwapSampleWake();
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC", "2020-01-01T00:00:00Z");
   vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
   fixture.rpc.logs.mockResolvedValue(observation([]));
@@ -197,9 +206,10 @@ it("skips a reservation already consumed by another worker process", async () =>
   vi.stubEnv("WORKER_RUN_SECONDS", "60");
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  stubSwapSampleWake();
   vi.stubEnv(
     "WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC",
-    new Date(Date.now() + 3600000).toISOString(),
+    new Date(Date.now() + 60_000).toISOString(),
   );
   vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
   fixture.reservationClaimed = true;
@@ -218,9 +228,10 @@ it("samples only the configured near-head pool within its authorized expiry with
   vi.stubEnv("WORKER_RUN_SECONDS", "60");
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  stubSwapSampleWake();
   vi.stubEnv(
     "WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC",
-    new Date(Date.now() + 3600000).toISOString(),
+    new Date(Date.now() + 60_000).toISOString(),
   );
   vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
   fixture.rpc.logs.mockResolvedValue(observation([]));
