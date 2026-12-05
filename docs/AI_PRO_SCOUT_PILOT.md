@@ -62,3 +62,66 @@ Binance documents the custom external signer used by the existing verified CLI w
 > I’m testing Flownix, a Binance Alpha research tool. Start at https://flownix.xyz/start and explore a Scout research scope or the published PIEVERSE finding. If you already have a Binance Agent ID, you can prepare and preview your own Scout action. Please stop if your wallet omits the fee or asks for an unexpected permission. I’d value feedback on the research and onboarding. If you independently authorize through the verified CLI route, share only the public transaction hash. Please keep wallet credentials in Binance.
 
 The December 4 23:06 UTC recheck used the same original calldata and expected mandate ID. Two RPCs agreed at block 137464059 and returned 98,521 gas at 0.05 gwei again. The estimate expired at 23:07:25 UTC. No additional Binance preview or broadcast was made. The hydration-corrected web candidate passed GitHub Actions. Its rollout and the owner-only fee decision are separate approvals. [Corrected web CI](https://github.com/sopskistar/Flownix/actions/runs/47439670019)
+
+## December 5 mobile handoff candidate
+
+The owner reported a successful phone-only Pokter post and a native Binance Web3
+card with Confirm and Cancel. The [public Pokter receipt](https://bscscan.com/tx/0x36bcb8f8206a2ec607b2f913b9b4bf48f9f78b4a7ec0c84d738ab8673be9dabb)
+and [two-RPC reconciliation](evidence/INTELLIGENCE_POKTER_REFERENCE_2026_12_05.json)
+verify the signer, zero contract value, `postRequest(bytes32,uint64)`,
+`RequestPosted` for request 26 and a fee of 0.000003543954419610 BNB.
+The transaction carries no record of the Binance confirmation UI. The MIT-licensed
+[Pokter source](https://github.com/pokter-xyz/pokter) provides the wallet-specific
+text route and an approval prompt. Its inspected request path does not set a
+force-confirmation option. Binance's documented external-sign flow calls for
+preview, explicit authorization, and execution of that preview. A returned
+`requireConfirmation=false` can permit immediate broadcast. Use the native
+confirmation card when Binance offers it.
+[Official Binance external-sign reference](https://github.com/binance/binance-skills-hub/blob/main/skills/binance-web3/binance-agentic-wallet/references/external-sign.md)
+
+The Flownix candidate uses original code with a text response at
+`/scout/try.txt?wallet=<public Agentic Wallet address>`. It is off by default.
+The first rollout would set `INTELLIGENCE_MOBILE_SCOUT_MODE=owner` for the exact
+canonical PIEVERSE draft above. The public setting needs separate approval after
+the owner pilot. When approved, that setting prepares a 24-hour EVAA monitoring
+objective from the verified receipt scope, subject to current public evidence
+eligibility. Separate global and per-wallet limits cover preparation and
+recovery. Successful estimates share the existing 40-per-day fee review lane
+and existing provider limits; bounded instance caching and request
+deduplication coalesce quick retries. The response expires with its fee review.
+Reloading the same wallet produces the same canonical reference and calldata.
+
+For the approved owner policy, Flownix must show two-RPC Agent ID ownership,
+the exact simulated zero-value call, enough BNB for gas and a fresh upper
+estimate of 0.00001 BNB or less. Actual fees can exceed the estimate. The
+threshold is a review rule without an enforceable BNB cap. A missing Binance fee
+field is acceptable in this owner pilot. Require a matching, successful,
+unexpired Binance preview and separate explicit approval for the shown
+operation. Cancel on unexpected assets, token approvals or authority changes.
+If either preview or estimate expires, refresh the same request and review it
+again. If Binance reports a broadcast, keep the hash and avoid executing again.
+The native confirmation card is used when offered.
+
+After a separately approved owner-only deployment, open
+`/scout/recover?wallet=0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036` on the phone and
+copy the single prompt into Binance AI Pro. It discovers the wallet and fetches
+the exact prepared call. Review the objective, effective fee estimate and
+Binance safety result, then separately confirm the exact request if they match.
+On success, use the returned recovery link. The recovery page redirects an
+already indexed wallet-specific receipt to its Scout result. For an unindexed
+receipt, paste the public hash only. The server reconstructs the canonical
+document and verifies the existing on-chain event. Recovery never asks for
+credentials, calldata, request IDs or publication JSON. Automatic discovery of
+an unindexed on-chain receipt is pending.
+
+The currently deployed corrected web release continues to require the existing
+fee review policy for ordinary participants. The owner mobile candidate has no
+Flownix broadcast or canonical activation receipt yet. The Pokter receipt does
+not count toward Flownix participation.
+
+Pokter paths reviewed were `src/app/(site)/board/try.txt/route.ts`,
+`src/app/(site)/board/try/page.tsx`, and
+`src/lib/board/{contract,drafts-server,server,try-reply}.ts`.
+The read-only request for the owner's wallet returned an existing public result
+for that request. No Pokter code or assets were reused.
+[Pokter reference result](https://pokter.xyz/requests/23fed892-ca9d-415e-a80f-aeaaed10cd05)

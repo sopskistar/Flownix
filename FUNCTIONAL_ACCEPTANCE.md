@@ -94,3 +94,11 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 - The single-use hosted trial completed with 73 distinct BSC windows and 111 ordinary transfers across 14 contracts. PIEVERSE led the BSC lane. EVAA's 57 logs and PIEVERSE's three logs independently reconciled. The later rolling snapshot had 82 bounded scopes out of 288 and zero full 24-hour windows. [Trial evidence](docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
 - A fresh EVAA public Scout preview found a circular path and repeated transfer pattern within partial coverage, together with a shared-source receipt observation. Purchase and balance persistence remain unresolved for that scope. The owner’s active PIEVERSE mandate again returned zero matching transfers within partial coverage. [Public EVAA Scout](https://flownix.xyz/intelligence/scout?wallet=0x26deb24a2623cf54452ab5183e2c34551831d54d&token=0xaa036928c9c0df07d525b55ea8ee690bb5a628c1)
 - The trial marker cannot recur under the next persisted wake. There has been no subsequent duty cycle yet. Production swap ingestion remains zero, and the separately tested one-pool path is still off.
+
+### December 5 release evidence
+
+| Requirement | Production evidence and pending acceptance |
+| --- | --- |
+| Receipt recovery and protected owner access | Exact corrected Vercel release `7ca8489` is Ready. Fee review returned an agreed production estimate. |
+| Mobile onboarding and recurring Scout research | Wallet-specific mobile handoff and canonical hash recovery implemented behind an off-by-default setting. Owner rollout and a genuine mobile Scout receipt are pending. |
+| Genuine participation and independent review | Provisional count remains 1 of 30. Pokter activity is on a different registry. Independent Flownix review is pending. |

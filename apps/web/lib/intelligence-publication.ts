@@ -28,7 +28,7 @@ import { z } from "zod";
 import { publicCase, scoutResults } from "./intelligence-data";
 import { reviewAgenticFee } from "./agentic-fee-review";
 
-const mandateEnvelope = z
+export const mandateEnvelope = z
   .object({
     type: z.literal("mandate"),
     action: z.enum(["mandate_create", "mandate_update", "mandate_deactivate"]),

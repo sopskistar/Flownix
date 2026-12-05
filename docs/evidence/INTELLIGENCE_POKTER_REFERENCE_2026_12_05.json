@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-05T06:46:05.688Z",
+  "endpoints": [
+    "https://1rpc.io/bnb",
+    "https://bsc-dataseed.bnbchain.org"
+  ],
+  "chainId": 56,
+  "transaction": "0x36bcb8f8206a2ec607b2f913b9b4bf48f9f78b4a7ec0c84d738ab8673be9dabb",
+  "from": "0xd3c6e1b51c5197ae5c5a4badb8a7ab583a27a036",
+  "to": "0xf9c882896424e7aa2cd71334fc8d8e95025e69c0",
+  "valueWei": "0",
+  "block": 137425355,
+  "blockHash": "0xb1f641ce5978c1961880d619d7227a6da10e106ecbd74511d873cd3129d103f2",
+  "timestamp": "2026-12-04T18:15:35.000Z",
+  "status": 1,
+  "gasUsed": "57381",
+  "effectiveGasPriceWei": "61761810",
+  "feeWei": "3543954419610",
+  "calldata": "0xd066fb86ee61c7d01ce5767b84acd71c9c1cc7682b39ec99ad168904b086f4d0c28d5a49000000000000000000000000000000000000000000000000000000006b3a902b",
+  "operation": "postRequest(bytes32,uint64)",
+  "briefHash": "0xee61c7d01ce5767b84acd71c9c1cc7682b39ec99ad168904b086f4d0c28d5a49",
+  "expiresAt": 1799000107,
+  "event": {
+    "name": "RequestPosted",
+    "topic": "0x03e17f695522c534175108295f6fe11008831e11ea9a1180a01d532d5138c017",
+    "logIndex": 415,
+    "requestId": "26"
+  },
+  "receiptLogCount": 1
+}

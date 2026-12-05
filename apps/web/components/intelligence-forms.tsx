@@ -49,7 +49,13 @@ const address = (fields: FormData, name: string) =>
   text(fields, name).toLowerCase();
 const pendingScoutDraft = "flownix.scout.pending-draft.v1";
 
-function CopyablePrompt({ label, value }: { label: string; value: string }) {
+export function CopyablePrompt({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
   const [status, setStatus] = useState("");
   async function copy() {
     try {

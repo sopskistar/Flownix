@@ -199,3 +199,31 @@ Render recorded the exact trial reservation once, applied the 300-second allowan
 The trial delivered 73 distinct complete BSC windows versus 10 in the comparison cycle, with 562 estimated BSC RPC requests versus 83 and 12,510 attributed Alchemy CU versus 1,880. Solana completed three scans using 304.3 summed seconds, including the permitted drain. BSC stored 111 canonical ordinary transfers across 14 tokens, with zero swaps. PIEVERSE was the first BSC scan. It and EVAA had independent canonical reconciliation of 3 and 57 logs respectively. The rolling snapshot at 06:01 UTC recorded 82 bounded windows out of 288, up from 19 in the 23:15 UTC pretrial snapshot, and 150 ordinary transfers across 18 contracts. No token had full 24-hour coverage. [Production trial and coverage](docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
 
 The public EVAA Scout preview used 32 matching transfers in a recent partial sample. It showed a circular transfer path, a repeated-transaction pattern and one shared-source receipt observation. Evidence was insufficient for purchase and persistent-balance claims. The existing owner PIEVERSE mandate refreshed at 04:05:20 UTC and found zero matches for its own wallet under partial coverage. [EVAA public Scout scope](https://flownix.xyz/intelligence/scout?wallet=0x26deb24a2623cf54452ab5183e2c34551831d54d&token=0xaa036928c9c0df07d525b55ea8ee690bb5a628c1)
+
+### December 5 corrected web release and mobile handoff
+
+Vercel production deployment `dpl_DD7mU3TnDS6JiXQyCaCLvyNULdg8` is Ready at the
+approved `7ca8489c00bef58cbd62a8b59ce2b6cc77d1a191` revision. GitHub Actions
+`47439670019` passed for that revision. The deployed two-RPC fee review returned
+98,521 gas at 0.05 gwei and an independent range of 0.00000492605 BNB at block
+137524609. That quote has expired.
+[Deployment and fee evidence](docs/evidence/INTELLIGENCE_APPROVED_FEE_WEB_ROLLOUT_2026_12_05.json)
+
+The mobile candidate prepares the exact existing owner pilot and recovers it
+with a public hash. The route defaults to off. The independent Pokter receipt
+demonstrates a successful external reference, and the Flownix pilot remains
+awaiting a separate owner-only web rollout and the owner's on-device
+authorization. [Mobile handoff and primary-source evidence](docs/AI_PRO_SCOUT_PILOT.md)
+
+The approved prior swap candidate limits one receipt per duty process. A
+replacement candidate adds a UTC expiry and atomically consumes one durable
+reservation before swap-specific provider requests. This keeps the approval
+bounded across future duty cycles and restarts. The prior allowance remains the
+default, and the next ordinary Render cycle has yet to run. The worker change
+requires separate approval. [Worker collection architecture](docs/ARCHITECTURE.md)
+
+The isolated production build returned the exact owner calldata and a fresh quote
+in Chromium at 390 px. A retry reused the response. The owner gate rejected an
+unrelated address, and receipt recovery rejected invalid hashes and foreign
+origins. The browser run stopped at preparation.
+[Mobile browser evidence](docs/evidence/INTELLIGENCE_MOBILE_OWNER_BROWSER_2026_12_05.json)

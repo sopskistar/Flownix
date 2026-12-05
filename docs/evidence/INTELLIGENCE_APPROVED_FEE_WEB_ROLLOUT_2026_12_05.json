@@ -1,0 +1,23 @@
+{
+  "deployment": "dpl_DD7mU3TnDS6JiXQyCaCLvyNULdg8",
+  "revision": "7ca8489c00bef58cbd62a8b59ce2b6cc77d1a191",
+  "url": "https://flownix.xyz",
+  "ciRun": 47439670019,
+  "endpoint": "/api/v1/intelligence/fee-review",
+  "feeReview": {
+    "status": "estimated",
+    "block": 137524609,
+    "blockHash": "0x40f6e0c6d468107bf5df520a4a1570bf9f7089db3198bcd929fe906aad12a10e",
+    "estimatedAt": "2026-12-05T06:40:31.044Z",
+    "expiresAt": "2026-12-05T06:41:47.000Z",
+    "gasUnits": "98521",
+    "gasPricesGwei": [
+      "0.05",
+      "0.05"
+    ],
+    "feeLowBnb": "0.00000492605",
+    "feeHighBnb": "0.00000492605",
+    "balanceBnb": "0.000961453262965962",
+    "commitment": "0xa2cb03594c7a1cfbc6010cc8ae662734ef9961eebcd41d32cefbb987b1f92ed3"
+  }
+}

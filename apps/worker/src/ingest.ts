@@ -391,7 +391,6 @@ function windowFromRow(r: Record<string, unknown>): TransferWindow {
     count: Number(r.count),
   };
 }
-let sampledPublicSwap = false;
 export async function scanToken(
   id: string,
   replay?: { from: number; to: number },
@@ -640,8 +639,10 @@ export async function scanToken(
     });
   }
   const samplePool = process.env.WORKER_BSC_SWAP_SAMPLE_POOL?.toLowerCase();
+  const sampleEndsAt = Date.parse(
+    process.env.WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC ?? "",
+  );
   if (
-    !sampledPublicSwap &&
     !intensive &&
     recent &&
     t.chain_id === "56" &&
@@ -650,18 +651,28 @@ export async function scanToken(
     c.WORKER_RUN_SECONDS > 0 &&
     t.contract === process.env.WORKER_BSC_SWAP_SAMPLE_CONTRACT?.toLowerCase() &&
     samplePool &&
-    /^0x[0-9a-f]{40}$/.test(samplePool)
+    /^0x[0-9a-f]{40}$/.test(samplePool) &&
+    sampleEndsAt > Date.now()
   ) {
-    sampledPublicSwap = true;
-    await withRequestWorkload("enrichment", () =>
-      collectPassiveSwaps(
-        t as { id: string; chain_id: string; contract: string },
-        rpc,
-        from,
-        to,
-        samplePool,
-      ),
-    );
+    // Claim before any swap-specific RPC so a restarted duty process cannot
+    // repeat the approved sample if the first one failed or found no swap.
+    const expiresAt = new Date(sampleEndsAt).toISOString();
+    const [reservation] = await sql`
+      INSERT INTO settings(key,value)
+      SELECT ${`worker:public-swap-sample:${t.contract}:${samplePool}`},
+        ${jsonParam({ token: t.contract, pool: samplePool, expiresAt, from, to })}
+      WHERE clock_timestamp() < ${expiresAt}::timestamptz
+      ON CONFLICT (key) DO NOTHING RETURNING key`;
+    if (reservation)
+      await withRequestWorkload("enrichment", () =>
+        collectPassiveSwaps(
+          t as { id: string; chain_id: string; contract: string },
+          rpc,
+          from,
+          to,
+          samplePool,
+        ),
+      );
   }
   const market = (
     await sql`SELECT * FROM market_snapshots WHERE token_id=${id} AND source_kind='alpha_market' ORDER BY observed_at DESC LIMIT 1`

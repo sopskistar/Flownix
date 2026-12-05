@@ -138,3 +138,20 @@ GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Lo
 
 - Render finished the exact approved one-cycle trial with exit code zero. BSC ran 73 complete bounded windows in 23 minutes 47 seconds. The comparison cycle had 10. Estimated BSC RPC requests rose from 83 to 562, while Solana's sampled foreground use fell from 941 to 304.3 seconds and the trial finished three Solana scans. The next wake is ineligible for the expired trial. No permanent allowance has been enabled. [Production trial evidence](docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
 - The verified EVAA and PIEVERSE trial windows and EVAA public Scout results are ready for discovery and Forensics demonstrations. The EVAA results do not establish a purchase, wallet ownership or manipulation. The production swap ledger remains unchanged and the owner’s AI Pro pilot and independent review are still pending.
+
+### December 5 corrected onboarding release
+
+- Corrected web revision `7ca8489c00bef58cbd62a8b59ce2b6cc77d1a191` is live at
+  [Flownix](https://flownix.xyz/start) on Vercel deployment
+  `dpl_DD7mU3TnDS6JiXQyCaCLvyNULdg8`. The live fee estimate agreed across two
+  server-side RPCs.
+- Pokter's canonical receipt was reconciled using two independent RPC endpoints.
+  It belongs to the Pokter registry and does not qualify as a Flownix interaction.
+- Flownix's mobile handoff candidate is off pending owner-only release approval.
+  The pilot awaits a genuine Flownix receipt, with ordinary participant
+  enablement subject to separate approval. The provisional count remains 1 of 30.
+
+- The O/USDT sample has an updated candidate with a durable one-attempt
+  reservation and deadline. The previous approved revision could reapply the
+  setting in each duty process. Request approval for the corrected exact worker
+  revision before enabling the pool. Production swap evidence remains pending.

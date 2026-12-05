@@ -5,6 +5,7 @@ const fixture = vi.hoisted(() => ({
   intensive: false,
   monitored: false,
   swaps: vi.fn(),
+  reservationClaimed: false,
   rpc: {
     head: vi.fn(),
     block: vi.fn(),
@@ -77,8 +78,17 @@ it("records a recent window and explicit gap without overwriting the preserved h
 beforeEach(() => {
   vi.resetAllMocks();
   fixture.intensive = fixture.monitored = false;
+  fixture.reservationClaimed = false;
   fixture.query.mockImplementation(async (parts) => {
     const query = parts.join("");
+    if (
+      query.includes("INSERT INTO settings") &&
+      query.includes("RETURNING key")
+    ) {
+      if (fixture.reservationClaimed) return [];
+      fixture.reservationClaimed = true;
+      return [{ key: "sample" }];
+    }
     if (query.includes("FROM alpha_tokens t LEFT JOIN block_cursors"))
       return [
         {
@@ -165,16 +175,59 @@ it("preserves intensive participant sampling and passive swap collection", async
   );
 });
 
-it("samples only the configured near-head pool once per duty process without enabling balance enrichment", async () => {
+it("skips swap sampling without an active reservation expiry", async () => {
   vi.stubEnv("WORKER_EXECUTION_MODE", "duty_cycle");
   vi.stubEnv("WORKER_RUN_SECONDS", "60");
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
   vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC", "2020-01-01T00:00:00Z");
+  vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
+  fixture.rpc.logs.mockResolvedValue(observation([]));
+  try {
+    await scanToken("case-fixture", undefined, "near_head");
+    expect(writes("settings")).toHaveLength(0);
+    expect(fixture.swaps).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
+it("skips a reservation already consumed by another worker process", async () => {
+  vi.stubEnv("WORKER_EXECUTION_MODE", "duty_cycle");
+  vi.stubEnv("WORKER_RUN_SECONDS", "60");
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  vi.stubEnv(
+    "WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC",
+    new Date(Date.now() + 3600000).toISOString(),
+  );
+  vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
+  fixture.reservationClaimed = true;
+  fixture.rpc.logs.mockResolvedValue(observation([]));
+  try {
+    await scanToken("case-fixture", undefined, "near_head");
+    expect(writes("settings")).toHaveLength(1);
+    expect(fixture.swaps).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
+it("samples only the configured near-head pool within its authorized expiry without enabling balance enrichment", async () => {
+  vi.stubEnv("WORKER_EXECUTION_MODE", "duty_cycle");
+  vi.stubEnv("WORKER_RUN_SECONDS", "60");
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_CONTRACT", address(1));
+  vi.stubEnv("WORKER_BSC_SWAP_SAMPLE_POOL", address(99));
+  vi.stubEnv(
+    "WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC",
+    new Date(Date.now() + 3600000).toISOString(),
+  );
   vi.stubEnv("PASSIVE_SWAPS_ENABLED", "true");
   fixture.rpc.logs.mockResolvedValue(observation([]));
   try {
     await scanToken("case-fixture", undefined, "near_head");
     await scanToken("case-fixture", undefined, "near_head");
+    expect(writes("settings")).toHaveLength(2);
     expect(fixture.swaps).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ id: "case-fixture" }),
       fixture.rpc,

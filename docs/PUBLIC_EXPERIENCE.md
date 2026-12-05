@@ -76,3 +76,13 @@ OpenRail is the primary pacing and interaction reference. Its landing leads with
 The expanded research trace has seven stages, including separate monitoring and evaluation. Graph nodes respond to pointer input, and the tab list remains the keyboard and touch equivalent. The motion presents the order of research. It represents a historical case and carries that label. The page includes a compact case evidence band and a scroll-driven transition with a static fallback. The first desktop capture broke the headline into four tall lines, and the narrowest caption touched the illustration. The refinement reduces the desktop display scale, moves the caption below the mobile graphic and uses one stable pointer target per node.
 
 The final local production build had no horizontal overflow at 1440, 1280, 768 or 390 pixels. Playwright exercised pointer activation, keyboard tabs, mobile taps, the reduced-motion equivalent, the scroll-driven evidence section, the Proof destination, Radar receipt details and curated wallet comparison. The recordings are QA captures with genuine public evidence imported into a disposable database. They are separate from any hackathon demo. [Browser evidence](evidence/INTELLIGENCE_ATLAS_QA_2026_12_04.json)
+
+### Mobile Scout signing handoff candidate
+
+The new plain-text request is wallet-specific and preview-only. It returns a
+prevalidated research objective, exact verified registry call, independent fee
+estimate, expiry and recovery link. It is off by default. The owner-only pilot
+reuses the original PIEVERSE mandate. A public EVAA monitoring scope requires a
+separately approved rollout after genuine owner activation. A public hash
+suffices for receipt recovery because the server reconstructs the same document.
+See [the owner pilot protocol](AI_PRO_SCOUT_PILOT.md).
