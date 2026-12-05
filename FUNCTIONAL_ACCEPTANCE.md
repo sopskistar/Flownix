@@ -88,3 +88,9 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 - The new collector persisted one genuine swap on isolated PostgreSQL with two-provider reconciliation. Broader live swap ingestion is still gated on separate Render approval. [Genuine swap persistence](docs/evidence/INTELLIGENCE_BSC_SWAP_PERSISTENCE_2026_12_04.json)
 - The homepage candidate passed the four viewport checks and real interactions, including pointer, keyboard, touch and reduced motion. Final visual judgment and production promotion are still pending. [Visual acceptance evidence](docs/evidence/INTELLIGENCE_ATLAS_QA_2026_12_04.json)
 - Each of the 30 sustained product and release gates has a distinct status in the [completion audit](docs/FUNCTIONAL_COMPLETION_AUDIT.md).
+
+## December 5 measured production acceptance
+
+- The single-use hosted trial completed with 73 distinct BSC windows and 111 ordinary transfers across 14 contracts. PIEVERSE led the BSC lane. EVAA's 57 logs and PIEVERSE's three logs independently reconciled. The later rolling snapshot had 82 bounded scopes out of 288 and zero full 24-hour windows. [Trial evidence](docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
+- A fresh EVAA public Scout preview found a circular path and repeated transfer pattern within partial coverage, together with a shared-source receipt observation. Purchase and balance persistence remain unresolved for that scope. The owner’s active PIEVERSE mandate again returned zero matching transfers within partial coverage. [Public EVAA Scout](https://flownix.xyz/intelligence/scout?wallet=0x26deb24a2623cf54452ab5183e2c34551831d54d&token=0xaa036928c9c0df07d525b55ea8ee690bb5a628c1)
+- The trial marker cannot recur under the next persisted wake. There has been no subsequent duty cycle yet. Production swap ingestion remains zero, and the separately tested one-pool path is still off.

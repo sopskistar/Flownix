@@ -1,0 +1,845 @@
+{
+  "observedAt": "2026-12-05T06:00:29.522Z",
+  "deployment": {
+    "id": "dep-dc9jmu8u01pc73ab9ojg",
+    "status": "live",
+    "commit": "5fc44500a0a9da3d10038b5c26c676296d625cab",
+    "createdAt": "2026-12-04T22:15:21.134108Z",
+    "finishedAt": "2026-12-04T22:16:42.696307Z"
+  },
+  "planned": "2026-12-05T04:02:13.277Z",
+  "reservation": {
+    "plannedAt": "2026-12-05T04:02:13.277Z",
+    "foregroundSeconds": 300
+  },
+  "defaultForegroundAllowanceSeconds": 0,
+  "nextReservedWake": "2026-12-05T16:02:14.060Z",
+  "nextWakeCannotMatchTrial": true,
+  "exitCode": 0,
+  "cycle": {
+    "start": "2026-12-05T04:02:14.060Z",
+    "end": "2026-12-05T04:26:00.729244+00:00",
+    "wallSeconds": 1426.669,
+    "measured": {
+      "totals": [
+        {
+          "chain_id": "1",
+          "status": "completed",
+          "jobs": 19,
+          "distinct_tokens": 19,
+          "summed_seconds": "142.9",
+          "estimated_chain_rpc_calls": 160,
+          "estimated_alchemy_units": 3528
+        },
+        {
+          "chain_id": "146",
+          "status": "completed",
+          "jobs": 4,
+          "distinct_tokens": 4,
+          "summed_seconds": "90.7",
+          "estimated_chain_rpc_calls": 34,
+          "estimated_alchemy_units": 0
+        },
+        {
+          "chain_id": "42161",
+          "status": "completed",
+          "jobs": 2,
+          "distinct_tokens": 2,
+          "summed_seconds": "14.3",
+          "estimated_chain_rpc_calls": 16,
+          "estimated_alchemy_units": 352
+        },
+        {
+          "chain_id": "4663",
+          "status": "completed",
+          "jobs": 5,
+          "distinct_tokens": 5,
+          "summed_seconds": "111.5",
+          "estimated_chain_rpc_calls": 42,
+          "estimated_alchemy_units": 0
+        },
+        {
+          "chain_id": "56",
+          "status": "completed",
+          "jobs": 73,
+          "distinct_tokens": 73,
+          "summed_seconds": "535.6",
+          "estimated_chain_rpc_calls": 562,
+          "estimated_alchemy_units": 12510
+        },
+        {
+          "chain_id": "8453",
+          "status": "completed",
+          "jobs": 26,
+          "distinct_tokens": 26,
+          "summed_seconds": "190.7",
+          "estimated_chain_rpc_calls": 214,
+          "estimated_alchemy_units": 4714
+        },
+        {
+          "chain_id": "CT_501",
+          "status": "completed",
+          "jobs": 3,
+          "distinct_tokens": 3,
+          "summed_seconds": "304.3",
+          "estimated_chain_rpc_calls": 155,
+          "estimated_alchemy_units": 4130
+        }
+      ],
+      "coverage": {
+        "current": 288,
+        "checkpointed": 245,
+        "scopes_due": 215,
+        "checkpoint_average_lag_hours": "83.88",
+        "checkpoint_maximum_lag_hours": "288.36"
+      },
+      "canon": {
+        "transfers": 111,
+        "distinct_tokens": 14
+      },
+      "swaps": {
+        "indexed_swaps": 0,
+        "distinct_tokens": 0
+      },
+      "samples": {
+        "refreshed_mandates": 1,
+        "latest_at": "2026-12-05T04:05:20.058Z"
+      }
+    },
+    "totals": {
+      "complete_window_contracts": 73,
+      "complete_windows": 73,
+      "observed_ordinary_transfers": 111,
+      "swaps_contracts": 0
+    },
+    "jobStatus": [
+      {
+        "job_kind": "derivatives",
+        "chain_id": null,
+        "status": "retry",
+        "error_code": "HTTP_451",
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:02:33.921Z",
+        "last_finished": "2026-12-05T04:02:34.007Z"
+      },
+      {
+        "job_kind": "market",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 21,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:02:33.890Z",
+        "last_finished": "2026-12-05T04:25:14.757Z"
+      },
+      {
+        "job_kind": "market",
+        "chain_id": null,
+        "status": "retry",
+        "error_code": "COLLECTION_STOPPED",
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:25:28.465Z",
+        "last_finished": "2026-12-05T04:26:00.493Z"
+      },
+      {
+        "job_kind": "notifications",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 23,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:03:36.661Z",
+        "last_finished": "2026-12-05T04:25:28.436Z"
+      },
+      {
+        "job_kind": "operations",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 5,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:02:33.655Z",
+        "last_finished": "2026-12-05T04:23:49.552Z"
+      },
+      {
+        "job_kind": "outcomes",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:05:20.051Z",
+        "last_finished": "2026-12-05T04:05:20.094Z"
+      },
+      {
+        "job_kind": "persistence",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 1,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:05:20.124Z",
+        "last_finished": "2026-12-05T04:05:21.855Z"
+      },
+      {
+        "job_kind": "registry",
+        "chain_id": null,
+        "status": "completed",
+        "error_code": null,
+        "jobs": 3,
+        "tokens": 0,
+        "first_started": "2026-12-05T04:02:21.927Z",
+        "last_finished": "2026-12-05T04:18:44.843Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "1",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 19,
+        "tokens": 19,
+        "first_started": "2026-12-05T04:05:12.942Z",
+        "last_finished": "2026-12-05T04:18:02.159Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "146",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 4,
+        "tokens": 4,
+        "first_started": "2026-12-05T04:02:41.226Z",
+        "last_finished": "2026-12-05T04:11:37.167Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "42161",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 2,
+        "tokens": 2,
+        "first_started": "2026-12-05T04:02:34.036Z",
+        "last_finished": "2026-12-05T04:05:35.156Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "4663",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 5,
+        "tokens": 5,
+        "first_started": "2026-12-05T04:03:02.433Z",
+        "last_finished": "2026-12-05T04:12:40.023Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "56",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 73,
+        "tokens": 73,
+        "first_started": "2026-12-05T04:02:23.493Z",
+        "last_finished": "2026-12-05T04:25:49.411Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "8453",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 26,
+        "tokens": 26,
+        "first_started": "2026-12-05T04:03:29.554Z",
+        "last_finished": "2026-12-05T04:19:53.241Z"
+      },
+      {
+        "job_kind": "scan",
+        "chain_id": "CT_501",
+        "status": "completed",
+        "error_code": null,
+        "jobs": 3,
+        "tokens": 3,
+        "first_started": "2026-12-05T04:03:36.705Z",
+        "last_finished": "2026-12-05T04:11:02.047Z"
+      }
+    ],
+    "firstBscScan": {
+      "symbol": "PIEVERSE",
+      "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "started_at": "2026-12-05T04:02:23.493Z",
+      "finished_at": "2026-12-05T04:02:33.634Z",
+      "status": "completed",
+      "error_code": null
+    },
+    "targetWindows": [
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "from_block": "137503541",
+        "to_block": "137503550",
+        "start_time": "2026-12-05T04:02:11.000Z",
+        "end_time": "2026-12-05T04:02:15.000Z",
+        "available_at": "2026-12-05T04:02:32.634Z",
+        "complete": true,
+        "count": 3
+      },
+      {
+        "symbol": "EVAA",
+        "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+        "from_block": "137506141",
+        "to_block": "137506150",
+        "start_time": "2026-12-05T04:21:41.000Z",
+        "end_time": "2026-12-05T04:21:45.000Z",
+        "available_at": "2026-12-05T04:22:08.373Z",
+        "complete": true,
+        "count": 57
+      }
+    ],
+    "bscScopes": [
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "status": "completed"
+      },
+      {
+        "symbol": "DOS",
+        "contract": "0xb0f09ea9ae0515c3551080d4a745c8115aa30e37",
+        "status": "completed"
+      },
+      {
+        "symbol": "AVAIL",
+        "contract": "0x39702843a6733932ec7ce0dde404e5a6dbd8c989",
+        "status": "completed"
+      },
+      {
+        "symbol": "DATAIP",
+        "contract": "0xa37eded373c5cdf88644db7c6b89f222e756afb2",
+        "status": "completed"
+      },
+      {
+        "symbol": "R2",
+        "contract": "0x223a20e1b83aa3832e78d4b7b132df022e739222",
+        "status": "completed"
+      },
+      {
+        "symbol": "MERL",
+        "contract": "0xa0c56a8c0692bd10b3fa8f8ba79cf5332b7107f9",
+        "status": "completed"
+      },
+      {
+        "symbol": "SLVon",
+        "contract": "0x8b872732b07be325a8803cdb480d9d20b6f8d11b",
+        "status": "completed"
+      },
+      {
+        "symbol": "SQD",
+        "contract": "0xe50e3d1a46070444f44df911359033f2937fcc13",
+        "status": "completed"
+      },
+      {
+        "symbol": "SPYon",
+        "contract": "0x6a708ead771238919d85930b5a0f10454e1c331a",
+        "status": "completed"
+      },
+      {
+        "symbol": "FOLKS",
+        "contract": "0xff7f8f301f7a706e3cfd3d2275f5dc0b9ee8009b",
+        "status": "completed"
+      },
+      {
+        "symbol": "ESPORTS",
+        "contract": "0xf39e4b21c84e737df08e2c3b32541d856f508e48",
+        "status": "completed"
+      },
+      {
+        "symbol": "NVDAon",
+        "contract": "0xa9ee28c80f960b889dfbd1902055218cba016f75",
+        "status": "completed"
+      },
+      {
+        "symbol": "B",
+        "contract": "0x6bdcce4a559076e37755a78ce0c06214e59e4444",
+        "status": "completed"
+      },
+      {
+        "symbol": "SNOWon",
+        "contract": "0x138ed6833ff4e8811e1fea0d005e13726c8886f9",
+        "status": "completed"
+      },
+      {
+        "symbol": "FIGHT",
+        "contract": "0xb2d97c4ed2d0ef452654f5cab3da3735b5e6f3ab",
+        "status": "completed"
+      },
+      {
+        "symbol": "TCOMon",
+        "contract": "0x6459303f58244ff1e7a42b90aa3782dfb6ca6969",
+        "status": "completed"
+      },
+      {
+        "symbol": "Q",
+        "contract": "0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
+        "status": "completed"
+      },
+      {
+        "symbol": "AGT",
+        "contract": "0x5dbde81fce337ff4bcaaee4ca3466c00aecae274",
+        "status": "completed"
+      },
+      {
+        "symbol": "MAT",
+        "contract": "0xfe2dd2d57a05f89438f3aec94eafa4070396bab0",
+        "status": "completed"
+      },
+      {
+        "symbol": "PALU",
+        "contract": "0x02e75d28a8aa2a0033b8cf866fcf0bb0e1ee4444",
+        "status": "completed"
+      },
+      {
+        "symbol": "AAPLon",
+        "contract": "0x390a684ef9cade28a7ad0dfa61ab1eb3842618c4",
+        "status": "completed"
+      },
+      {
+        "symbol": "BEAT",
+        "contract": "0xcf3232b85b43bca90e51d38cc06cc8bb8c8a3e36",
+        "status": "completed"
+      },
+      {
+        "symbol": "MPLX",
+        "contract": "0x75a5863a19af60ec0098d62ed8c34cc594fb470f",
+        "status": "completed"
+      },
+      {
+        "symbol": "BLESS",
+        "contract": "0x7c8217517ed4711fe2deccdfeffe8d906b9ae11f",
+        "status": "completed"
+      },
+      {
+        "symbol": "ZRC",
+        "contract": "0xdac991621fd8048d9f235324780abd6c3ad26421",
+        "status": "completed"
+      },
+      {
+        "symbol": "SHOPon",
+        "contract": "0x43d0b380c33cd004a6a69abd61843881a2de4113",
+        "status": "completed"
+      },
+      {
+        "symbol": "COPon",
+        "contract": "0x0d586b51a90dc999f9bb6a0506da7f034a1d3a2e",
+        "status": "completed"
+      },
+      {
+        "symbol": "SKYAI",
+        "contract": "0x92aa03137385f18539301349dcfc9ebc923ffb10",
+        "status": "completed"
+      },
+      {
+        "symbol": "PYPLon",
+        "contract": "0x374d03a6c0d5bd4be0a5117ebe1b49d52ac8a53f",
+        "status": "completed"
+      },
+      {
+        "symbol": "HANA",
+        "contract": "0x6261963ebe9ff014aad10ecc3b0238d4d04e8353",
+        "status": "completed"
+      },
+      {
+        "symbol": "FLORK",
+        "contract": "0xf40592daacb3e5abf358789f5688c0b4f64d7777",
+        "status": "completed"
+      },
+      {
+        "symbol": "BABAon",
+        "contract": "0xd5964f3fcee8d649995ab88f04b8982539c282d2",
+        "status": "completed"
+      },
+      {
+        "symbol": "TQQQon",
+        "contract": "0xe42cfb20e00912409b77a602b5bdcff3c7acc5f4",
+        "status": "completed"
+      },
+      {
+        "symbol": "MIA",
+        "contract": "0x7cea5b9548a4b48cf9551813ef9e73de916e41e0",
+        "status": "completed"
+      },
+      {
+        "symbol": "ARMon",
+        "contract": "0x527c6436e1eaa4f2065cde4090f798cb5d031dd6",
+        "status": "completed"
+      },
+      {
+        "symbol": "COINon",
+        "contract": "0xf8589b526fdd65f7f301c605a6e04f0f1b4b3620",
+        "status": "completed"
+      },
+      {
+        "symbol": "GOATED",
+        "contract": "0x5d7909f951436d4e6974d841316057df3a622962",
+        "status": "completed"
+      },
+      {
+        "symbol": "GAIB",
+        "contract": "0xc19d38925f9f645337b1d1f37baf3c0647a48e50",
+        "status": "completed"
+      },
+      {
+        "symbol": "NEX",
+        "contract": "0x365de036a1f7dccb621530d517133521debb2013",
+        "status": "completed"
+      },
+      {
+        "symbol": "IVVon",
+        "contract": "0x1104eb7e85e25eb45f88e638b0c27a06c1a91cb2",
+        "status": "completed"
+      },
+      {
+        "symbol": "OKLOon",
+        "contract": "0xaf6c03acf72355ce98d0741302b78870b376428c",
+        "status": "completed"
+      },
+      {
+        "symbol": "修仙",
+        "contract": "0x44443dd87ec4d1bea3425acc118adb023f07f91b",
+        "status": "completed"
+      },
+      {
+        "symbol": "ADBEon",
+        "contract": "0xcb22db0ecb6fe58b7b47db443dcfdfdfbf729cef",
+        "status": "completed"
+      },
+      {
+        "symbol": "EVAA",
+        "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+        "status": "completed"
+      },
+      {
+        "symbol": "B2",
+        "contract": "0x783c3f003f172c6ac5ac700218a357d2d66ee2a2",
+        "status": "completed"
+      },
+      {
+        "symbol": "GOOGLon",
+        "contract": "0x091fc7778e6932d4009b087b191d1ee3bac5729a",
+        "status": "completed"
+      },
+      {
+        "symbol": "RAVE",
+        "contract": "0x97693439ea2f0ecdeb9135881e49f354656a911c",
+        "status": "completed"
+      },
+      {
+        "symbol": "BULLA",
+        "contract": "0x595e21b20e78674f8a64c1566a20b2b316bc3511",
+        "status": "completed"
+      },
+      {
+        "symbol": "CESS",
+        "contract": "0x0c78d4605c2972e5f989de9019de1fb00c5d3462",
+        "status": "completed"
+      },
+      {
+        "symbol": "DL",
+        "contract": "0xcd806d0eb9465020994c9e977cbe34fe430172ae",
+        "status": "completed"
+      },
+      {
+        "symbol": "TCOM",
+        "contract": "0xc23db46993f643f1fa0494cd30f9f43505885d84",
+        "status": "completed"
+      },
+      {
+        "symbol": "老子",
+        "contract": "0x1a5f9d77ca46646cd4937fd8d093f460b66f4444",
+        "status": "completed"
+      },
+      {
+        "symbol": "客服小何",
+        "contract": "0x3ac8e2c113d5d7824ac6ebe82a3c60b1b9d64444",
+        "status": "completed"
+      },
+      {
+        "symbol": "XOMon",
+        "contract": "0x4d209d275e3492ac08497a7a42915899c4dd5e86",
+        "status": "completed"
+      },
+      {
+        "symbol": "WOD",
+        "contract": "0xb994882a1b9bd98a71dd6ea5f61577c42848b0e8",
+        "status": "completed"
+      },
+      {
+        "symbol": "BMNRon",
+        "contract": "0x52ad57a7ea642e99a892afc79e937b383f1b59e9",
+        "status": "completed"
+      },
+      {
+        "symbol": "Jager",
+        "contract": "0x74836cc0e821a6be18e407e6388e430b689c66e9",
+        "status": "completed"
+      },
+      {
+        "symbol": "ASP",
+        "contract": "0xad8c787992428cd158e451aab109f724b6bc36de",
+        "status": "completed"
+      },
+      {
+        "symbol": "RWA",
+        "contract": "0x9c8b5ca345247396bdfac0395638ca9045c6586e",
+        "status": "completed"
+      },
+      {
+        "symbol": "DNA",
+        "contract": "0xa991f61940095aea0724ef54077223b048c5cf7b",
+        "status": "completed"
+      },
+      {
+        "symbol": "CARV",
+        "contract": "0xc08cd26474722ce93f4d0c34d16201461c10aa8c",
+        "status": "completed"
+      },
+      {
+        "symbol": "BABYSHARK",
+        "contract": "0x777bf78ad4546b61607a17bf4a1977dbbea98c28",
+        "status": "completed"
+      },
+      {
+        "symbol": "COAI",
+        "contract": "0x0a8d6c86e1bce73fe4d0bd531e1a567306836ea5",
+        "status": "completed"
+      },
+      {
+        "symbol": "ACNon",
+        "contract": "0x7af44d51d1fb88c5b74fc71d3cba649bb8099d14",
+        "status": "completed"
+      },
+      {
+        "symbol": "STBL",
+        "contract": "0x8dedf84656fa932157e27c060d8613824e7979e3",
+        "status": "completed"
+      },
+      {
+        "symbol": "BOOP",
+        "contract": "0x9a70815dfb644a24b57358e1041f8d0324c8f6e1",
+        "status": "completed"
+      },
+      {
+        "symbol": "MGO",
+        "contract": "0x5e0d6791edbeeba6a14d1d38e2b8233257118eb1",
+        "status": "completed"
+      },
+      {
+        "symbol": "TSMon",
+        "contract": "0xc37042a7a4fa510d8884a433762ab87257b91965",
+        "status": "completed"
+      },
+      {
+        "symbol": "XPIN",
+        "contract": "0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6",
+        "status": "completed"
+      },
+      {
+        "symbol": "CVXon",
+        "contract": "0xd3113a0ad20a46f6a662c63fe8e637f7713e59c7",
+        "status": "completed"
+      },
+      {
+        "symbol": "NAORIS",
+        "contract": "0x1b379a79c91a540b2bcd612b4d713f31de1b80cc",
+        "status": "completed"
+      },
+      {
+        "symbol": "VELO",
+        "contract": "0xf486ad071f3bee968384d2e39e2d8af0fcf6fd46",
+        "status": "completed"
+      },
+      {
+        "symbol": "GLDon",
+        "contract": "0xfa9a1e901085e269f6d428f79cd5252d8b919344",
+        "status": "completed"
+      }
+    ]
+  },
+  "baseline": {
+    "wallSeconds": 1427,
+    "bscScans": 10,
+    "bscRpcRequests": 83,
+    "bscAlchemyUnits": 1880,
+    "solanaForegroundSeconds": 941
+  },
+  "reconciliation": {
+    "checkedAt": "2026-12-05T06:02:14.922Z",
+    "summaries": [
+      {
+        "symbol": "PIEVERSE",
+        "window": {
+          "symbol": "PIEVERSE",
+          "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+          "from_block": "137503541",
+          "to_block": "137503550",
+          "start_time": "2026-12-05T04:02:11.000Z",
+          "end_time": "2026-12-05T04:02:15.000Z",
+          "available_at": "2026-12-05T04:02:32.634Z",
+          "complete": true,
+          "count": 3
+        },
+        "canonicalLogs": 3,
+        "ordinaryTransfers": 3,
+        "independentLogProvider": "PublicNode",
+        "independentReceiptProvider": "BNB Chain official RPC",
+        "blockHashes": {
+          "from": "0xde1b2d26abf2bc2632b15ac529f3275c8d4d6c8f6ddfd81a6649c97ed9f2c9d9",
+          "to": "0x7b4e98e323f2f9e673772b77a487f2f14930a071148551f4519e9b74f02965e8"
+        },
+        "sample": {
+          "tx_hash": "0x0753bab4d2c8136fa760d1ba0f2ba07714956bed6dc1c52741499547cf23a331",
+          "log_index": 29,
+          "block_number": "137503547",
+          "block_hash": "0x0323935bdb84d50e3db974491258ae8622f934c9b8850b6282430ca31fc92a9a",
+          "event_time": "2026-12-05T04:02:13.000Z",
+          "from_address": "0x238a358808379702088667322f80ac48bad5e6c4",
+          "to_address": "0x47f47288bfede512348883ca0a20660df9421e91",
+          "raw_quantity": "319730056259405462067",
+          "kind": "unknown_transfer"
+        }
+      },
+      {
+        "symbol": "EVAA",
+        "window": {
+          "symbol": "EVAA",
+          "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+          "from_block": "137506141",
+          "to_block": "137506150",
+          "start_time": "2026-12-05T04:21:41.000Z",
+          "end_time": "2026-12-05T04:21:45.000Z",
+          "available_at": "2026-12-05T04:22:08.373Z",
+          "complete": true,
+          "count": 57
+        },
+        "canonicalLogs": 57,
+        "ordinaryTransfers": 57,
+        "independentLogProvider": "PublicNode",
+        "independentReceiptProvider": "BNB Chain official RPC",
+        "blockHashes": {
+          "from": "0x53643da1027bf8b80522c136e89409440cd9d6b9e4d6d744ad78751d67887cdf",
+          "to": "0x62560f5e69ea01dace2c091a76db9e0e7f8fefad39fe1454fcd3d100b1e987ed"
+        },
+        "sample": {
+          "tx_hash": "0xc740f6abf3ab8981038e72757e56e7dcdaf98a25b4166d698e6d65952daafb26",
+          "log_index": 28,
+          "block_number": "137506141",
+          "block_hash": "0x53643da1027bf8b80522c136e89409440cd9d6b9e4d6d744ad78751d67887cdf",
+          "event_time": "2026-12-05T04:21:41.000Z",
+          "from_address": "0x26deb24a2623cf54452ab5183e2c34551831d54d",
+          "to_address": "0x13b207677d77853614ce78a0dc0658e8ca9061e0",
+          "raw_quantity": "89179247606881318679",
+          "kind": "unknown_transfer"
+        }
+      }
+    ]
+  },
+  "coverageAfterTrial": {
+    "asOf": "2026-12-05T06:01:06.392Z",
+    "coverage": {
+      "current_bsc": 288,
+      "configured": 288,
+      "with_complete_bounded_window_24h": 82,
+      "without_complete_bounded_window_24h": 206,
+      "full_24h_with_5min_lag": 0,
+      "recorded_partial_rows_24h": 0,
+      "latest_job_retry_or_failed": 0,
+      "due": 215,
+      "contracts_with_canonical_transfers_24h": 18,
+      "canonical_transfers_24h": 150,
+      "intensive": 0
+    },
+    "swaps": {
+      "swaps_7d": 0,
+      "swap_contracts_7d": 0
+    },
+    "targets": [
+      {
+        "symbol": "EVAA",
+        "contract": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+        "worker_status": "done",
+        "run_after": "2026-12-05T10:22:10.420Z",
+        "source_time": "2026-12-05T04:21:45.000Z",
+        "latest_bounded_window": "2026-12-05T04:22:08.373Z"
+      },
+      {
+        "symbol": "O",
+        "contract": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+        "worker_status": "done",
+        "run_after": "2026-12-04T10:14:10.922Z",
+        "source_time": "2026-12-04T04:13:53.000Z",
+        "latest_bounded_window": "2026-12-04T04:14:09.928Z"
+      },
+      {
+        "symbol": "PIEVERSE",
+        "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "worker_status": "done",
+        "run_after": "2026-12-05T10:02:33.625Z",
+        "source_time": "2026-12-05T04:02:15.000Z",
+        "latest_bounded_window": "2026-12-05T04:02:32.634Z"
+      }
+    ]
+  },
+  "signedOwnerScout": {
+    "at": "2026-12-05T04:05:20.058Z",
+    "coverage": "partial",
+    "matchCount": 0
+  },
+  "anonymousEvaaScout": {
+    "at": "2026-12-05T06:03:07.576Z",
+    "scope": {
+      "format": "flownix-mandate/1",
+      "visibility": "public",
+      "author": "0x0000000000000000000000000000000000000000",
+      "chainId": "56",
+      "token": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1",
+      "wallet": "0x26deb24a2623cf54452ab5183e2c34551831d54d",
+      "windowHours": 4,
+      "minimumRaw": "0"
+    },
+    "window": {
+      "from": "2026-12-05T02:03:09.167Z",
+      "to": "2026-12-05T06:03:09.167Z"
+    },
+    "coverage": "partial",
+    "collectionStatus": "recent",
+    "coveredThrough": "2026-12-05T04:21:45.000Z",
+    "matching": 32,
+    "forensics": [
+      {
+        "id": "transfer-versus-purchase",
+        "observation": "Available data do not establish a swap purchase for these receipts.",
+        "evidence": 12
+      },
+      {
+        "id": "circular-transfers",
+        "observation": "A time-ordered transfer path returns to this wallet.",
+        "evidence": 2
+      },
+      {
+        "id": "repeated-patterns",
+        "observation": "At least three different transactions repeat an amount or counterparty in the same direction.",
+        "evidence": 17
+      },
+      {
+        "id": "balance-persistence",
+        "observation": "The latest receipt requires a prior and two subsequent canonical samples.",
+        "evidence": 1
+      },
+      {
+        "id": "evidence-sufficiency",
+        "observation": "This dataset can support specific observed events. It leaves broader acquisition, intent and full-window activity unresolved.",
+        "evidence": 10
+      }
+    ],
+    "sharedReceiptObservations": 1
+  }
+}
