@@ -22,7 +22,7 @@ import {
   refreshScoutFeed,
 } from "@flownix/db";
 import { registrySync, marketSync, scanToken } from "./ingest";
-import { boundedSwapSample } from "./passive-swaps";
+import { boundedSwapSample } from "./duty-cycle";
 import { claimNextJob, reconcileScanJobs } from "./scheduler";
 import {
   queueResearchAlerts,

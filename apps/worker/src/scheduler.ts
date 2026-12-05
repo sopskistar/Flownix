@@ -1,5 +1,5 @@
 import { jsonParam, sqlClient } from "@flownix/db";
-import type { BoundedSwapSample } from "./passive-swaps";
+import type { BoundedSwapSample } from "./duty-cycle";
 
 export const SUPPORTED_BASELINE_CHAINS = [
   "56",

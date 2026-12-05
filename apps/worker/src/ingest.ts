@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { boundedSwapSample, collectPassiveSwaps } from "./passive-swaps";
+import { collectPassiveSwaps } from "./passive-swaps";
+import { boundedSwapSample } from "./duty-cycle";
 import { scanSolanaToken } from "./solana";
 import { collectEvmSupply } from "./supply";
 import { transferInvestigationCandidate } from "../../../packages/core/src/investigation";

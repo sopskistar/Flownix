@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { config, dutyCycleModel } from "@flownix/core";
+import { config, dutyCycleModel, isEvmAddress } from "@flownix/core";
 import { sqlClient } from "@flownix/db";
 
 const solanaTrialSeconds = 300;
@@ -18,6 +18,49 @@ function matchingDutyWake(planned: unknown, now: Date, target?: string) {
     +now < timestamp + trialStartGraceMs
     ? target
     : null;
+}
+
+export type BoundedSwapSample = {
+  contract: string;
+  pool: string;
+  expiresAt: string;
+  reservationKey: string;
+};
+
+export function boundedSwapSample(
+  settings: Pick<
+    ReturnType<typeof config>,
+    "PASSIVE_SWAPS_ENABLED" | "WORKER_EXECUTION_MODE" | "WORKER_RUN_SECONDS"
+  >,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+  now = Date.now(),
+): BoundedSwapSample | null {
+  const contract = env.WORKER_BSC_SWAP_SAMPLE_CONTRACT?.toLowerCase();
+  const pool = env.WORKER_BSC_SWAP_SAMPLE_POOL?.toLowerCase();
+  const wake = env.WORKER_BSC_SWAP_SAMPLE_WAKE_UTC;
+  const wakeTime = Date.parse(wake ?? "");
+  const expiry = Date.parse(env.WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC ?? "");
+  if (
+    !settings.PASSIVE_SWAPS_ENABLED ||
+    settings.WORKER_EXECUTION_MODE !== "duty_cycle" ||
+    settings.WORKER_RUN_SECONDS <= 0 ||
+    !contract ||
+    !pool ||
+    !isEvmAddress(contract) ||
+    !isEvmAddress(pool) ||
+    !wake ||
+    wake !== env.WORKER_BSC_SWAP_SAMPLE_ALLOCATED_WAKE_UTC ||
+    !(wakeTime <= now) ||
+    !(expiry <= wakeTime + 30 * 60_000) ||
+    !(expiry > now)
+  )
+    return null;
+  return {
+    contract,
+    pool,
+    expiresAt: new Date(expiry).toISOString(),
+    reservationKey: `worker:public-swap-sample:${contract}:${pool}`,
+  };
 }
 
 /** Same collector lock as the worker; reservation and next wake survive crashes. */

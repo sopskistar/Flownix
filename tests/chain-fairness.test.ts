@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { sqlClient, closeDb, jsonParam } from "../packages/db/src/index";
 import { claimNextJob } from "../apps/worker/src/scheduler";
-import { boundedSwapSample } from "../apps/worker/src/passive-swaps";
+import { boundedSwapSample } from "../apps/worker/src/duty-cycle";
 
 it.skipIf(!process.env.DATABASE_URL)(
   "gives due non-BSC chains turns through a large older BSC backlog and survives claim instances",

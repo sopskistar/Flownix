@@ -43,10 +43,7 @@ vi.mock("@flownix/db", () => ({
   setSetting: vi.fn(),
   settingsValue: (_key: string, fallback: unknown) => fallback,
 }));
-vi.mock("../src/passive-swaps", async (original) => ({
-  ...(await original<typeof import("../src/passive-swaps")>()),
-  collectPassiveSwaps: fixture.swaps,
-}));
+vi.mock("../src/passive-swaps", () => ({ collectPassiveSwaps: fixture.swaps }));
 import { scanToken } from "../src/ingest";
 import { TRANSFER_TOPIC } from "@flownix/core";
 
