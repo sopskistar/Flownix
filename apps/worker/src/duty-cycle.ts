@@ -5,7 +5,7 @@ import { sqlClient } from "@flownix/db";
 const solanaTrialSeconds = 300;
 const trialStartGraceMs = 5 * 60 * 1000;
 
-function solanaTrialAt(planned: unknown, now: Date, target?: string) {
+function matchingDutyWake(planned: unknown, now: Date, target?: string) {
   if (!target || typeof planned !== "string") return null;
   const timestamp = Date.parse(target);
   if (
@@ -45,6 +45,7 @@ export async function reserveDutyCycle(
         owner: null,
         lastExitCode: null,
         solanaTrial: null,
+        swapSampleWake: null,
       };
     return await sql.begin(async (tx) => {
       const now = new Date((await tx`SELECT now() AS at`)[0].at),
@@ -69,6 +70,7 @@ export async function reserveDutyCycle(
                 ? previous.lastExitCode
                 : null,
             solanaTrial: null,
+            swapSampleWake: null,
           };
       }
       authorizeAllocation(); // No writes before static launch safety has passed.
@@ -80,7 +82,7 @@ export async function reserveDutyCycle(
           : nextMonth.toISOString();
       const trialAt =
         debit.length && c.WORKER_DUTY_SOLANA_FOREGROUND_SECONDS === 0
-          ? solanaTrialAt(
+          ? matchingDutyWake(
               previous?.nextAt,
               now,
               process.env.WORKER_DUTY_SOLANA_TRIAL_AT,
@@ -89,6 +91,14 @@ export async function reserveDutyCycle(
       const solanaTrial = trialAt
         ? { plannedAt: trialAt, foregroundSeconds: solanaTrialSeconds }
         : null;
+      const swapSampleWake =
+        debit.length && c.PASSIVE_SWAPS_ENABLED
+          ? matchingDutyWake(
+              previous?.nextAt,
+              now,
+              process.env.WORKER_BSC_SWAP_SAMPLE_WAKE_UTC,
+            )
+          : null;
       const state = {
         owner,
         at: now.toISOString(),
@@ -98,6 +108,7 @@ export async function reserveDutyCycle(
         estimatedMonthlyMicroCU: debit[0]?.used ?? null,
         accountUsageMeasured: false,
         ...(solanaTrial ? { solanaTrial } : {}),
+        ...(swapSampleWake ? { swapSampleWake } : {}),
       };
       await tx`INSERT INTO settings(key,value) VALUES('worker_duty_cycle',${tx.json(state)}) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=now()`;
       if (!debit.length)
@@ -109,6 +120,7 @@ export async function reserveDutyCycle(
         owner,
         lastExitCode: null,
         solanaTrial,
+        swapSampleWake,
       };
     });
   } finally {

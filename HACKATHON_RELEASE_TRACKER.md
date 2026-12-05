@@ -227,3 +227,13 @@ verified swap count remained zero. PIEVERSE and EVAA had completed bounded
 collection through 16:02:16 and 04:21:45 UTC respectively. The index showed
 one unique provisional participant across three canonical transactions.
 [Coverage and participation](docs/evidence/INTELLIGENCE_CURRENT_PRODUCTION_COVERAGE_2026_12_05.json)
+
+### Replacement swap attempt candidate
+
+The authorized O/USDT opportunity expired with zero O token jobs scheduled.
+A new default-off worker candidate prioritizes the sample on an ordinary BSC
+turn, binds it to one exact persisted wake and retains the existing atomic
+single claim and one-receipt cap. Production remains on the previous worker.
+Any replacement requires approval for the exact new SHA, the then-current
+persisted wake and a separate expiry.
+[Replacement scope](docs/ARCHITECTURE.md#replacement-bounded-swap-sample-candidate)

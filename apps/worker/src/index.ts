@@ -22,6 +22,7 @@ import {
   refreshScoutFeed,
 } from "@flownix/db";
 import { registrySync, marketSync, scanToken } from "./ingest";
+import { boundedSwapSample } from "./passive-swaps";
 import { claimNextJob, reconcileScanJobs } from "./scheduler";
 import {
   queueResearchAlerts,
@@ -245,6 +246,7 @@ async function next(
     diagnosticJobKey,
     scoutRegistry,
     excludeSolana,
+    diagnosticJobKey ? null : boundedSwapSample(conf),
   );
 }
 async function runJob(job: NonNullable<Awaited<ReturnType<typeof next>>>) {

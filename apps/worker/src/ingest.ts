@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { collectPassiveSwaps } from "./passive-swaps";
+import { boundedSwapSample, collectPassiveSwaps } from "./passive-swaps";
 import { scanSolanaToken } from "./solana";
 import { collectEvmSupply } from "./supply";
 import { transferInvestigationCandidate } from "../../../packages/core/src/investigation";
@@ -638,29 +638,21 @@ export async function scanToken(
         );
     });
   }
-  const samplePool = process.env.WORKER_BSC_SWAP_SAMPLE_POOL?.toLowerCase();
-  const sampleEndsAt = Date.parse(
-    process.env.WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC ?? "",
-  );
+  const sample = boundedSwapSample(c);
   if (
     !intensive &&
     recent &&
     t.chain_id === "56" &&
-    c.PASSIVE_SWAPS_ENABLED &&
-    c.WORKER_EXECUTION_MODE === "duty_cycle" &&
-    c.WORKER_RUN_SECONDS > 0 &&
-    t.contract === process.env.WORKER_BSC_SWAP_SAMPLE_CONTRACT?.toLowerCase() &&
-    samplePool &&
-    /^0x[0-9a-f]{40}$/.test(samplePool) &&
-    sampleEndsAt > Date.now()
+    sample &&
+    t.contract === sample.contract
   ) {
     // Claim before any swap-specific RPC so a restarted duty process cannot
     // repeat the approved sample if the first one failed or found no swap.
-    const expiresAt = new Date(sampleEndsAt).toISOString();
+    const { contract, pool, expiresAt, reservationKey } = sample;
     const [reservation] = await sql`
       INSERT INTO settings(key,value)
-      SELECT ${`worker:public-swap-sample:${t.contract}:${samplePool}`},
-        ${jsonParam({ token: t.contract, pool: samplePool, expiresAt, from, to })}
+      SELECT ${reservationKey},
+        ${jsonParam({ token: contract, pool, expiresAt, from, to })}
       WHERE clock_timestamp() < ${expiresAt}::timestamptz
       ON CONFLICT (key) DO NOTHING RETURNING key`;
     if (reservation)
@@ -670,7 +662,7 @@ export async function scanToken(
           rpc,
           from,
           to,
-          samplePool,
+          pool,
         ),
       );
   }

@@ -105,3 +105,23 @@ request and lag distribution without displacing Solana before retaining a cap.
 The existing cap reservation has been consumed and the next regular worker
 wake has no foreground override.
 [Measured trial](evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
+
+### Replacement bounded swap sample candidate
+
+The December 5 normal cycle skipped the O token entirely, so an eligibility
+condition alone could not exercise the approved O/USDT pool. The candidate
+binds the sample to the persisted duty wake using
+`WORKER_BSC_SWAP_SAMPLE_WAKE_UTC`. The supervisor passes matching authorization
+to only the allocated collector. The eligible sample takes priority within
+a normal BSC scan turn, preserving chain rotation, provider cooldowns and
+the existing claim-before-RPC rule. An expired or previously consumed
+reservation receives no priority. The expiry is capped at 30 minutes after
+the authorized wake. The same one-pool, one-receipt and enrichment budget
+limits apply.
+
+For any replacement, obtain approval for the exact candidate SHA and the
+then-current unallocated Render wake with its own UTC expiry. Use only the
+same approved O contract and Pancake V3 O/USDT pool. Skip if allocation has
+begun, if the reservation has been claimed, or if the current provider
+policy cannot accommodate it. Audit the claim, scan window and any canonical
+receipt once. The December 5 reservation remains expired.

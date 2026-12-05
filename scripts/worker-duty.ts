@@ -158,6 +158,8 @@ try {
             code = await subprocess("apps/worker/src/index.ts", {
               ...process.env,
               WORKER_RUN_SECONDS: String(Math.max(1, left - 90)),
+              WORKER_BSC_SWAP_SAMPLE_ALLOCATED_WAKE_UTC:
+                reservation.swapSampleWake ?? "",
               ...(reservation.solanaTrial
                 ? {
                     WORKER_DUTY_SOLANA_FOREGROUND_SECONDS: String(

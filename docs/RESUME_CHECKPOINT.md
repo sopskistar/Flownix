@@ -35,5 +35,11 @@ updates. Production code and its passing checks are pinned below.
   `/tmp/flownix-dec5/resume/`. The public quote gate awaits applicable
   redistribution permission and production freshness checks.
 
+The newest worker change is a default-off replacement candidate. It binds a
+sample to one exact persisted wake and reschedules its token within the
+ordinary BSC turns. Check its exact CI before asking to approve any new wake.
+No worker rollout or setting change has been made. See [worker
+constraints](ARCHITECTURE.md#replacement-bounded-swap-sample-candidate).
+
 Next read-only status command:
 `gh run list --branch codex/flownix-proof-of-intelligence --limit 3`.

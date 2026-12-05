@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { sqlClient, closeDb, jsonParam } from "../packages/db/src/index";
 import { claimNextJob } from "../apps/worker/src/scheduler";
+import { boundedSwapSample } from "../apps/worker/src/passive-swaps";
 
 it.skipIf(!process.env.DATABASE_URL)(
   "gives due non-BSC chains turns through a large older BSC backlog and survives claim instances",
@@ -43,6 +44,36 @@ it.skipIf(!process.env.DATABASE_URL)(
         const client = {
           begin: (fn: (q: typeof tx) => Promise<unknown>) => tx.savepoint(fn),
         } as unknown as typeof sql;
+        const target = tokens[49];
+        const sampleEnv = {
+          WORKER_BSC_SWAP_SAMPLE_CONTRACT: target.contract,
+          WORKER_BSC_SWAP_SAMPLE_POOL: tokens[0].contract,
+          WORKER_BSC_SWAP_SAMPLE_WAKE_UTC: new Date().toISOString(),
+          WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC: new Date(
+            Date.now() + 60_000,
+          ).toISOString(),
+        };
+        const duty = {
+          PASSIVE_SWAPS_ENABLED: true,
+          WORKER_EXECUTION_MODE: "duty_cycle" as const,
+          WORKER_RUN_SECONDS: 60,
+        };
+        expect(boundedSwapSample(duty, sampleEnv)).toBeNull();
+        const allocatedSampleEnv = {
+          ...sampleEnv,
+          WORKER_BSC_SWAP_SAMPLE_ALLOCATED_WAKE_UTC:
+            sampleEnv.WORKER_BSC_SWAP_SAMPLE_WAKE_UTC,
+        };
+        expect(
+          boundedSwapSample(
+            duty,
+            allocatedSampleEnv,
+            Date.parse(sampleEnv.WORKER_BSC_SWAP_SAMPLE_BEFORE_UTC),
+          ),
+        ).toBeNull();
+        const sample = boundedSwapSample(duty, allocatedSampleEnv);
+        expect(sample?.contract).toBe(target.contract);
+        await tx`UPDATE worker_jobs SET run_after=now()-interval '1 minute' WHERE key=${"scan:" + target.id}`;
         const seen = new Set<string>();
         for (let i = 0; i < 6; i++) {
           const job = await claimNextJob(
@@ -54,9 +85,12 @@ it.skipIf(!process.env.DATABASE_URL)(
             undefined,
             undefined,
             true,
+            sample,
           );
           expect(job).not.toBeNull();
           expect(job!.payload.chainId).not.toBe("CT_501");
+          if (job!.payload.chainId === "56")
+            expect(job!.payload.tokenId).toBe(target.id);
           seen.add(job!.payload.chainId);
         }
         const restored = await claimNextJob("next-cycle", ["scan"], [], client);
@@ -68,6 +102,21 @@ it.skipIf(!process.env.DATABASE_URL)(
         expect(
           (await tx`SELECT count(*)::int AS n FROM worker_chain_turns`)[0].n,
         ).toBe(7);
+        await tx`INSERT INTO settings(key,value) VALUES(${sample!.reservationKey},'{}'::jsonb)`;
+        await tx`UPDATE worker_jobs SET status='done',owner=NULL,lease_until=NULL WHERE key=${"scan:" + target.id}`;
+        const normal = await claimNextJob(
+          "post-sample",
+          ["scan"],
+          [],
+          client,
+          false,
+          undefined,
+          undefined,
+          false,
+          sample,
+        );
+        expect(normal?.payload.chainId).toBe("56");
+        expect(normal?.payload.tokenId).not.toBe(target.id);
         await tx`INSERT INTO worker_provider_state(provider,blocked_until,reason) VALUES('rpc:56',now()+interval '1 day','PROVIDER_BUDGET_EXHAUSTED')`;
         // All other due jobs are leased; a blocked BSC provider and unsupported chain cannot dispatch.
         expect(
