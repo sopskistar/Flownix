@@ -202,3 +202,28 @@ complete response and one pending response. The cache returned the identical
 snapshot. A forged forwarding header hit the same client quota and a
 different origin was rejected. Global quota, independent balances and hosted
 browser checks are tracked separately. The public feature remains disabled.
+
+### December 5 hosted verification and release
+
+GitHub Actions run 47546309107 passed TypeScript, ESLint, the application
+suite, the production build, the packaged worker check and Playwright for web
+revision `22bdfb56bcf1a937a242a304c3c31d170e63f60d`. Vercel rebuilt it using
+the Production environment as `dpl_DJaMWZpghg6USSyUEJmzEtb94H7F`, now serving
+`flownix.xyz`. Known-good rollback is `dpl_GNVr6JHeABmCiUn3KjAPfaobhZF5`.
+[Exact checks](https://github.com/sopskistar/Flownix/actions/runs/47546309107)
+
+The protected wallet preview rejected exhausted global quota and rolled back
+the client debit. Independent BNB Chain and PublicNode RPCs agreed on the
+block hash and three holdings at block 137609124. Desktop and mobile Chromium
+compared real equivalent snapshots. A QA-only fixture with no balance method
+was classified as unavailable and removed. Genuine second-network per-client
+isolation is the remaining hosted gate. Production arbitrary lookup stays off.
+[Hosted wallet evidence](docs/evidence/INTELLIGENCE_HOSTED_WALLET_QA_2026_12_05.json)
+
+The 17:16 UTC production audit found 288 current and configured BSC contracts,
+82 with completed bounded windows and zero with a full single 24-hour window.
+The rolling 24-hour transfer count was 119 across 14 contracts. The seven-day
+verified swap count remained zero. PIEVERSE and EVAA had completed bounded
+collection through 16:02:16 and 04:21:45 UTC respectively. The index showed
+one unique provisional participant across three canonical transactions.
+[Coverage and participation](docs/evidence/INTELLIGENCE_CURRENT_PRODUCTION_COVERAGE_2026_12_05.json)

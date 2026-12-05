@@ -87,7 +87,11 @@
       "contracts": 1
     },
     "windows": [],
-    "swaps": []
+    "swaps": [],
+    "targetSchedule": {
+      "target_scans": 0,
+      "total_scans": 10
+    }
   },
   "deployment": {
     "at": "2026-12-05T16:51:32.978Z",

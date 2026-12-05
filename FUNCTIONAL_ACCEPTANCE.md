@@ -93,7 +93,7 @@ The December 4 01:10 UTC registry recheck found 287 current and 216 offline BSC 
 
 - The single-use hosted trial completed with 73 distinct BSC windows and 111 ordinary transfers across 14 contracts. PIEVERSE led the BSC lane. EVAA's 57 logs and PIEVERSE's three logs independently reconciled. The later rolling snapshot had 82 bounded scopes out of 288 and zero full 24-hour windows. [Trial evidence](docs/evidence/INTELLIGENCE_RENDER_AUTHORIZED_TRIAL_2026_12_05.json)
 - A fresh EVAA public Scout preview found a circular path and repeated transfer pattern within partial coverage, together with a shared-source receipt observation. Purchase and balance persistence remain unresolved for that scope. The owner’s active PIEVERSE mandate again returned zero matching transfers within partial coverage. [Public EVAA Scout](https://flownix.xyz/intelligence/scout?wallet=0x26deb24a2623cf54452ab5183e2c34551831d54d&token=0xaa036928c9c0df07d525b55ea8ee690bb5a628c1)
-- The trial marker cannot recur under the next persisted wake. There has been no subsequent duty cycle yet. Production swap ingestion remains zero, and the separately tested one-pool path is still off.
+- The trial marker cannot recur. The subsequent normal cycle verified default scheduling. The one-pool reservation expired unclaimed and production swap ingestion remains zero.
 
 ### December 5 release evidence
 
@@ -137,8 +137,8 @@ derivatives and a verified outcome study remain pending.
 | 18 | Market cap, FDV and volume expansion | Quote volume present where available. Cap/FDV and comparable completed-volume baselines remain pending for the public grid. |
 | 19 | Futures positioning | Existing research paths remain. Broader verified instrument matching and public display rights remain pending. |
 | 20 | BSC collection coverage | Observed 82 completed bounded windows of 288 current contracts; full 24-hour coverage is unverified. |
-| 21 | Sustainable multichain collection | The one-cycle trial measured 73 distinct BSC windows and three Solana scans. The next normal cycle is the reversion check. |
-| 22 | Verified swaps | The one-shot O/USDT worker is live and idle before the authorized wake. Actual canonical outcome is pending. |
+| 21 | Sustainable multichain collection | One cycle measured 73 distinct BSC windows. The subsequent default cycle completed 10 BSC and nine Solana windows. Broad continuous coverage is open. |
+| 22 | Verified swaps | The scoped O/USDT reservation expired unclaimed after an ordinary cycle. No sample window or receipt exists. |
 | 23 | Accumulation Watchlist | Existing persistent evidence remains. Full volume, ownership and downstream transfer attribution requires supporting observations. |
 | 24 | Runner Lab | Existing research remains available. The Terminal Nox-style combined prospective profile remains partial. |
 | 25 | Forensics | Public research distinguishes transfers from purchases and uncertain attribution from proof. |
@@ -172,3 +172,28 @@ complete response and one pending response. The cache returned the identical
 snapshot. A forged forwarding header hit the same client quota and a
 different origin was rejected. Global quota, independent balances and hosted
 browser checks are tracked separately. The public feature remains disabled.
+
+### December 5 hosted verification and release
+
+GitHub Actions run 47546309107 passed TypeScript, ESLint, the application
+suite, the production build, the packaged worker check and Playwright for web
+revision `22bdfb56bcf1a937a242a304c3c31d170e63f60d`. Vercel rebuilt it using
+the Production environment as `dpl_DJaMWZpghg6USSyUEJmzEtb94H7F`, now serving
+`flownix.xyz`. Known-good rollback is `dpl_GNVr6JHeABmCiUn3KjAPfaobhZF5`.
+[Exact checks](https://github.com/sopskistar/Flownix/actions/runs/47546309107)
+
+The protected wallet preview rejected exhausted global quota and rolled back
+the client debit. Independent BNB Chain and PublicNode RPCs agreed on the
+block hash and three holdings at block 137609124. Desktop and mobile Chromium
+compared real equivalent snapshots. A QA-only fixture with no balance method
+was classified as unavailable and removed. Genuine second-network per-client
+isolation is the remaining hosted gate. Production arbitrary lookup stays off.
+[Hosted wallet evidence](docs/evidence/INTELLIGENCE_HOSTED_WALLET_QA_2026_12_05.json)
+
+The 17:16 UTC production audit found 288 current and configured BSC contracts,
+82 with completed bounded windows and zero with a full single 24-hour window.
+The rolling 24-hour transfer count was 119 across 14 contracts. The seven-day
+verified swap count remained zero. PIEVERSE and EVAA had completed bounded
+collection through 16:02:16 and 04:21:45 UTC respectively. The index showed
+one unique provisional participant across three canonical transactions.
+[Coverage and participation](docs/evidence/INTELLIGENCE_CURRENT_PRODUCTION_COVERAGE_2026_12_05.json)

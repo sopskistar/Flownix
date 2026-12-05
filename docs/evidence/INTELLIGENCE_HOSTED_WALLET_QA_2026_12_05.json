@@ -25,5 +25,41 @@
   "durableClientQuota": {
     "clients": 1,
     "peak": 3
+  },
+  "global": {
+    "at": "2026-12-05T17:09:07.720Z",
+    "hostedGlobalQuotaRejected": true,
+    "clientDebitRolledBack": true
+  },
+  "rpc": {
+    "at": "2026-12-05T17:14:47.386Z",
+    "block": 137609124,
+    "providers": 2,
+    "matched": [
+      "PIEVERSE",
+      "O",
+      "EVAA"
+    ]
+  },
+  "browser": {
+    "at": "2026-12-05T17:16:52.513Z",
+    "protectedPreview": "https://flownix-ak3ye1c5x-sopskistars-projects.vercel.app",
+    "browserTransport": "Playwright Node HTTPS to the protected deployment",
+    "viewports": [
+      1440,
+      390
+    ],
+    "equivalentSnapshotComparison": true,
+    "realTokenReads": true
+  },
+  "unavailable": {
+    "at": "2026-12-05T17:59:52.958Z",
+    "verified": 288,
+    "unavailable": 1,
+    "missingMethodExcluded": true
+  },
+  "independentClientIsolation": {
+    "state": "pending",
+    "detail": "One genuine egress plus forged-header rejection is verified. No second reachable IPv6 path was available in the QA environment."
   }
 }

@@ -1,0 +1,55 @@
+{
+  "revision": "22bdfb56bcf1a937a242a304c3c31d170e63f60d",
+  "deployment": "dpl_DJaMWZpghg6USSyUEJmzEtb94H7F",
+  "rollback": "dpl_GNVr6JHeABmCiUn3KjAPfaobhZF5",
+  "viewport": [
+    {
+      "width": 1440,
+      "responsive": true,
+      "receipt": true,
+      "quotesGated": true,
+      "publicScoutAndProof": true
+    },
+    {
+      "width": 1280,
+      "responsive": true,
+      "receipt": true,
+      "quotesGated": true,
+      "publicScoutAndProof": false
+    },
+    {
+      "width": 768,
+      "responsive": true,
+      "receipt": true,
+      "quotesGated": true,
+      "publicScoutAndProof": false
+    },
+    {
+      "width": 390,
+      "responsive": true,
+      "receipt": true,
+      "quotesGated": true,
+      "publicScoutAndProof": true
+    }
+  ],
+  "at": "2026-12-05T18:12:07.863Z",
+  "ownerRedirect": 307,
+  "unrelatedMobile": 404,
+  "ownerExactHandoff": 200,
+  "walletLookupDisabled": 503,
+  "quotesDisabled": 404,
+  "verifiedGitHubRun": 47546309107,
+  "browserTransport": "Playwright Node HTTPS to production",
+  "http": {
+    "at": "2026-12-05T18:10:23.429Z",
+    "checks": {
+      "research": 200,
+      "start": 200,
+      "protected": 307,
+      "unrelated": 404,
+      "quotes": 404,
+      "wallet": 503,
+      "ownerHandoff": 200
+    }
+  }
+}
