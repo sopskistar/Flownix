@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-05T09:03:42.953Z",
+  "revision": "36a141fcda4fe4747f447335a5547c9a925c28f5",
+  "screens": [
+    {
+      "width": 1440,
+      "feeReview": "estimated",
+      "emptyRecovery": true,
+      "savedRecovery": true,
+      "proof": true,
+      "ownerStatus": 307,
+      "existingReceiptReplay": true
+    }
+  ]
+}

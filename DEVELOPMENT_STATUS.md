@@ -263,3 +263,26 @@ canonical registry index. The candidate awaits a separate web promotion.
 [Official registry evidence](docs/evidence/INTELLIGENCE_OFFICIAL_ALPHA_COUNT_2026_12_05.json)
 · [Desktop capture](artifacts/intelligence/alpha-radar-2026-12-05-desktop.png)
 · [Mobile capture](artifacts/intelligence/alpha-radar-2026-12-05-mobile.png)
+
+### December 5 resumed owner and hosted QA milestone
+
+Vercel production was verified at `36a141f` on
+`dpl_GNVr6JHeABmCiUn3KjAPfaobhZF5`. The owner-only PIEVERSE request returned
+fresh independent fee evidence and rejected a different wallet with HTTP 404.
+The desktop fee panel returned HTTP 200 estimated and the existing signed
+Scout receipt replay opened the same result. The owner has yet to supply the
+new mobile transaction hash. Rollback is `dpl_2KtN51hu7ja5oX5dQzqVXf1UDXJ1`.
+[Desktop check](docs/evidence/INTELLIGENCE_OWNER_DESKTOP_RETEST_2026_12_05.json)
+
+Render `dep-dc9t54t9el5s73fhfsv0` became live at 09:00:47 UTC on `e8284c5`.
+It had not consumed the O/USDT reservation at the 11:25 UTC check. The normal
+wake is 16:02:14.060 UTC. Expiry is 16:30 UTC. The Solana foreground override
+is unset. Capture actual observations after the cycle.
+
+Neon `neondb_owner` could create a login but lacked SET ROLE for the original
+QA login. No database existed after that failing operation. A blank database
+now uses the existing compute with a separate restricted QA login that has
+zero production application table access. Preview migrations and the genuine
+288-contract registry seed are in place. Only the intended Git branch's
+Preview environment is connected. Hosted testing is in progress.
+[Current handoff](docs/RESUME_CHECKPOINT.md)

@@ -3,6 +3,7 @@ import { evidenceAddress } from "@flownix/core";
 import proof from "../../../../docs/evidence/INTELLIGENCE_GENUINE_PIEVERSE_FINDING_2026_12_03.json";
 import IntelligenceLayout from "../intelligence/layout";
 import {
+  CopyablePrompt,
   RecoverScoutReceipt,
   ScoutPreview,
 } from "../../components/intelligence-forms";
@@ -15,6 +16,8 @@ import {
   configuredRegistry,
   participantSummary,
 } from "../../lib/intelligence-publication";
+
+import { mobileScoutMode, mobileScoutPrompt } from "../../lib/mobile-scout";
 
 export const metadata = {
   title: "Get started with Scout",
@@ -32,6 +35,7 @@ export default async function Start({
 }) {
   const query = await searchParams;
   const registry = configuredRegistry();
+  const publicMobile = mobileScoutMode() === "public";
   const [initial, receipts, participation] = await Promise.all([
     publicCase(finding.subject).catch(() => null),
     recentScoutOpportunities().catch(() => null),
@@ -64,7 +68,11 @@ export default async function Start({
           <a className="button primary" href="#choose-research">
             Choose a research objective
           </a>
-          <a href="#recover-receipt">I already have a transaction hash</a>
+          <a href={publicMobile ? "#mobile-scout" : "#recover-receipt"}>
+            {publicMobile
+              ? "Start from your phone"
+              : "I already have a transaction hash"}
+          </a>
         </div>
         {participation !== null && (
           <p className="intel-muted">
@@ -96,6 +104,60 @@ export default async function Start({
           the preview requests token approvals, funds or unrelated permissions.
         </p>
       </section>
+      {publicMobile && (
+        <section
+          className="intel-section"
+          id="mobile-scout"
+          aria-labelledby="mobile-scout-title"
+        >
+          <h2 id="mobile-scout-title">Start Scout from your phone</h2>
+          <ol>
+            <li>
+              Use your verified Agentic Wallet with Developer Mode active. Sign
+              in to Binance AI Pro in the official app.
+            </li>
+            <li>
+              Paste the prompt below. Review the research objective, the fresh
+              independent fee estimate and the exact zero-value request on BNB
+              Smart Chain.
+            </li>
+            <li>
+              Confirm the matching, successful preview once while it is valid.
+              Binance may broadcast immediately after you confirm. Use its
+              native confirmation card when offered.
+            </li>
+            <li>
+              Open the returned recovery link with your public transaction hash
+              to verify and open your research.
+            </li>
+          </ol>
+          <p>
+            The network fee charged for gas can differ from the estimate. If the
+            preview expires, fetch the same request again. If you already
+            confirmed, recover the transaction hash before trying again.
+          </p>
+          <CopyablePrompt
+            label="Binance AI Pro Scout prompt"
+            value={mobileScoutPrompt}
+          />
+          <form method="get" action="/scout/recover" className="intel-form">
+            <label>
+              Agentic Wallet address
+              <input
+                name="wallet"
+                required
+                maxLength={42}
+                pattern="0[xX][0-9A-Fa-f]{40}"
+                spellCheck={false}
+                autoCapitalize="none"
+              />
+            </label>
+            <button className="button" type="submit">
+              Open mobile receipt recovery
+            </button>
+          </form>
+        </section>
+      )}
       <section
         className="intel-section"
         id="choose-research"

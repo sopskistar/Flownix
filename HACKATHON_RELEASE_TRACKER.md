@@ -169,3 +169,11 @@ GitHub CI passed 198 application tests and all 14 browser tests on `44207fe`. Lo
   windows from the completed trial. Render's next regular cycle remains
   scheduled for 16:02:14 UTC.
   [Production scope and participation evidence](docs/evidence/INTELLIGENCE_PRODUCTION_SCOPE_2026_12_05.json)
+
+- Exact Vercel `36a141f` is live and retains the tested owner-only request and
+  fee review. It awaits an actual owner mobile receipt. The prepared phone
+  instructions and invitations remain gated on public-policy approval.
+  [Participation kit](docs/MOBILE_PARTICIPATION.md)
+- Render `e8284c5` is live for the authorized O/USDT sample. The reservation
+  remained unconsumed at 11:25 UTC. Use the 16:02:14 UTC normal wake and
+  16:30 UTC expiry when checking the outcome.

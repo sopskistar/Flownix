@@ -48,7 +48,15 @@ export async function reserveIntelligence(
 
 export function sameIntelligenceOrigin(request: Request) {
   // The platform supplies the configured canonical origin for production.
-  const configured = process.env.NEXTAUTH_URL;
+  const deployment = process.env.VERCEL_URL;
+  const previewOrigin =
+    process.env.VERCEL === "1" &&
+    process.env.VERCEL_ENV === "preview" &&
+    deployment &&
+    /^[a-z0-9-]+\.vercel\.app$/.test(deployment)
+      ? `https://${deployment}`
+      : undefined;
+  const configured = process.env.NEXTAUTH_URL ?? previewOrigin;
   if (process.env.NODE_ENV === "production" && !configured) return false;
   try {
     return (
